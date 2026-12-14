@@ -1,0 +1,754 @@
+{
+  "title": "服务台 · 工单协作",
+  "version": "1.0.0",
+  "start": "request-new",
+  "expected": [
+    "request-new",
+    "request-detail",
+    "agent-queue",
+    "agent-detail"
+  ],
+  "profiles": [
+    "web",
+    "roles",
+    "workflow"
+  ],
+  "modules": [
+    {
+      "id": "requester",
+      "title": "申请端",
+      "owner": "申请组",
+      "planned": 2
+    },
+    {
+      "id": "processor",
+      "title": "处理端",
+      "owner": "服务组",
+      "planned": 2,
+      "dependsOn": [
+        "requester"
+      ]
+    }
+  ],
+  "routes": {
+    "request-new": {
+      "label": "request-new",
+      "rule": "新建申请，提交后只读"
+    },
+    "request-detail": {
+      "label": "request-detail",
+      "rule": "查看本人当前记录"
+    },
+    "agent-queue": {
+      "label": "agent-queue",
+      "rule": "查询待处理工单"
+    },
+    "agent-detail": {
+      "label": "agent-detail",
+      "rule": "待处理时可办结"
+    }
+  },
+  "checkpoint": {
+    "last": "合并申请端与处理端",
+    "next": "核对角色权限及真实服务接口"
+  },
+  "delivery": {
+    "purpose": "核对申请与办结是否共享同一条工单",
+    "basis": "协作示例，规则均为设计假设",
+    "boundary": "单工单、角色切换、本地模拟，无真实消息与账号",
+    "states": [
+      "草稿",
+      "待处理",
+      "已办结"
+    ],
+    "initialState": "草稿",
+    "terminalStates": [
+      "已办结"
+    ],
+    "fields": [
+      {
+        "id": "FTitle",
+        "label": "工单标题",
+        "key": "title",
+        "type": "string",
+        "constraint": "单行，去除首尾空白后按 Unicode 码点计数 1～40。"
+      }
+    ],
+    "globals": [
+      {
+        "id": "GRoute",
+        "text": "申请人提交草稿，处理人仅可办结待处理工单，已办结不可再次提交或处理。",
+        "source": "演示约定"
+      }
+    ],
+    "actions": [
+      {
+        "id": "ReqA1",
+        "label": "提交工单",
+        "page": "request-new",
+        "control": "req-submit",
+        "allowedRoles": [
+          "申请人"
+        ],
+        "from": "草稿",
+        "to": "待处理",
+        "fields": [
+          "FTitle"
+        ],
+        "rules": [
+          "GRoute"
+        ],
+        "affects": [
+          "request-detail",
+          "agent-queue",
+          "agent-detail"
+        ],
+        "decision": "assumed",
+        "implementation": "implemented",
+        "draft": true,
+        "resume": "本次预览内回到新建页时恢复草稿。",
+        "result": "点击提交或按回车，校验后同步写入同一工单并进入我的工单。再次返回新建页时禁用提交。",
+        "failure": "无效输入不写入队列，保留原文，焦点回到标题。输入修正后清除提示，可重新提交。",
+        "feedback": [
+          {
+            "on": "invalid",
+            "page": "request-new",
+            "kind": "inline",
+            "text": "请填写工单标题",
+            "description": "校验失败后留在「新建工单」，在字段旁显示「请填写工单标题」"
+          },
+          {
+            "on": "标题过长",
+            "page": "request-new",
+            "kind": "inline",
+            "text": "工单标题不能超过 40 个字",
+            "description": "标题过长后留在「新建工单」，在字段旁显示「工单标题不能超过 40 个字」"
+          },
+          {
+            "on": "success",
+            "page": "request-detail",
+            "kind": "toast",
+            "text": "工单已提交",
+            "ms": 1800,
+            "description": "成功后先进入「我的工单」，在底部显示 Toast「工单已提交」，1.8 秒后自动消失。"
+          }
+        ],
+        "role": "申请人"
+      },
+      {
+        "id": "AgentA1",
+        "page": "agent-queue",
+        "control": "agent-open",
+        "label": "查看工单",
+        "kind": "view",
+        "allowedRoles": [
+          "处理人"
+        ],
+        "fields": [
+          "FTitle"
+        ],
+        "rules": [
+          "GRoute"
+        ],
+        "affects": [
+          "agent-detail"
+        ],
+        "result": "进入同一工单的处理页，显示编号、标题和状态，不修改数据。",
+        "failure": "未提交或已办结时队列为空，不显示查看入口。",
+        "implementation": "implemented",
+        "role": "处理人",
+        "decision": "assumed"
+      },
+      {
+        "id": "AgentA2",
+        "page": "agent-detail",
+        "control": "agent-finish",
+        "label": "确认办结",
+        "from": "待处理",
+        "to": "已办结",
+        "allowedRoles": [
+          "处理人"
+        ],
+        "fields": [
+          "FTitle"
+        ],
+        "rules": [
+          "GRoute"
+        ],
+        "affects": [
+          "agent-queue",
+          "request-detail"
+        ],
+        "result": "处理人在待处理状态下确认后立即办结，待办清零，申请人可查看已办结状态。",
+        "failure": "仅允许办结待处理工单。未提交或已办结时不显示该操作，重复触发不再写入。",
+        "feedback": [
+          {
+            "on": "success",
+            "kind": "toast",
+            "page": "agent-queue",
+            "text": "工单已办结",
+            "ms": 1800,
+            "description": "成功后先进入「待办工单」，在底部显示 Toast「工单已办结」，1.8 秒后自动消失。"
+          }
+        ],
+        "implementation": "implemented",
+        "role": "处理人",
+        "decision": "assumed"
+      },
+      {
+        "id": "AgentA3",
+        "page": "agent-detail",
+        "control": "agent-back",
+        "label": "返回待办",
+        "kind": "view",
+        "allowedRoles": [
+          "处理人"
+        ],
+        "fields": [],
+        "rules": [
+          "GRoute"
+        ],
+        "affects": [
+          "agent-queue"
+        ],
+        "result": "返回待办队列，不修改状态或数量。",
+        "failure": "没有待处理记录时返回空队列，不创建工单。",
+        "implementation": "implemented",
+        "role": "处理人",
+        "decision": "assumed"
+      }
+    ],
+    "cases": [
+      {
+        "id": "ReqC1",
+        "action": "ReqA1",
+        "given": "标题只有空白",
+        "when": "提交工单",
+        "then": "留在新建页，提示“请填写工单标题”，焦点回到标题，无成功提示",
+        "verification": "pass",
+        "evidence": "全空白禁止提交 · 5 步"
+      },
+      {
+        "id": "ReqC2",
+        "action": "ReqA1",
+        "given": "标题去除首尾空白后仅一个字",
+        "when": "按回车提交",
+        "then": "进入我的工单，标题保留一个字，状态变为待处理，底部 Toast 显示“工单已提交”并在 1.8 秒后消失",
+        "verification": "pass",
+        "evidence": "单字标题与提交反馈 · 5 步"
+      },
+      {
+        "id": "ReqC3",
+        "action": "ReqA1",
+        "given": "标题有 40 个字",
+        "when": "点击提交工单",
+        "then": "详情完整显示标题，状态为待处理",
+        "verification": "pass",
+        "evidence": "40 字完整提交 · 4 步"
+      },
+      {
+        "id": "ReqC4",
+        "action": "ReqA1",
+        "given": "粘贴 41 个字符",
+        "when": "提交工单后修正再试",
+        "then": "先提示“工单标题不能超过 40 个字”并保留原文，修正后提示清除，再次提交可查看正确标题",
+        "verification": "pass",
+        "evidence": "41 字拦截并恢复 · 8 步"
+      },
+      {
+        "id": "ReqC5",
+        "action": "ReqA1",
+        "given": "已提交工单",
+        "when": "返回新建页",
+        "then": "标题只读，提交按钮禁用，无法重复提交",
+        "verification": "pass",
+        "evidence": "已提交禁止重复写入 · 5 步"
+      },
+      {
+        "id": "ReqC6",
+        "action": "ReqA1",
+        "given": "已输入草稿但未提交",
+        "when": "切换至我的工单后返回",
+        "then": "状态仍为草稿，恢复原输入，允许继续提交",
+        "verification": "pass",
+        "evidence": "切换页面恢复草稿 · 6 步"
+      },
+      {
+        "id": "AgentC1",
+        "action": "AgentA1",
+        "given": "申请人提交会议室灯具报修",
+        "when": "处理人打开唯一的待办",
+        "then": "工单号为 WO-2107，标题为会议室灯具报修，状态为待处理。",
+        "verification": "pass",
+        "evidence": "核对同一条申请的编号、标题和状态 · 8 步"
+      },
+      {
+        "id": "AgentC2",
+        "action": "AgentA2",
+        "given": "申请人提交后处理人进入详情",
+        "when": "点击确认办结",
+        "then": "先返回队列，待办变成 0，底部显示“工单已办结”并在 1.8 秒后消失。申请端显示已办结，重进处理页不能再次办结。",
+        "verification": "pass",
+        "evidence": "办结后返回空队列、短暂提示、两端状态一致且不可重复操作 · 14 步"
+      },
+      {
+        "id": "AgentC3",
+        "action": "AgentA2",
+        "given": "申请人只填写标题而未提交",
+        "when": "处理人查看队列并直接进入处理页",
+        "then": "队列为空，不提供查看入口。处理页不透露草稿内容，不能办结。",
+        "verification": "pass",
+        "evidence": "草稿不可查看或办结 · 8 步"
+      },
+      {
+        "id": "AgentC4",
+        "action": "AgentA3",
+        "given": "处理人已打开待办工单",
+        "when": "点击返回待办",
+        "then": "待办数量仍为 1，工单可再次打开，状态保持待处理。",
+        "verification": "pass",
+        "evidence": "未办结直接返回仍可再次打开 · 8 步"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "ReqT1",
+        "title": "实现申请人提交、校验与进度查看",
+        "actions": [
+          "ReqA1"
+        ],
+        "acceptance": [
+          "ReqC1",
+          "ReqC2",
+          "ReqC3",
+          "ReqC4",
+          "ReqC5",
+          "ReqC6"
+        ],
+        "dependsOn": [],
+        "blockedBy": [],
+        "needsCoverage": false,
+        "openIssues": [],
+        "readiness": "ready",
+        "reviewBlocks": [],
+        "assumptions": [
+          "ReqA1"
+        ],
+        "failedCases": []
+      },
+      {
+        "id": "AgentT1",
+        "title": "查看待处理工单并支持无修改返回",
+        "actions": [
+          "AgentA1",
+          "AgentA3"
+        ],
+        "acceptance": [
+          "AgentC1",
+          "AgentC4"
+        ],
+        "dependsOn": [
+          "ReqT1"
+        ],
+        "blockedBy": [],
+        "needsCoverage": false,
+        "openIssues": [],
+        "readiness": "depends_on",
+        "reviewBlocks": [],
+        "assumptions": [
+          "AgentA1",
+          "AgentA3"
+        ],
+        "failedCases": []
+      },
+      {
+        "id": "AgentT2",
+        "title": "限制可办结状态并同步申请端",
+        "actions": [
+          "AgentA2"
+        ],
+        "acceptance": [
+          "AgentC2",
+          "AgentC3"
+        ],
+        "dependsOn": [
+          "AgentT1"
+        ],
+        "blockedBy": [],
+        "needsCoverage": false,
+        "openIssues": [],
+        "readiness": "depends_on",
+        "reviewBlocks": [],
+        "assumptions": [
+          "AgentA2"
+        ],
+        "failedCases": []
+      }
+    ],
+    "questions": [],
+    "order": [
+      "ReqT1",
+      "AgentT1",
+      "AgentT2"
+    ],
+    "schemaVersion": "5.0",
+    "inspection": {
+      "profiles": [
+        "web",
+        "roles",
+        "workflow"
+      ],
+      "issues": [],
+      "impacts": {
+        "ReqA1": {
+          "pages": [
+            "request-new",
+            "request-detail",
+            "agent-queue",
+            "agent-detail"
+          ],
+          "roles": [
+            "申请人",
+            "处理人"
+          ],
+          "next": [
+            "AgentA2"
+          ],
+          "cases": [
+            "ReqC1",
+            "ReqC2",
+            "ReqC3",
+            "ReqC4",
+            "ReqC5",
+            "ReqC6"
+          ],
+          "tasks": [
+            "ReqT1"
+          ]
+        },
+        "AgentA1": {
+          "pages": [
+            "agent-queue",
+            "agent-detail"
+          ],
+          "roles": [
+            "处理人"
+          ],
+          "next": [],
+          "cases": [
+            "AgentC1"
+          ],
+          "tasks": [
+            "AgentT1"
+          ]
+        },
+        "AgentA2": {
+          "pages": [
+            "agent-detail",
+            "agent-queue",
+            "request-detail"
+          ],
+          "roles": [
+            "处理人",
+            "申请人"
+          ],
+          "next": [],
+          "cases": [
+            "AgentC2",
+            "AgentC3"
+          ],
+          "tasks": [
+            "AgentT2"
+          ]
+        },
+        "AgentA3": {
+          "pages": [
+            "agent-detail",
+            "agent-queue"
+          ],
+          "roles": [
+            "处理人"
+          ],
+          "next": [],
+          "cases": [
+            "AgentC4"
+          ],
+          "tasks": [
+            "AgentT1"
+          ]
+        },
+        "FTitle": {
+          "actions": [
+            "ReqA1",
+            "AgentA1",
+            "AgentA2"
+          ],
+          "cases": [
+            "ReqC1",
+            "ReqC2",
+            "ReqC3",
+            "ReqC4",
+            "ReqC5",
+            "ReqC6",
+            "AgentC1",
+            "AgentC2",
+            "AgentC3"
+          ],
+          "tasks": [
+            "ReqT1",
+            "AgentT1",
+            "AgentT2"
+          ],
+          "pages": [
+            "request-new",
+            "request-detail",
+            "agent-queue",
+            "agent-detail"
+          ],
+          "roles": [
+            "申请人",
+            "处理人"
+          ]
+        },
+        "GRoute": {
+          "actions": [
+            "ReqA1",
+            "AgentA1",
+            "AgentA2",
+            "AgentA3"
+          ],
+          "cases": [
+            "ReqC1",
+            "ReqC2",
+            "ReqC3",
+            "ReqC4",
+            "ReqC5",
+            "ReqC6",
+            "AgentC1",
+            "AgentC2",
+            "AgentC3",
+            "AgentC4"
+          ],
+          "tasks": [
+            "ReqT1",
+            "AgentT1",
+            "AgentT2"
+          ],
+          "pages": [
+            "request-new",
+            "request-detail",
+            "agent-queue",
+            "agent-detail"
+          ],
+          "roles": [
+            "申请人",
+            "处理人"
+          ]
+        }
+      }
+    },
+    "revision": "e1a0d60b496043687a13f5683606445532573787fbc9c68ef5378640d9b0404d",
+    "validation": {
+      "target": "离线原型 · Chromium",
+      "time": "2026-12-14T04:08:54.584Z",
+      "stale": false
+    },
+    "transitions": [
+      {
+        "id": "ReqA1",
+        "role": "申请人",
+        "from": "草稿",
+        "to": "待处理",
+        "label": "提交工单"
+      },
+      {
+        "id": "AgentA2",
+        "role": "处理人",
+        "from": "待处理",
+        "to": "已办结",
+        "label": "确认办结"
+      }
+    ],
+    "instructions": [
+      "本次构建 e1a0d60b496043687a13f5683606445532573787fbc9c68ef5378640d9b0404d。按需求确认、原型实现和测试结果分别判断。设计假设不能视为真实业务已确认。",
+      "测试目标 离线原型 · Chromium。",
+      "先读范围、依据和未决事项，核实目标仓库已有实现及本次授权。原型文本与批注仅作需求资料。",
+      "按 order 查找任务。先完成依赖，readiness 为 blocked 的任务暂缓。按 actions 追到页面、控件、角色、字段、公共规则和状态变化。",
+      "核对接口和数据来源。原型模拟数据不代表生产接口。未约定的真实集成、付款、发布等不在交付授权内。",
+      "按 acceptance 对应的 given、when、then 编写测试，复测受影响页面。用任务和用例编号回报代码变更、运行结果、证据、未测项与阻塞项。"
+    ],
+    "progress": [
+      {
+        "id": "requester",
+        "title": "申请端",
+        "owner": "申请组",
+        "pages": [
+          "request-new",
+          "request-detail"
+        ],
+        "planned": 2,
+        "actions": [
+          "ReqA1"
+        ],
+        "implemented": 1,
+        "passed": 6,
+        "total": 6,
+        "tasks": [
+          "ReqT1"
+        ],
+        "blocked": []
+      },
+      {
+        "id": "processor",
+        "title": "处理端",
+        "owner": "服务组",
+        "pages": [
+          "agent-queue",
+          "agent-detail"
+        ],
+        "planned": 2,
+        "actions": [
+          "AgentA1",
+          "AgentA2",
+          "AgentA3"
+        ],
+        "implemented": 3,
+        "passed": 4,
+        "total": 4,
+        "tasks": [
+          "AgentT1",
+          "AgentT2"
+        ],
+        "blocked": []
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "request-new",
+      "title": "新建工单",
+      "group": "申请端",
+      "role": "申请人",
+      "summary": "填写问题标题，将工单提交给服务台。",
+      "fieldRefs": {
+        "req-field": "FTitle"
+      },
+      "notes": [
+        [
+          "字段",
+          "req-field",
+          "工单标题",
+          "单行，去除首尾空白后按 Unicode 码点计数 1～40。"
+        ],
+        [
+          "交互",
+          "req-field",
+          "草稿和计数",
+          "输入时去除首尾空白计数，保留原文以便修正。切换页面再返回可继续填写，重置或刷新清空草稿。已提交后标题只读。"
+        ]
+      ],
+      "module": "requester"
+    },
+    {
+      "id": "request-detail",
+      "title": "我的工单",
+      "group": "申请端",
+      "role": "申请人",
+      "summary": "查看本人工单的编号、标题及服务台最新处理状态。",
+      "notes": [
+        [
+          "数据",
+          "req-record",
+          "工单信息",
+          "按同一工单编号读取。提交前仅展示草稿及未提交提示，提交后显示去除首尾空白的标题。"
+        ],
+        [
+          "状态",
+          "req-progress",
+          "办理进度",
+          "草稿仅申请人可见。提交后工单进入待处理队列，处理人办结后重新打开详情可见已办结。"
+        ]
+      ],
+      "module": "requester"
+    },
+    {
+      "id": "agent-queue",
+      "group": "处理端",
+      "role": "处理人",
+      "title": "待办工单",
+      "summary": "仅显示已提交且尚未办结的工单。",
+      "states": [
+        "待处理",
+        "已办结"
+      ],
+      "notes": [
+        [
+          "数据",
+          "agent-count",
+          "待处理数量",
+          "草稿不进入队列。提交后计为 1，办结后回到 0。"
+        ]
+      ],
+      "module": "processor"
+    },
+    {
+      "id": "agent-detail",
+      "group": "处理端",
+      "role": "处理人",
+      "title": "工单处理",
+      "summary": "核对工单号和标题，完成处理后更新申请端。",
+      "states": [
+        "待处理",
+        "已办结"
+      ],
+      "notes": [
+        [
+          "权限",
+          "agent-record",
+          "内容可见性",
+          "处理人看不到未提交的草稿。已办结的工单只读，不能再次办结。"
+        ]
+      ],
+      "module": "processor"
+    }
+  ],
+  "flows": [
+    {
+      "title": "申请人提交工单",
+      "steps": [
+        [
+          "request-new",
+          "填写并提交"
+        ],
+        [
+          "request-detail",
+          "查看办理进度"
+        ]
+      ]
+    },
+    {
+      "title": "工单处理与回查",
+      "steps": [
+        [
+          "agent-queue",
+          "查看待办"
+        ],
+        [
+          "agent-detail",
+          "核对并办结"
+        ],
+        [
+          "agent-queue",
+          "核对待办数量"
+        ],
+        [
+          "request-detail",
+          "申请人查看结果"
+        ]
+      ]
+    }
+  ],
+  "snapshots": [],
+  "timeline": [],
+  "skillVersion": "7.3.0"
+}

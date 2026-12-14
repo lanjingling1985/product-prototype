@@ -1,0 +1,132 @@
+{
+  "revision": "aaac648b4ff9ea12f361faf08af07bc17db357197dc033ab1652c5be52c24d99",
+  "time": "2026-12-14T04:08:47.597Z",
+  "target": "离线原型 · Chromium",
+  "results": [
+    {
+      "id": "C1",
+      "status": "pass",
+      "detail": "空白退回 · 5 步"
+    },
+    {
+      "id": "C2",
+      "status": "pass",
+      "detail": "退回原因与待办 · 8 步"
+    },
+    {
+      "id": "C3",
+      "status": "pass",
+      "detail": "同意去向和提示时长 · 6 步"
+    },
+    {
+      "id": "C4",
+      "status": "pass",
+      "detail": "失败重试 · 8 步"
+    },
+    {
+      "id": "C5",
+      "status": "pass",
+      "detail": "补充后回到原申请 · 11 步"
+    },
+    {
+      "id": "C6",
+      "status": "pass",
+      "detail": "空值校验 · 7 步"
+    },
+    {
+      "id": "C7",
+      "status": "pass",
+      "detail": "财务复核 · 8 步"
+    },
+    {
+      "id": "C8",
+      "status": "pass",
+      "detail": "未通过不能复核 · 3 步"
+    },
+    {
+      "id": "C9",
+      "status": "pass",
+      "detail": "首尾去空白 · 3 步"
+    },
+    {
+      "id": "C10",
+      "status": "pass",
+      "detail": "199 加一 · 5 步"
+    },
+    {
+      "id": "C11",
+      "status": "pass",
+      "detail": "拒绝第 201 字 · 3 步"
+    },
+    {
+      "id": "C12",
+      "status": "pass",
+      "detail": "整段插入 201 字 · 6 步"
+    },
+    {
+      "id": "C13",
+      "status": "pass",
+      "detail": "表情计数 · 2 步"
+    },
+    {
+      "id": "C15",
+      "status": "pass",
+      "detail": "全空格补充 · 8 步"
+    },
+    {
+      "id": "C16",
+      "status": "pass",
+      "detail": "补充长度上限 · 10 步"
+    },
+    {
+      "id": "C17",
+      "status": "pass",
+      "detail": "高铁逐票金额 · 4 步"
+    },
+    {
+      "id": "C18",
+      "status": "pass",
+      "detail": "凭证按行隔离 · 7 步"
+    },
+    {
+      "id": "C19",
+      "status": "pass",
+      "detail": "三种关闭方式 · 10 步"
+    },
+    {
+      "id": "C20",
+      "status": "pass",
+      "detail": "退回提示 · 4 步"
+    },
+    {
+      "id": "C21",
+      "status": "pass",
+      "detail": "草稿恢复 · 11 步"
+    },
+    {
+      "id": "C22",
+      "status": "pass",
+      "detail": "复核提示 · 6 步"
+    },
+    {
+      "id": "C23",
+      "status": "pass",
+      "detail": "申请人留在本页 · 10 步"
+    },
+    {
+      "id": "C24",
+      "status": "pass",
+      "detail": "切页取消 · 8 步"
+    },
+    {
+      "id": "C25",
+      "status": "pass",
+      "detail": "超时重试 · 8 步"
+    },
+    {
+      "id": "C26",
+      "status": "pass",
+      "detail": "多单据隔离 · 12 步"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "title": "组件体验",
+  "version": "V2.0",
+  "start": "web",
+  "scope": "本地组件交互示例，页面切换后恢复示例数据。",
+  "pages": [
+    {
+      "kit": "web",
+      "id": "web",
+      "title": "客户跟进",
+      "group": "Web 管理后台",
+      "role": "客户经理",
+      "summary": "蓝灰后台，强调数据对齐与批量浏览。",
+      "notes": [
+        [
+          "交互",
+          "preview",
+          "Element Plus",
+          "按公司名称筛选，可完成或撤销回访。"
+        ]
+      ]
+    },
+    {
+      "kit": "mobile",
+      "id": "mobile",
+      "title": "到店预约",
+      "group": "移动端",
+      "role": "客户",
+      "summary": "青绿色移动界面，以单个任务为中心。",
+      "notes": [
+        [
+          "交互",
+          "preview",
+          "Vant",
+          "先选日期和时间，再确认或取消预约。"
+        ]
+      ]
+    },
+    {
+      "kit": "ai",
+      "id": "ai",
+      "title": "业务助手",
+      "group": "AI 助手",
+      "role": "业务专员",
+      "summary": "低干扰阅读布局，区分用户消息、回复与参考资料。",
+      "notes": [
+        [
+          "交互",
+          "preview",
+          "Element Plus X",
+          "使用模拟回复。可展开资料、停止生成或重试。"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "title": "界面对比",
+      "steps": [
+        [
+          "web",
+          "后台"
+        ],
+        [
+          "mobile",
+          "移动端"
+        ],
+        [
+          "ai",
+          "AI"
+        ]
+      ]
+    }
+  ]
+}

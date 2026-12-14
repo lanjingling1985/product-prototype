@@ -1,0 +1,53 @@
+.kit iframe{display:block;width:100%;border:0;height:400px}
+
+#actor{margin-bottom:8px;width:100%}
+#catalog summary{color:#626c80;margin:14px 0 6px;font-size:13px;cursor:pointer}
+#catalog details details{margin-left:10px}
+.entry{display:flex;align-items:center;gap:4px}
+.star{padding:3px;color:#939aaf}
+.star svg{width:14px}
+.star[aria-pressed=true] svg{fill:#f4bf55;color:#bf8220}
+.viewbar{gap:4px}
+.viewbar select,.viewbar input{background:white;font:12px/18px inherit;padding:4px;border:1px solid #e2e4ec;color:#555e70;border-radius:5px}
+.viewbar input{width:62px}
+.viewbar button svg,.bar button svg{height:16px;width:16px}
+.viewbar button{padding:5px}
+.bar{gap:5px}
+.bar>.row{gap:6px}
+.bar #title{max-width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.right{resize:horizontal;min-width:262px;max-width:42vw;direction:rtl}
+.right>*{direction:ltr}
+.fold .right{display:none}
+
+#review{margin:16px 4px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer}
+#noteInput{margin-top:12px}
+#pending{color:var(--ink)}
+.comment{margin-top:12px;overflow-wrap:anywhere;font-size:13px;border-top:1px solid var(--line);padding-top:10px}
+.comment p{margin:6px 0}
+.comment button{color:var(--ink)}
+.mapbar{float:right;position:sticky;top:0;z-index:1}
+.mapbar button{height:34px}
+.lanes{display:grid;width:max-content;position:relative;align-items:center;background:repeating-linear-gradient(#fff 0 99px,#ebeaf4 99px 100px);grid-auto-rows:100px;border-block:1px solid #ebeaf4}
+.lanes>svg{position:absolute;inset:0;width:100%;height:100%;stroke:#7961d4;fill:none;stroke-width:1.6;pointer-events:none}
+.lanes strong{font-size:13px;padding-left:15px;overflow-wrap:anywhere}
+.lanes button{width:137px;padding:8px 4px;flex-direction:column;gap:4px;font-size:13px;position:relative;text-wrap:balance}
+dialog p{max-height:55vh;overflow:auto}
+@media(min-width:1081px) and (max-width:1210px){.bar .viewbar{gap:1px}.viewbar input{width:51px}.bar{padding:0 7px}.bar #title{max-width:95px}}
+.mapbody{user-select:none;cursor:grab}
+.tree{min-width:600px}
+.right #notes{flex:none}
+
+@media(max-width:1080px){.fold .right.open{display:flex}
+.right{max-width:92vw;resize:none}
+#fold{display:none}
+}
+
+@media(max-width:720px){#version,#history{display:none}
+.bar{height:46px}
+.right{min-width:0}
+.tree{min-width:0}
+.mapbar button{padding:4px 8px}
+.bar #title{max-width:32vw}
+.device button{gap:5px}
+}

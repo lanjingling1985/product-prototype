@@ -1,0 +1,34 @@
+[
+  {"id": "ReqC1", "title": "全空白禁止提交", "steps": [
+    ["fill", "#req-title", "   "], ["click", "#req-submit"],
+    ["assert", "#req-error", {"contains":"请填写工单标题"}],
+    ["assert", "#req-title", {"value":"   ","focus":true}], ["hidden", ".toast"]
+  ]},
+  {"id": "ReqC2", "title": "单字标题与提交反馈", "steps": [
+    ["fill", "#req-title", " 测 "], ["press", "#req-title", "Enter"],
+    ["assert", "#req-subject", {"textContent":"测"}], ["assert", "#req-status", {"contains":"待处理"}],
+    ["duration", ".toast", ["工单已提交", 1350, 2600]]
+  ]},
+  {"id": "ReqC3", "title": "40 字完整提交", "steps": [
+    ["fill", "#req-title", "1234567890123456789012345678901234567890"], ["click", "#req-submit"],
+    ["assert", "#req-subject", {"textContent":"1234567890123456789012345678901234567890"}],
+    ["assert", "#req-status", {"contains":"待处理"}]
+  ]},
+  {"id": "ReqC4", "title": "41 字拦截并恢复", "steps": [
+    ["input", "#req-title", "12345678901234567890123456789012345678901"], ["click", "#req-submit"],
+    ["assert", "#req-error", {"contains":"工单标题不能超过 40 个字"}],
+    ["assert", "#req-title", {"value":"12345678901234567890123456789012345678901","focus":true}],
+    ["fill", "#req-title", "投影仪无信号"], ["assert", "#req-error", {"textContent":""}],
+    ["click", "#req-submit"], ["assert", "#req-subject", {"textContent":"投影仪无信号"}]
+  ]},
+  {"id": "ReqC5", "title": "已提交禁止重复写入", "steps": [
+    ["fill", "#req-title", "打印机卡纸"], ["click", "#req-submit"], ["click", "#previous"],
+    ["assert", "#req-title", {"value":"打印机卡纸","readOnly":true}],
+    ["assert", "#req-submit", {"disabled":true}]
+  ]},
+  {"id": "ReqC6", "title": "切换页面恢复草稿", "steps": [
+    ["fill", "#req-title", "无法连接网络"], ["click", ".navbtn[data-go='request-detail']"],
+    ["assert", "#req-status", {"contains":"草稿"}], ["click", "#previous"],
+    ["assert", "#req-title", {"value":"无法连接网络"}], ["assert", "#req-submit", {"disabled":false}]
+  ]}
+]

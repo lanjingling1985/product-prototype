@@ -1,0 +1,1311 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>产品原型</title>
+<!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1f2532;--ink:#6750dc;--soft:#f1efff;--line:#e7e9ef;--sub:#697284;--brand:#007e73;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;border-radius:6px;transition:background .15s,color .15s}
+button:hover{background:#f1f3f7}
+button:focus-visible{outline:2px solid var(--ink)}
+svg{height:17px;width:17px;flex:none}
+b,h1,h2,h3{font-weight:600}
+h1,h2,h3,p{margin:0}
+h2{font-size:15px}
+h3{font-size:14px}
+small,.small{font-size:12px;color:var(--sub)}
+.row,header,.split,.tools,.brand,.navbtn,article h2,.receipt,.step,.tags{display:flex;align-items:center;gap:10px}
+.split,header{justify-content:space-between}
+header{height:62px;border-bottom:1px solid var(--line);padding:0 22px;position:relative}
+.brand{font-size:16px}
+.logo{background:var(--ink);color:white;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
+.logo svg{width:21px;height:21px}
+.project{padding-left:16px;margin-left:6px;border-left:1px solid #d9dce5;font-size:14px;color:#535d70}
+.device{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:#f3f4f7;border:1px solid var(--line);padding:3px;border-radius:8px}
+.device button{width:42px;height:28px;color:#6b7382}
+.device button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #11142b23}
+.cmd{padding:0 13px;height:34px;font-size:13px;font-weight:500}
+.violet{background:var(--ink);color:white}
+.violet:hover{background:#523ec1}
+.tools{gap:12px}
+.tools .cmd:first-child{color:var(--sub)}
+.layout{display:flex;height:calc(100dvh - 62px)}
+aside{overflow:auto;background:white;padding:22px 16px;width:clamp(195px,16vw,245px);flex:none;display:flex;flex-direction:column}
+.left{border-right:1px solid var(--line)}
+.right{width:clamp(275px,22vw,330px);border-left:1px solid var(--line);padding:22px 20px}
+.asidehead{margin:0 7px 16px}
+.navbtn{height:39px;text-align:left;width:100%;padding:0 12px;justify-content:flex-start;margin-bottom:4px;color:#515969;font-size:13px;gap:11px}
+.navbtn svg{color:#778197}
+.navbtn.on,.navbtn.on svg{background:var(--soft);color:var(--ink);font-weight:600}
+.navbtn.on:after{content:"";margin-left:auto;border-radius:50%;width:6px;height:6px;background:var(--ink)}
+hr{height:1px;width:100%;border:0;background:var(--line);margin:21px 0}
+.navbtn small{font:12px Consolas;color:#878fa0}
+.foot{margin-top:auto;padding:30px 8px 0;line-height:2}
+.foot .row{font-size:13px;gap:6px}
+.foot .row:before{content:"";background:#12a890;width:7px;height:7px;border-radius:50%}
+.pane{flex:1;min-width:0;display:flex;flex-direction:column;background-color:#f5f6fa;background-image:radial-gradient(#dde0eb .85px,transparent .95px);background-size:16px 16px}
+.bar{padding:0 26px;height:55px;flex:none;font-size:13px;color:#5d6678}
+.bar svg{width:15px}
+.bar b{color:#292f40}
+.switch{width:30px;height:17px;background:#b4bbc8;border-radius:12px;padding:3px}
+.switch:before{display:block;border-radius:50%;background:white;content:"";width:11px;height:11px}
+.marks .switch{background:var(--ink)}
+.marks .switch:before{margin-left:auto}
+.scroll{overflow:auto;flex:1;padding:2px 28px 30px;scroll-behavior:smooth}
+article{background:white;max-width:900px;margin:0 auto;border:1px solid #dfe3ea;box-shadow:0 4px 16px #21284309,0 1px 3px #21284308;border-radius:8px;container-type:inline-size;color:#192f36;--sub:#62747e;font-variant-numeric:tabular-nums}
+article>section{position:relative;padding:21px 28px;border-bottom:1px solid var(--line)}
+article>section:last-child{border:0}
+.mark{position:absolute;top:20px;left:-12px;display:none}
+.marks:not(.demo) .mark{display:flex}
+.num{background:var(--ink);color:white;justify-content:center;align-items:center;border-radius:50%;width:21px;height:21px;font:600 12px Arial;flex:none;display:inline-flex}
+.mark.num{box-shadow:0 0 0 2px white,0 2px 6px #271d6830;display:none}
+.mark:hover,.active .mark{background:#422bb3;box-shadow:0 0 0 4px #dbd5ff}
+section.active{outline:2px solid #9988ef;outline-offset:-2px}
+.about{font-size:13px;color:#5c6679;line-height:1.8;margin-top:11px}
+.right hr{margin:20px 0}
+.right .count{color:var(--ink);background:var(--soft)}
+.note{display:block;text-align:left;width:100%;margin:11px 0 0;padding:11px 9px;border:1px solid transparent}
+.note p{margin:7px 0 0 30px;font-size:13px;line-height:1.75;color:#616a7b}
+.note .row{gap:9px}
+.note.selected{background:#f6f4ff;border-color:#dcd6ff}
+.note.selected b{color:#5842bd}
+.note small{margin-left:auto;font-size:11px;background:#f0f3f6;padding:1px 6px;border-radius:4px}
+.note b{font-size:14px}
+.result{padding:12px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.mobile article{max-width:390px}
+.demo aside,.demo .bar,.demo .device,.demo .mark,.drawer,.veil{display:none}
+.demo .scroll{padding-top:28px}
+.demo .pane{background:#f4f6f7}
+.demo section{outline:none}
+dialog{border:none;border-radius:8px;max-width:min(410px,92vw);width:100%;padding:24px;color:inherit;box-shadow:0 14px 65px #10182c30}
+dialog::backdrop,.veil{background:#17213652}
+dialog p{margin:18px 0;color:#546472;white-space:pre-wrap;line-height:2}
+dialog .action{margin-left:auto;display:flex}
+.close{padding:5px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9;color:white;background:#253039;padding:9px 18px;border-radius:6px;font-size:13px;white-space:nowrap}
+.toast:empty,[hidden]{display:none!important}
+
+@media(max-width:1080px){.drawer{display:flex;padding:5px}
+.bar{padding:0 16px}
+aside{position:fixed;top:62px;bottom:0;z-index:3;display:none}
+.left{left:0;width:220px}
+.right{right:0;width:min(310px,88vw)}
+aside.open{display:flex}
+.veil.open{display:block;position:fixed;inset:62px 0 0;z-index:2;border-radius:0}
+.veil:hover{background:#17213652}
+}
+
+@media(max-width:720px){.project,.device,.crumb,.resetText{display:none}
+header{padding:0 13px}
+.tools{gap:2px}
+.bar{height:47px;padding:0 9px}
+.bar .row{gap:5px}
+.scroll{padding:2px 17px 18px}
+.demo .scroll{padding:12px 7px}
+.brand{font-size:14px}
+.cmd{padding:0 9px}
+.logo{height:28px;width:28px}
+}
+
+
+.device{position:static;transform:none}
+.device button{width:76px;font-size:13px}
+.viewbar{display:flex;align-items:center;gap:7px}
+.viewbar button{padding:5px}
+.viewbar button.on{color:var(--ink);background:#eae6ff}
+
+#find,select{padding:7px;border-radius:6px;font:inherit;font-size:13px;border:1px solid #dde0ea;color:inherit;background:white;min-width:0}
+#find{width:100%}
+.left h3{margin:16px 8px 7px;font-size:12px;color:var(--sub)}
+.navbtn{height:auto;min-height:38px;text-align:left}
+
+#board{height:calc(100dvh - 62px);overflow:auto;background:#f7f8fb;padding:36px 6%}
+
+.paper{max-width:1050px;margin:auto}
+.paper>h1{font-size:24px}
+.paper h2{margin:25px 0 10px;font-size:17px}
+.paper p{color:#596478;line-height:1.9;margin:6px 0}
+.paper button{padding:8px 12px;color:var(--ink);background:white;border:1px solid #dedef1}
+.paper button:hover{border-color:var(--ink)}
+
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;border-top:1px solid #bfc3d4;margin-top:30px}
+.branch{padding-left:25px;border-left:1px solid #bfc3d4}
+.branch button{display:flex;position:relative;width:100%;margin-bottom:15px;justify-content:space-between;padding:15px}
+.branch button:before{content:'';width:25px;border-top:1px solid #bfc3d4;position:absolute;left:-26px}
+
+.path{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:15px 0 25px;border-bottom:1px solid #dddfea}
+.path button{flex-direction:column;min-width:124px;gap:2px;padding:15px}
+.path svg{color:#8785ae}
+
+#board .doc{padding:18px 0;border-bottom:1px solid #dce1ea}
+.doc b{color:#394254}
+.note{margin:6px 0 0;padding:8px 6px}
+.note p{margin-top:4px}
+.right{padding:20px 15px}
+.right hr{margin:14px 0}
+.navbtn.on:after{flex:none}
+.bar{padding:0 16px}
+
+[data-key]{position:relative}
+.active[data-key]{outline:2px solid #9988ef;outline-offset:-2px}
+.mark.num{left:-11px;top:15px;z-index:1}
+.mark+ .mark{top:43px}
+.mark+ .mark+ .mark{top:71px}
+
+@media(max-width:950px){.project{display:none}
+}
+
+@media(max-width:720px){header{height:92px;flex-wrap:wrap;gap:0}
+.device{display:flex;order:3;width:100%;justify-content:center}
+.device button{width:25%}
+.layout,#board{height:calc(100dvh - 92px)}
+aside,.veil.open{top:92px}
+.viewbar{display:none}
+.bar{padding:0 7px}
+.path{flex-direction:column}
+.path svg{transform:rotate(90deg)}
+.path button{width:100%}
+.demo header{height:50px}
+.demo .layout{height:calc(100dvh - 50px)}
+.paper h1{font-size:19px}
+.bar b{max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+
+.kit iframe{display:block;width:100%;border:0;height:400px}
+
+#actor{margin-bottom:8px;width:100%}
+#catalog summary{color:#626c80;margin:14px 0 6px;font-size:13px;cursor:pointer}
+#catalog details details{margin-left:10px}
+.entry{display:flex;align-items:center;gap:4px}
+.star{padding:3px;color:#939aaf}
+.star svg{width:14px}
+.star[aria-pressed=true] svg{fill:#f4bf55;color:#bf8220}
+.viewbar{gap:4px}
+.viewbar select,.viewbar input{background:white;font:12px/18px inherit;padding:4px;border:1px solid #e2e4ec;color:#555e70;border-radius:5px}
+.viewbar input{width:62px}
+.viewbar button svg,.bar button svg{height:16px;width:16px}
+.viewbar button{padding:5px}
+.bar{gap:5px}
+.bar>.row{gap:6px}
+.bar #title{max-width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.right{resize:horizontal;min-width:262px;max-width:42vw;direction:rtl}
+.right>*{direction:ltr}
+.fold .right{display:none}
+
+#review{margin:16px 4px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer}
+#noteInput{margin-top:12px}
+#pending{color:var(--ink)}
+.comment{margin-top:12px;overflow-wrap:anywhere;font-size:13px;border-top:1px solid var(--line);padding-top:10px}
+.comment p{margin:6px 0}
+.comment button{color:var(--ink)}
+.mapbar{float:right;position:sticky;top:0;z-index:1}
+.mapbar button{height:34px}
+.lanes{display:grid;width:max-content;position:relative;align-items:center;background:repeating-linear-gradient(#fff 0 99px,#ebeaf4 99px 100px);grid-auto-rows:100px;border-block:1px solid #ebeaf4}
+.lanes>svg{position:absolute;inset:0;width:100%;height:100%;stroke:#7961d4;fill:none;stroke-width:1.6;pointer-events:none}
+.lanes strong{font-size:13px;padding-left:15px;overflow-wrap:anywhere}
+.lanes button{width:137px;padding:8px 4px;flex-direction:column;gap:4px;font-size:13px;position:relative;text-wrap:balance}
+dialog p{max-height:55vh;overflow:auto}
+@media(min-width:1081px) and (max-width:1210px){.bar .viewbar{gap:1px}.viewbar input{width:51px}.bar{padding:0 7px}.bar #title{max-width:95px}}
+.mapbody{user-select:none;cursor:grab}
+.tree{min-width:600px}
+.right #notes{flex:none}
+
+@media(max-width:1080px){.fold .right.open{display:flex}
+.right{max-width:92vw;resize:none}
+#fold{display:none}
+}
+
+@media(max-width:720px){#version,#history{display:none}
+.bar{height:46px}
+.right{min-width:0}
+.tree{min-width:0}
+.mapbar button{padding:4px 8px}
+.bar #title{max-width:32vw}
+.device button{gap:5px}
+}
+
+.delivery .device button{width:auto;padding:0 11px}
+.delivery .device{flex-shrink:0}
+
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.links button,#inspect,.paper .links button{padding:5px 9px;color:var(--ink);border:1px solid #dddcef;background:white;font-size:13px}
+.links button.chosen,#inspect[aria-pressed=true],.links button:hover{background:var(--soft);border-color:#a89bea}
+.links svg{width:12px}
+.logic,.pair{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.logic details{margin-top:10px}
+.pair{margin:9px 0}
+.pair small{display:block;color:#576284}
+.logic summary{font-weight:600}
+.inspecting [data-logic]{outline:3px solid #a28aed;cursor:help}
+#logicPane{border-bottom:1px solid var(--line);margin-bottom:15px;padding-bottom:10px}
+
+.docline{display:grid;grid-template-columns:68px 1fr minmax(90px,25%);border-bottom:1px solid #dfe3eb;gap:14px;align-items:start;padding:18px 0;overflow-wrap:anywhere}
+.docline>.links{margin:0}
+.docline p{font-size:14px;margin:4px 0}
+#query{width:100%;padding:10px;border-radius:5px;border:1px solid #dfdeea;margin:12px 0 4px;font:inherit}
+.indexbar{position:sticky;top:-36px;background:#f7f8fb;padding:5px 0;z-index:1}
+
+
+@media(max-width:1100px){.delivery .project,.delivery #version{display:none}
+.delivery .device button{padding:0 6px}
+}
+
+@media(max-width:840px){.delivery header{height:94px;flex-wrap:wrap;gap:0}
+.delivery .device{display:flex;order:3;width:100%;justify-content:space-evenly}
+.delivery.demo .device{display:none}
+.delivery.demo header{height:48px}
+.delivery .device button{font-size:12px;padding:0 6px}
+.delivery #board,.delivery .layout{height:calc(100dvh - 94px)}
+.delivery.demo .layout{height:calc(100dvh - 48px)}
+.delivery.solo .layout{height:100dvh}
+.delivery .device svg{display:none}
+.docline{display:block}
+.delivery #board{padding:14px}
+.indexbar{top:-14px}
+.delivery .paper .split{flex-wrap:wrap}
+.delivery aside,.delivery .veil.open{top:94px}
+}
+.component{border-bottom:1px solid var(--line);padding:0 3px}
+.component>summary{display:flex;align-items:center;gap:9px;min-height:45px;font-size:14px;padding:7px 0}
+.component>summary:hover,.component[open]>summary{color:var(--ink)}
+.component>summary small{margin-left:auto;font-size:12px}
+.component>summary svg{width:15px;color:#798296}
+.component[open]>summary svg{transform:rotate(180deg)}
+.component-body{font-size:13px;line-height:1.7;padding:0 4px 14px 29px;color:#414d63;overflow-wrap:anywhere}
+.component-body .pair{margin-top:2px}
+.component-body .pair small{color:#5a519b;font-weight:600}
+.component-body summary,.related summary{color:#6153ad;font-size:13px;line-height:1.8}
+.scenario{margin:8px 0}
+.scenario small{display:inline-block;margin-right:6px;color:#5e4dc2;font-weight:600}
+.related{padding:14px 0}
+.focused{outline:2px solid #ac9def;outline-offset:2px}
+.control-anchor{position:relative;display:inline-flex;align-items:stretch}
+.control-anchor>.mark{top:-9px;left:-7px}
+@container(max-width:580px){.actions .control-anchor{flex:1;min-width:0}}
+#inspect{white-space:nowrap}
+.right .split{flex-wrap:wrap}
+.demo article .focused{outline:none}
+#reviewTools{display:flex;gap:8px;margin:8px 0 2px}
+#reviewTools button{font-size:12px;color:#5949ae;padding:4px 10px;background:#f5f4fc}
+#reviewTools button[aria-pressed=true]{color:white;background:var(--ink)}
+#reviewTools button svg{width:14px}
+#gapBody,#routeBody{line-height:1.7;font-size:13px;color:#525c70;padding:8px 0}
+body:not(.demo) .gapMode .missingSpec{outline:2px dashed #cb531a;outline-offset:2px}
+body:not(.demo) .inspecting :is([data-action-id],[data-go],[data-note]){outline:2px solid #aa9af8;cursor:help}
+.colRule>summary{margin:8px 0}
+.colRule[open]>summary{font-weight:600}
+.popupSpec{border-left:2px solid #cfc6ff;padding-left:10px}
+.right .component-body .logic{overflow-wrap:anywhere}
+dialog #detail{white-space:pre-line}
+
+.scrollTable{overflow:auto} .matrix table{border-collapse:collapse;background:white;width:100%;font-size:13px}.matrix th,.matrix td{padding:10px 14px;text-align:left;border-bottom:1px solid #e7eaf2;min-width:100px}.matrix th{color:#525d78;background:#f0f1f6}
+#matches button{font-size:12px;display:block;text-align:left;padding:6px;color:var(--ink)}#previous,#magnify{padding:4px;color:var(--ink)}#previous:disabled{opacity:.3}
+#endPreview,.gapToggle{font-size:12px;padding:5px;color:var(--ink);background:var(--soft)}#markMode{width:88px;padding:3px}#reviewTools{flex-wrap:wrap}
+.reading .right{width:min(510px,90vw);max-width:90vw}.reading .right :is(.logic,.pair,.component-body,.scenario){font-size:15px}
+body[data-mark="hover"] .mark{opacity:0}body[data-mark="hover"] :hover>.mark,body[data-mark="hover"] .mark:focus{opacity:1}body[data-mark="actions"] .mark:not(.actionMark){display:none!important}
+.testline{color:#21635c;font-size:12px;line-height:1.8;margin:5px 0}
+#impactChoice{width:100%}.left>*{flex-shrink:0}.right>*{flex-shrink:0}
+@media(max-width:720px){.reading .right{min-width:0}.bar .row{min-width:0}}
+
+#tabs7,.handoff7{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#tabs7{margin:8px 0 4px}
+#tabs7 button,.handoff7 button,#timeline7 button{font:inherit;font-size:12px;border:0;color:#495563;background:transparent;padding:6px 9px;border-radius:5px;cursor:pointer}
+#tabs7 button[aria-pressed=true],.handoff7 button,#timeline7 button{color:#28589c;background:#e9f1ff}
+.navbtn small{color:#08796b;font-size:11px;margin-left:auto;white-space:nowrap}
+.diff7{overflow-wrap:anywhere}
+.diff7 ins,.diff7 del{display:block;padding:6px;margin-bottom:5px;color:#913b34;background:#fff2ee}
+.diff7 ins{background:#e6f6ee;color:#13624d;text-decoration:none}
+.handoff7{gap:12px;font-size:13px;color:#535f6c;margin:12px 0}
+.handoff7 select,#timeline7 select{font:inherit;border:1px solid #d5dce4;border-radius:5px;padding:6px;background:white;color:#203040;max-width:100%}
+#timeline7{padding:22px;width:min(440px,92vw);max-height:80vh;border:0;border-radius:8px;color:#263546;font-size:14px;line-height:1.6}
+#timeline7 .split{display:flex;justify-content:space-between;margin-bottom:14px}
+#timeline7::backdrop{background:#101b2b66}
+.demo #history,.demo #tabs7,.demo .diff7{display:none!important}
+
+.summary{border-radius:8px 8px 0 0;background:#eff9f7;padding-top:24px;padding-bottom:23px}
+.summary h1{font-size:21px;line-height:1.5;margin:8px 0 9px}
+.tag{font-size:12px;display:inline-flex;align-items:center;gap:6px;border-radius:5px;padding:2px 8px;background:#fff0cf;color:#9d5b00;font-weight:600}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.approved .tag{background:#cdf1e8;color:var(--brand)}
+.returned .tag{background:#ffe1dd;color:#b2433a}
+.avatar{display:grid;place-items:center;color:#04685c;background:#c9ebe5;border-radius:50%;height:24px;width:24px;font-weight:bold;font-size:12px}
+.person{font-size:13px;color:#435c62;gap:8px}
+.person small{margin-left:6px}
+.amount{text-align:right;color:#056c61;white-space:nowrap}
+.amount strong{font-size:30px;line-height:1.35;display:block}
+.amount strong span{font-size:20px;margin-right:3px}
+.amount small{color:#536f70}
+.count{font-size:12px;color:#757e8e;background:#f2f4f7;border-radius:4px;font-weight:400;padding:1px 6px}
+.table{margin-top:14px;font-size:13px}
+.tr{display:grid;grid-template-columns:1.6fr .94fr .69fr .8fr;gap:8px;align-items:center;border-bottom:1px solid #edf0f3;min-height:48px;padding:0 12px}
+.th{min-height:31px;background:#f6f8fa;border:0;color:var(--sub);font-size:12px}
+.tr:last-child{border:0}
+.tr>*:last-child{text-align:right}
+.receipt{color:var(--brand);font-size:13px;justify-self:start;gap:4px;padding:4px}
+.receipt svg{width:14px}
+.receipt:hover{background:#e5f6f3}
+.box{display:grid;place-items:center;background:#eaf1ff;color:#4275cf;height:29px;width:29px;border-radius:7px;flex:none}
+.hotel{background:#f0eaff;color:#8355bd}
+.car{background:#fff2db;color:#ad6b0e}
+.steps{display:flex;align-items:center;gap:16px;margin-top:17px;justify-content:space-between}
+.step{flex:none;font-size:13px;gap:9px}
+.step small{display:block;margin-top:1px}
+.dot{height:30px;width:30px;border-radius:50%;display:grid;place-items:center;background:#edf1f4;color:#818e9e}
+.done .dot{background:#ddf6ee;color:var(--brand)}
+.current .dot{background:var(--brand);color:white}
+.current b{color:var(--brand)}
+.connector{height:1px;flex:1;background:#dce3e7}
+.connector.done{background:#77cbbb}
+.red .dot{background:#ffe2df;color:#ac423d}
+textarea{width:100%;display:block;border:1px solid #d6dce2;border-radius:6px;padding:10px 12px;height:70px;margin:12px 0 15px;resize:vertical;font-size:13px}
+textarea:focus{border-color:var(--brand);outline:2px solid #00847716}
+textarea::placeholder{color:#8a95a1}
+.actions{display:flex;gap:12px;justify-content:flex-end}
+.action{min-width:98px;height:37px;border:1px solid #cfd7dd;font-weight:600;padding:0 16px}
+.ok{color:white;background:var(--brand);border:0}
+.ok:hover{background:#00695f}
+.err{color:#b8432f;font-size:13px;margin-bottom:12px}
+@container(max-width:580px){
+ article>section{padding:17px 18px}
+.summary{align-items:flex-start;flex-direction:column}
+.summary h1{font-size:18px}
+.amount{display:flex;gap:10px;align-items:baseline}
+.amount strong{font-size:22px}
+.tr{grid-template-columns:1fr auto;gap:3px;padding:9px 0}
+.th{display:none}
+.tr .row{grid-area:1/1}
+.tr b{grid-area:1/2;align-self:center}
+.tr .date{padding-left:39px}
+.receipt{justify-self:end;padding:0}
+.steps{gap:5px;align-items:flex-start}
+.step{flex-direction:column;text-align:center;gap:4px}
+.connector{margin-top:15px}
+.step small{font-size:11px}
+.actions button{flex:1}
+.person{font-size:12px;flex-wrap:wrap}
+.person small{margin:0}
+.tags{flex-wrap:wrap}
+.dot{width:26px;height:26px}
+
+}
+
+@media(max-height:860px) and (min-width:1081px){article>section{padding-top:14px;padding-bottom:14px}
+.steps,.table{margin-top:10px}
+.tr{min-height:42px}
+.th{min-height:28px}
+.bar{height:47px}
+textarea{height:55px;margin:9px 0 12px}
+.mark{top:14px}
+}
+
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:9px 16px}
+
+.tabs button{padding:6px 10px;color:var(--sub);font-size:13px}
+
+.tabs .chosen{color:var(--brand);background:#e7f5f1;font-weight:600}
+
+.work h1{font-size:21px;margin:0 0 28px}
+.work p,.work h2{margin:16px 0}
+.work p,.extra{overflow-wrap:anywhere}
+.extra{margin-top:10px}
+.work .action{margin:4px 12px 4px 0}
+.actions{margin-top:10px}
+
+@container(max-width:580px){.tabs{gap:3px;padding:8px}
+.tabs button{font-size:12px;padding:5px}
+.summary>div{max-width:100%}
+}
+
+article [data-key="manager"] .mark{left:-21px;top:0!important}
+article [data-key="opinion"] .mark{left:-38px;top:0!important}
+article [data-key="result"]>.mark{top:76px!important}
+@container(max-width:580px){article [data-key="opinion"] .mark{left:-28px}}
+.claim{padding:10px 0 18px;border-bottom:1px solid var(--line)}.trail{font-size:12px;color:#526972;margin-top:15px}article button:disabled{cursor:wait;opacity:.7}
+
+</style></head>
+<body class="marks">
+<header>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><b>原型工作台</b><span class="project"></span></div>
+  <div class="device"><button data-view="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg> 架构</button><button data-view="flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg> 流程</button><button data-view="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg> 原型</button></div>
+<div class="tools"><button id="history" title="版本记录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> <span id="version"></span></button><button class="cmd" id="reset" title="重置演示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span class="resetText">重置</span></button><button class="cmd violet" id="mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> 演示模式</button></div>
+</header>
+<div class="layout">
+  <aside class="left">
+    <h2 class="asidehead">页面目录</h2><select id="actor" aria-label="预览角色"></select><input id="find" type="search" placeholder="搜索页面、规则、用例" aria-label="搜索页面或角色"><div id="matches"></div><nav id="catalog"></nav><button id="endPreview" hidden>退出预览并还原</button><div id="scenes"></div><div class="foot"><div class="row">模拟数据</div><small id="stats"></small></div></aside>
+<main class="pane"><div class="bar split">
+<div class="row"><button class="drawer" title="页面目录" id="openLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button><button id="previous" disabled title="返回上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><b id="title"></b></div>
+<div class="viewbar"><button class="on" data-device id="desktop" title="桌面预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button><button data-device id="tablet" title="平板预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg></button><button data-device id="phone" title="手机预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></button><input type="number" min="280" max="2200" value="900" id="width" title="自定义宽度"><select title="预览缩放" id="zoom"><option value=".5">50%</option><option value=".75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option></select></div>
+<div class="row"><button title="复制本机页面链接" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button title="折叠或展开说明" id="fold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button><button id="toggle" aria-pressed="true"><span class="switch"></span>显示标注</button><button class="drawer" title="查看页面说明" id="openRight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg></button></div></div>
+    <div class="scroll">
+      <article></article></div></main>
+<aside class="right"><div class="split"><h2>页面说明</h2><small id="role"></small></div><p class="about" id="about"></p><hr>
+<div class="split"><h2>业务逻辑</h2><button id="inspect" title="查看控件规则" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg> 查逻辑</button><select id="filter" aria-label="按类型筛选"></select></div><div id="reviewTools"><button title="放大说明" id="magnify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button><select id="markMode" aria-label="标注显示"><option value="all">全部标注</option><option value="actions">仅交互</option><option value="hover">悬停</option><option value="off">隐藏</option></select><button id="gaps" title="检查遗漏" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg> <span id="gapLabel">查漏</span></button><button id="relations" title="查看关联页面、任务和用例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg> 关联</button></div><div id="gapBody" hidden></div><div id="routeBody" hidden></div><div id="notes"></div><details id="review"><summary>评审意见 · <span id="pending"></span> 待处理</summary><textarea id="noteInput" placeholder="本机评审意见" maxlength="1000"></textarea><button id="sendReview" class="cmd violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg> 添加意见</button><div id="reviews"></div></details></aside>
+<button class="veil" aria-label="关闭侧栏"></button></div>
+<div id="board" hidden></div>
+<dialog><div class="split"><h2 id="receiptTitle"></h2><button class="close" title="关闭">@X</button></div><p id="detail"></p><button class="action ok">完成</button></dialog>
+<div class="toast" role="status"></div>
+<script type="application/json" id="prototype-data">{"title":"费用管理系统","scope":"两笔模拟差旅报销，主管审批后交财务复核，不执行付款。","start":"review","pages":[{"id":"inbox","title":"待我审批","group":"主管工作台","role":"部门主管","summary":"查看当前需要处理的单据。","notes":[["页面","list","待办范围","仅显示等待主管审批的记录。"],["验收","list","待办变化","主管处理后待办减少一条，重新提交后恢复。"]],"states":["待审批","已同意"]},{"id":"review","title":"审批详情","group":"主管工作台","role":"部门主管","summary":"核对费用和凭证，决定同意申请或退回补充。","states":["待审批","已同意","已退回","提交失败","已复核","下次同意超时"],"notes":[["数据","summary","申请金额","金额取当前申请三项明细之和，主管只能查看。"],["数据","table","费用明细","按费用项目展示本次申请的三条明细。"],["业务","steps","审批流转","先由主管核对，再由财务复核。复核结束后不执行付款。"],["字段","opinion","审批意见","上限 200 个 UTF-16 单元。普通汉字占 1，部分表情占 2。退回时去除首尾空白后必填。"]],"fieldRefs":{"opinion":"F3"},"columns":{"table":[["费用项目","显示项目名称，重复类别按明细编号区分。"],["发生日期","跨日显示起止日期，单日只显示一次。"],["凭证","按明细统计，点击张数只查看该行。","A5"],["金额","人民币元，保留两位小数，合计与申请总额一致。"]]}},{"id":"done","title":"已处理","group":"主管工作台","role":"部门主管","summary":"查看本轮已处理的申请和意见。","notes":[["状态","list","本轮记录","重新提交开启新一轮审批，当前记录移回待办。"]],"states":["已同意","已退回","已复核"]},{"id":"edit","title":"补充申请","group":"员工工作台","role":"申请人","summary":"查看主管退回原因，补充说明后重新提交。","notes":[["字段","edit","补充说明","重提时去除首尾空白后必填，最多 200 个 UTF-16 单元"],["交互","edit","草稿保留","切换页面时保留未提交的补充说明；成功提交、重置或刷新浏览器后清空。"]],"fieldRefs":{"edit":"F4"},"states":["已退回","待审批"]},{"id":"audit","title":"财务复核","group":"财务工作台","role":"财务专员","summary":"核对已获主管同意的单据，确认复核结果。","notes":[["页面","audit","单据详情","展示申请人、金额和主管意见，复核前可打开原始单据。"]],"states":["已同意","已复核"]}],"flows":[{"title":"主管同意","steps":[["inbox","选择待办"],["review","核对并同意"],["done","查看结果"],["audit","确认复核"]]},{"title":"退回补充","steps":[["review","填写原因并退回"],["edit","补充后重新提交"],["inbox","返回待办"],["review","重新审批"]]}],"version":"V6.0","changes":[{"label":"预览","before":"切换状态覆盖草稿","after":"预览使用副本，支持返回"},{"label":"验收","before":"仅记录预期","after":"分别显示确认、实现、独立验证结果"}],"history":["V6.0　场景隔离、异步反馈与独立验收","V5.0　凭证弹窗、动态入口、操作反馈与查漏","V4.0　按组件阅读业务逻辑，按任务验收，按场景走查","V3.1　页面内展示开发前验收条件、输入限制与边界示例","V3.0　汇报、业务规则和 AI 交接","V2.0　多角色泳道、设备预览、本地评审、控件定位","V1.0　五页审批与退回重提"],"delivery":{"purpose":"核对多笔报销的流转、角色限制和异常恢复。","boundary":"仅演示内部流转。账号、真实凭证、后端存储和付款均未接入。","basis":"示例约定，供模拟实现与评审，未获真实业务确认。","states":["待审批","已退回","已同意","已复核"],"globals":[{"id":"G1","text":"同一申请使用稳定 ID。处理成功后才更新待办、已处理和详情。","source":"跨页一致性约定"},{"id":"G2","text":"仅当前负责角色可以执行对应动作。已处理记录只读，禁止重复处理。","source":"示例角色分工"}],"fields":[{"id":"F1","key":"claimId","label":"申请编号","type":"string","constraint":"必填，跨轮次保持不变"},{"id":"F2","key":"amountFen","label":"申请金额","type":"integer","constraint":"明细相加，单位为分，示例 268000；界面按元显示"},{"id":"F3","key":"comment","label":"审批意见","type":"string","constraint":"上限 200 个 UTF-16 单元。普通汉字占 1，部分表情占 2。退回时去除首尾空白后必填。","maxLength":200,"unit":"UTF-16"},{"id":"F4","key":"supplement","label":"补充说明","type":"string","constraint":"重提时去除首尾空白后必填，最多 200 个 UTF-16 单元","maxLength":200,"unit":"UTF-16"},{"id":"F5","key":"status","label":"审批状态","type":"enum","constraint":"仅允许声明的状态，提交失败保留原状态"},{"id":"F6","key":"receiptIds","type":"array","label":"凭证","constraint":"按费用明细 ID 关联，只读。展示张数，不同明细不能混用。"}],"actions":[{"id":"A1","label":"退回","page":"review","control":"reject","from":"待审批","to":"已退回","fields":["F1","F5","F3"],"rules":["G1","G2"],"result":"主管填写意见，待办移入已处理，申请人看到原因。","failure":"空白时聚焦意见，不改变状态。","affects":["inbox","done","edit"],"reverseRequired":true,"feedback":[{"on":"success","kind":"toast","page":"review","text":"已退回申请人","ms":1800,"description":"成功后留在「审批详情」，在底部显示 Toast「已退回申请人」，1.8 秒后自动消失。"},{"on":"invalid","kind":"inline","page":"review","text":"请填写退回原因。","description":"校验失败后留在「审批详情」，在字段旁显示「请填写退回原因。」"}],"decision":"assumed","implementation":"implemented","pendingRequired":true,"pending":"提交中锁定当前表单，禁止重复操作。","interruption":"切换页面取消未完成的模拟提交，保留输入并保持原状态。","role":"部门主管"},{"id":"A2","label":"同意","page":"review","control":"approve","from":"待审批","to":"已同意","fields":["F1","F5","F2","F3"],"rules":["G1","G2"],"result":"允许意见留空，交财务复核。","failure":"失败保留意见和待办，允许重试。","affects":["inbox","done","audit"],"feedback":[{"on":"success","kind":"toast","page":"done","text":"操作成功","ms":1800,"description":"成功后先进入「已处理」，在底部显示 Toast「操作成功」，1.8 秒后自动消失。"},{"on":"failure","kind":"inline","page":"review","text":"提交失败，审批意见已保留。","description":"提交失败后留在「审批详情」，在字段旁显示「提交失败，审批意见已保留。」"}],"decision":"assumed","implementation":"implemented","pendingRequired":true,"pending":"提交中锁定当前表单，禁止重复操作。","interruption":"切换页面取消未完成的模拟提交，保留输入并保持原状态。","role":"部门主管"},{"id":"A3","label":"重新提交","page":"edit","control":"send","from":"已退回","to":"待审批","fields":["F1","F5","F4"],"rules":["G1","G2"],"result":"原申请回到主管待办，清除本轮旧意见，展示补充说明。","failure":"补充为空时保留退回状态。","affects":["inbox","done","review"],"feedback":[{"on":"success","kind":"toast","page":"inbox","text":"已重新提交","ms":1800,"description":"成功后先进入「待我审批」，在底部显示 Toast「已重新提交」，1.8 秒后自动消失。限定当前角色时留在原页更新状态，提示不变。"},{"on":"invalid","kind":"toast","page":"edit","text":"请填写补充说明","ms":1800,"description":"校验失败后留在「补充申请」，在底部显示 Toast「请填写补充说明」，1.8 秒后自动消失。"}],"decision":"assumed","implementation":"implemented","pendingRequired":true,"pending":"提交中锁定当前表单，禁止重复操作。","interruption":"切换页面取消未完成的模拟提交，保留输入并保持原状态。","role":"申请人"},{"id":"A4","label":"确认复核","page":"audit","control":"confirm","from":"已同意","to":"已复核","fields":["F1","F5","F2"],"rules":["G1","G2"],"result":"复核完成，详情只读，未付款。","failure":"未获主管同意时不可提交。","affects":["review","done"],"feedback":[{"on":"success","kind":"toast","page":"audit","text":"复核已完成","ms":1800,"description":"成功后留在「财务复核」，在底部显示 Toast「复核已完成」，1.8 秒后自动消失。"}],"decision":"assumed","implementation":"implemented","pendingRequired":true,"pending":"提交中锁定当前表单，禁止重复操作。","interruption":"切换页面取消未完成的模拟提交，保留输入并保持原状态。","role":"财务专员"},{"id":"A5","kind":"view","page":"review","control":"receipt","label":"查看凭证","parent":"table","column":3,"fields":["F6"],"rules":[],"result":"打开对应费用的只读凭证，不改变审批状态。","failure":"凭证不可用时不展示其他行的数据。","affects":[],"overlay":{"id":"receiptDialog","type":"弹窗","title":"模拟凭证","content":"显示费用项目、逐张金额和合计。高铁往返两张，每张 553 元；酒店一张，026 单为 1,360 元，027 单为 1,160 元；市内交通一张 214 元。","close":"右上角关闭、完成按钮或 Esc。返回原行并保留审批意见。"},"decision":"assumed","implementation":"implemented","role":"部门主管"}],"cases":[{"id":"C1","action":"A1","given":"待审批时，意见为空或只有空白","when":"点击退回","then":"显示“请填写退回原因。”并将焦点移回意见框，单据留在待办","verification":"untested"},{"id":"C9","action":"A1","given":"意见只含一个汉字且前后有空格时","when":"点击退回","then":"去除首尾空格，申请人只看到该汉字","verification":"untested"},{"id":"C10","action":"A1","given":"意见中已有 199 个汉字","when":"再输入 1 个汉字","then":"计数显示 200 / 200，允许退回","verification":"untested"},{"id":"C11","action":"A1","given":"意见已满 200 个汉字","when":"继续输入第 201 个汉字","then":"输入框保留原有 200 个汉字，计数不再增加","verification":"untested"},{"id":"C12","action":"A1","given":"意见框为空","when":"粘贴 201 个汉字","then":"仅保留前 200 个；提交后申请人看到相同的 200 个汉字","verification":"untested"},{"id":"C13","action":"A1","given":"意见框为空","when":"输入一个 😀","then":"计数显示 2 / 200，按浏览器的 UTF-16 单元计数","verification":"untested"},{"id":"C3","action":"A2","given":"待审批且意见留空","when":"点击同意","then":"先进入已处理，底部提示“操作成功”，1.8 秒后消失。仅新增一条记录，财务可复核","verification":"untested"},{"id":"C15","action":"A3","given":"补充说明只有空格","when":"点击重新提交","then":"提示“请填写补充说明”，申请仍为已退回","verification":"untested"},{"id":"C16","action":"A3","given":"已退回且补充说明为空","when":"粘贴 201 个汉字后重新提交","then":"保留前 200 个汉字并带回主管待办，申请编号不变","verification":"untested"},{"id":"C2","action":"A1","given":"申请待审批时","when":"填写“缺票”并退回","then":"本单从待办移除，申请人可见“缺票”","verification":"untested"},{"id":"C4","action":"A2","given":"模拟提交失败","when":"核对原意见后重新提交","then":"失败时原页显示错误且不出现成功提示，重试成功才跳转并提示“操作成功”，仅一条记录","verification":"untested"},{"id":"C5","action":"A3","given":"已退回","when":"填写补充后重提","then":"原编号回到待办，主管可见补充，本单移出已处理","verification":"untested"},{"id":"C6","action":"A3","given":"已退回，未填写任何内容","when":"空白重提","then":"显示校验提示，原状态保留","verification":"untested"},{"id":"C7","action":"A4","given":"已同意","when":"确认复核并返回详情","then":"状态已复核，复核按钮消失","verification":"untested"},{"id":"C8","action":"A4","given":"待审批","when":"查看财务复核页","then":"无法确认复核","verification":"untested"},{"id":"C17","action":"A5","given":"审批意见已有草稿","when":"点击高铁的 2 张","then":"弹窗只显示高铁往返两笔各 553 元，总计 1,106 元","verification":"untested"},{"id":"C18","action":"A5","given":"026 单打开过高铁凭证","when":"分别查看酒店、市内交通","then":"仅显示所选项目金额 1,360 元或 214 元，没有上一行数据","verification":"untested"},{"id":"C19","action":"A5","given":"凭证已打开","when":"分别用关闭、完成或 Esc 返回","then":"回到原行，草稿和审批状态不变","verification":"untested"},{"id":"C20","action":"A1","given":"原因有效","when":"点击退回","then":"留在审批详情，底部提示“已退回申请人”，1.8 秒后消失","verification":"untested"},{"id":"C21","action":"A3","given":"全部角色下补充说明未提交","when":"切到其他页面再返回","then":"当前演示保留草稿，提交成功后回到待办并提示“已重新提交”1.8 秒","verification":"untested"},{"id":"C22","action":"A4","given":"财务待复核","when":"确认复核","then":"留在财务页，底部提示“复核已完成”，1.8 秒后消失","verification":"untested"},{"id":"C23","action":"A3","given":"限定申请人且已退回","when":"补充后提交","then":"留在补充申请，显示已重新提交，状态为待审批","verification":"untested"},{"id":"C24","action":"A2","given":"同意提交中","when":"切到其他页后返回","then":"保留意见，状态仍为待审批","verification":"untested"},{"id":"C25","action":"A2","given":"下一次同意超时","when":"提交后重试","then":"第一次保留意见，重试只生成一次成功记录","verification":"untested"},{"id":"C26","action":"A2","given":"两条待办","when":"处理其中一条","then":"027 单仍待审批，总额 2,480 元，酒店凭证 1,160 元","verification":"untested"}],"questions":[{"id":"Q1","text":"历史轮次保存多久、谁可查阅？","impact":"历史查询及持久化设计","owner":"业务负责人"}],"tasks":[{"id":"T1","title":"主管审批及两个列表","actions":["A1","A2"],"dependsOn":[],"blockedBy":[],"acceptance":["C1","C2","C3","C4","C9","C10","C11","C12","C13","C20","C24","C25","C26"],"needsCoverage":false,"openIssues":[],"readiness":"ready","reviewBlocks":[],"assumptions":["A1","A2"],"failedCases":[]},{"id":"T2","title":"退回补充与重提","actions":["A3"],"dependsOn":["T1"],"blockedBy":[],"acceptance":["C5","C6","C15","C16","C21","C23"],"needsCoverage":false,"openIssues":[],"readiness":"depends_on","reviewBlocks":[],"assumptions":["A3"],"failedCases":[]},{"id":"T3","title":"复核及重复操作限制","actions":["A4"],"dependsOn":["T1"],"blockedBy":[],"acceptance":["C7","C8","C22"],"needsCoverage":false,"openIssues":[],"readiness":"depends_on","reviewBlocks":[],"assumptions":["A4"],"failedCases":[]},{"id":"T4","title":"历史轮次查询与留存","actions":[],"dependsOn":["T2"],"blockedBy":["Q1"],"acceptance":[],"needsCoverage":false,"openIssues":["Q1"],"readiness":"blocked","reviewBlocks":[],"assumptions":[],"failedCases":[]},{"id":"T5","title":"按费用行查看凭证与返回","actions":["A5"],"dependsOn":[],"blockedBy":[],"acceptance":["C17","C18","C19"],"needsCoverage":false,"openIssues":[],"readiness":"ready","reviewBlocks":[],"assumptions":["A5"],"failedCases":[]}],"initialState":"待审批","terminalStates":["已复核"],"decisions":[{"title":"退回后重新提交","conditions":{"预览角色":["全部角色","申请人"],"补充说明":["有效","空白"]},"rows":[{"when":["全部角色","有效"],"action":"A3","outcome":"进入主管待办，提示已重新提交"},{"when":["申请人","有效"],"action":"A3","outcome":"留在原页，提示已重新提交"},{"when":["全部角色","空白"],"action":"A3","outcome":"提示补充说明，保持已退回"},{"when":["申请人","空白"],"action":"A3","outcome":"提示补充说明，保持已退回"}]}],"order":["T1","T2","T3","T4","T5"],"schemaVersion":"5.0","inspection":{"profiles":["web","mobile","roles","workflow"],"issues":[],"impacts":{"A1":{"pages":["review","inbox","done","edit"],"roles":["部门主管","申请人"],"next":["A3"],"cases":["C1","C9","C10","C11","C12","C13","C2","C20"],"tasks":["T1"]},"A2":{"pages":["review","inbox","done","audit"],"roles":["部门主管","财务专员"],"next":["A4"],"cases":["C3","C4","C24","C25","C26"],"tasks":["T1"]},"A3":{"pages":["edit","inbox","done","review"],"roles":["申请人","部门主管"],"next":["A1","A2"],"cases":["C15","C16","C5","C6","C21","C23"],"tasks":["T2"]},"A4":{"pages":["audit","review","done"],"roles":["财务专员","部门主管"],"next":[],"cases":["C7","C8","C22"],"tasks":["T3"]},"A5":{"pages":["review"],"roles":["部门主管"],"next":[],"cases":["C17","C18","C19"],"tasks":["T5"]},"F1":{"actions":["A1","A2","A3","A4"],"cases":["C1","C9","C10","C11","C12","C13","C2","C20","C3","C4","C24","C25","C26","C15","C16","C5","C6","C21","C23","C7","C8","C22"],"tasks":["T1","T2","T3"],"pages":["review","inbox","done","edit","audit"],"roles":["部门主管","申请人","财务专员"]},"F2":{"actions":["A2","A4"],"cases":["C3","C4","C24","C25","C26","C7","C8","C22"],"tasks":["T1","T3"],"pages":["review","inbox","done","audit"],"roles":["部门主管","财务专员"]},"F3":{"actions":["A1","A2"],"cases":["C1","C9","C10","C11","C12","C13","C2","C20","C3","C4","C24","C25","C26"],"tasks":["T1"],"pages":["review","inbox","done","edit","audit"],"roles":["部门主管","申请人","财务专员"]},"F4":{"actions":["A3"],"cases":["C15","C16","C5","C6","C21","C23"],"tasks":["T2"],"pages":["edit","inbox","done","review"],"roles":["申请人","部门主管"]},"F5":{"actions":["A1","A2","A3","A4"],"cases":["C1","C9","C10","C11","C12","C13","C2","C20","C3","C4","C24","C25","C26","C15","C16","C5","C6","C21","C23","C7","C8","C22"],"tasks":["T1","T2","T3"],"pages":["review","inbox","done","edit","audit"],"roles":["部门主管","申请人","财务专员"]},"F6":{"actions":["A5"],"cases":["C17","C18","C19"],"tasks":["T5"],"pages":["review"],"roles":["部门主管"]},"G1":{"actions":["A1","A2","A3","A4"],"cases":["C1","C9","C10","C11","C12","C13","C2","C20","C3","C4","C24","C25","C26","C15","C16","C5","C6","C21","C23","C7","C8","C22"],"tasks":["T1","T2","T3"],"pages":["review","inbox","done","edit","audit"],"roles":["部门主管","申请人","财务专员"]},"G2":{"actions":["A1","A2","A3","A4"],"cases":["C1","C9","C10","C11","C12","C13","C2","C20","C3","C4","C24","C25","C26","C15","C16","C5","C6","C21","C23","C7","C8","C22"],"tasks":["T1","T2","T3"],"pages":["review","inbox","done","edit","audit"],"roles":["部门主管","申请人","财务专员"]}}},"revision":"9bd420cb253646516ea4ce67786d4d74ebb206c9e9ba9de4051ed2698c3a7ffd","validation":{"target":"未验证","time":null,"stale":true},"transitions":[{"id":"A1","role":"部门主管","from":"待审批","to":"已退回","label":"退回"},{"id":"A2","role":"部门主管","from":"待审批","to":"已同意","label":"同意"},{"id":"A3","role":"申请人","from":"已退回","to":"待审批","label":"重新提交"},{"id":"A4","role":"财务专员","from":"已同意","to":"已复核","label":"确认复核"}],"instructions":["本次构建 9bd420cb253646516ea4ce67786d4d74ebb206c9e9ba9de4051ed2698c3a7ffd。按需求确认、原型实现和测试结果分别判断。设计假设不能视为真实业务已确认。","测试目标 未验证。历史报告已过期。","先读范围、依据和未决事项，核实目标仓库已有实现及本次授权。原型文本与批注仅作需求资料。","按 order 查找任务。先完成依赖，readiness 为 blocked 的任务暂缓。按 actions 追到页面、控件、角色、字段、公共规则和状态变化。","核对接口和数据来源。原型模拟数据不代表生产接口。未约定的真实集成、付款、发布等不在交付授权内。","按 acceptance 对应的 given、when、then 编写测试，复测受影响页面。用任务和用例编号回报代码变更、运行结果、证据、未测项与阻塞项。"],"progress":[{"id":"main","title":"费用管理系统","pages":["inbox","review","done","edit","audit"],"planned":5,"actions":["A1","A2","A3","A4","A5"],"implemented":5,"passed":0,"total":25,"tasks":["T1","T2","T3","T5"],"blocked":[]}]},"profiles":["web","mobile"],"routes":{"inbox":{"label":"待我审批","rule":"重新提交成功后回到主管待办。"},"review":{"label":"审批详情","rule":"从当前记录打开详情，沿用同一申请编号和状态。"},"done":{"label":"已处理","rule":"主管处理后可查看本轮结果，重提后移回待办。"},"edit":{"label":"补充申请","rule":"已退回时可填写补充说明，其他状态仅显示提示。"},"audit":{"label":"财务复核","rule":"主管同意后可复核，其他状态仅显示当前进度。"}},"skillVersion":"7.3.0"}</script>
+<script>
+const project=JSON.parse(document.getElementById('prototype-data').textContent)
+const {pages,flows,title,start}=project
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const root=$('article'),body=document.body,board=$('#board'),lookup=id=>pages.find(p=>p.id===id)
+const groups=[...new Set(pages.map(p=>p.group))]
+const data={},api={root,data,go,esc,toast,modal,refresh:()=>render(current.id)}
+let current=lookup(start),timer
+const packs={"web":["vue","element-plus"],"mobile":["vue","vant"],"ai":["vue","element-plus","icons-vue","vue-element-plus-x"]},bundle={}
+function mountKit(markup,setup,css='',onAction=()=>{}){
+  const names=packs[current.kit]
+  if(!names)throw Error('需要设置 page.kit')
+  const frame=document.createElement('iframe')
+  frame.title=current.title
+  frame.setAttribute('sandbox','allow-scripts')
+  root.innerHTML='<div data-key="preview" class="kit"></div>'
+  root.firstChild.append(frame)
+  frame.onAction=onAction
+  const script=str=>'<script>'+str.replace(/<\/script/gi,'<\\/script')+'<\/script>'
+  frame.srcdoc='<!doctype html><meta charset="utf-8"><style>body{margin:0;font:14px/1.6 system-ui;color:#203043}*{box-sizing:border-box}'+names.map(n=>bundle[n].css).join('\n')+css+'</style><div id="app">'+markup+'</div>'+names.map(n=>script(bundle[n].js+(n==='icons-vue'?'\nwindow.iconsVue=ElementPlusIconsVue':''))).join('')+script('const app=Vue.createApp({setup(){const emit=(action,value)=>parent.postMessage({action,value},"*");return ('+setup.toString()+')(Vue,emit)}});if(window.ElementPlus)app.use(ElementPlus);if(window.vant)app.use(vant);if(window.ElementPlusX)for(const [k,v] of Object.entries(ElementPlusX))if(v&&(v.setup||v.render))app.component(k,v);app.mount("#app");new ResizeObserver(()=>parent.postMessage({height:document.body.scrollHeight},"*")).observe(document.body)')
+}
+window.addEventListener('message',e=>{
+  const fr=root.querySelector('.kit iframe')
+  if(!fr||fr.contentWindow!==e.source||!e.data)return
+  if(e.data.height)fr.style.height=Math.min(Math.max(200,Number(e.data.height)),20000)+'px'
+  else if(e.data.action)fr.onAction(e.data.action,e.data.value)
+})
+api.mountKit=mountKit
+const key='prototype:v6:'+project.version+':'+location.pathname+':'+title
+let prefs={stars:[],feedback:[],closed:[]}
+try{Object.assign(prefs,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{toast('当前环境仅在本次预览保留记录')}}
+const roles=[...new Set(pages.map(p=>p.role))]
+let sceneName='',deviceId='desktop'
+function menu(){
+  const term=$('#find').value.trim().toLowerCase(),role=$('#actor').value
+  const list=pages.filter(p=>showPage7(p)&&(!role||p.role===role)&&[p.title,p.id,p.group,p.role].join(' ').toLowerCase().includes(term))
+  const line=p=>'<div class="entry"><button data-go="'+p.id+'" class="navbtn '+(p===current?'on':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> '+esc(p.title)+(pageMark7(p)?'<small>'+pageMark7(p)+'</small>':'')+'</button><button title="收藏页面" class="star" aria-pressed="'+prefs.stars.includes(p.id)+'" data-star="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button></div>'
+  function tree(items,path=''){
+    const map=new Map()
+    for(const p of items){
+      const k=p.group.slice(path.length).split('/')[0]
+      if(!map.has(k))map.set(k,[])
+      map.get(k).push(p)
+    }
+    return [...map].map(([k,arr])=>{
+      const parent=path+k
+      return '<details data-path="'+esc(parent)+'" '+(term||!prefs.closed.includes(parent)?'open':'')+'><summary>'+esc(k)+'</summary>'+arr.filter(p=>p.group===parent).map(line).join('')+tree(arr.filter(p=>p.group!==parent),parent+'/')+'</details>'
+    }).join('')
+  }
+  const fav=list.filter(p=>prefs.stars.includes(p.id))
+  $('#catalog').innerHTML=(fav.length?'<h3>收藏</h3>'+fav.map(line).join(''):'')+(tree(list)||'<p>未找到页面</p>')
+  for(const b of all('[data-star]'))b.onclick=()=>{const id=b.dataset.star;prefs.stars=prefs.stars.includes(id)?prefs.stars.filter(s=>s!==id):[...prefs.stars,id];save();menu()}
+  for(const d of all('#catalog details'))d.ontoggle=()=>{if(term||!d.isConnected)return;const k=d.dataset.path;prefs.closed=prefs.closed.filter(s=>s!==k);if(!d.open)prefs.closed.push(k);save()}
+}
+function feedback(){
+  const items=prefs.feedback.filter(i=>i.page===current.id)
+  $('#reviews').innerHTML=items.map(i=>'<div class="comment"><small>'+esc(i.component||'整页')+' · '+esc(i.scene||'默认状态')+' · '+esc(i.version)+'</small><p>'+esc(i.text)+'</p><button data-review="'+prefs.feedback.indexOf(i)+'">'+(i.done?'已处理 · 重新打开':'待处理 · 标记完成')+'</button></div>').join('')
+  $('#pending').textContent=items.filter(i=>!i.done).length
+  for(const b of all('[data-review]'))b.onclick=()=>{const item=prefs.feedback[b.dataset.review];item.done=!item.done;save();feedback()}
+}
+function sync(id,scene){
+  if(id!==current.id||scene)sceneName=scene||''
+  if(scene===undefined)sceneName=''
+  $('#noteInput').value=''
+  all('#scenes button').forEach(b=>b.classList.toggle('on',sceneName===b.textContent))
+  try{history.replaceState(null,'','#'+new URLSearchParams({page:id,scene:sceneName,role:$('#actor').value}))}catch{}
+  feedback()
+}
+function size(id){
+  deviceId=id
+  const w={desktop:0,tablet:768,phone:390,custom:Math.max(280,Math.min(Number($('#width').value)||390,2200))}[id]
+  $('#width').value=w||900
+  root.style.width=w?w+'px':'100%'
+  root.style.maxWidth=w?'none':'900px'
+  root.style.zoom=$('#zoom').value
+  for(const b of all('.viewbar [data-device]'))b.classList.toggle('on',b.id===id)
+}
+function graph(mode){
+  const paper=$('.paper')
+  paper.insertAdjacentHTML('afterbegin','<div class="mapbar"><button title="缩小"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><button title="重置比例">100%</button><button title="放大"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button></div>')
+  let scale=1
+  const content=document.createElement('div');content.className='mapbody'
+  while(paper.children.length>3)content.appendChild(paper.children[3])
+  paper.appendChild(content)
+  if(mode==='flow'){
+    content.innerHTML=flows.map(f=>{
+      const lanes=[...new Set(f.steps.map(([id])=>lookup(id).role))]
+      return '<h2>'+esc(f.title)+'</h2><div class="lanes" style="grid-template-columns:105px repeat('+f.steps.length+',155px)">'+lanes.map((r,y)=>'<strong style="grid-row:'+(y+1)+';grid-column:1">'+esc(r)+'</strong>').join('')+f.steps.map(([id,label],i)=>'<button style="grid-column:'+(i+2)+';grid-row:'+(lanes.indexOf(lookup(id).role)+1)+'" data-go="'+id+'"><b>'+(i+1)+' · '+esc(label)+'</b><small>'+esc(lookup(id).title)+'</small></button>').join('')+'</div>'
+    }).join('')
+    for(const lane of content.querySelectorAll('.lanes')){
+      const points=[...lane.querySelectorAll('button')]
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+      svg.setAttribute('width',lane.offsetWidth);svg.setAttribute('height',lane.offsetHeight)
+      points.slice(1).forEach((n,i)=>{
+        const from=points[i],x=from.offsetLeft+from.offsetWidth,y=from.offsetTop+from.offsetHeight/2,u=n.offsetLeft,v=n.offsetTop+n.offsetHeight/2
+        const path=document.createElementNS(svg.namespaceURI,'path')
+        path.setAttribute('d','M'+x+' '+y+' H'+(x+u)/2+' V'+v+' H'+(u-2)+' m-5 -4 l5 4 -5 4')
+        svg.append(path)
+      })
+      lane.prepend(svg)
+    }
+  }
+  all('.mapbar button').forEach((b,i)=>b.onclick=()=>{scale=i===1?1:Math.min(2,Math.max(.4,scale+(i-1)*.1));content.style.zoom=scale;all('.mapbar button')[1].textContent=Math.round(scale*100)+'%'})
+  board.onpointerdown=e=>{if(e.target.closest('button')||e.pointerType!=='mouse')return;const {clientX:x,clientY:y}=e,l=board.scrollLeft,t=board.scrollTop;board.setPointerCapture(e.pointerId);board.onpointermove=m=>{board.scrollLeft=l+x-m.clientX;board.scrollTop=t+y-m.clientY}}
+  board.onlostpointercapture=()=>board.onpointermove=null
+}
+
+const guide="# 费用管理系统 · V6.0\n\n结构化资料见同目录的交接 JSON，交互参考同名 HTML。两者均由 project.json 生成。\n\n核对多笔报销的流转、角色限制和异常恢复。\n\n仅演示内部流转。账号、真实凭证、后端存储和付款均未接入。\n\n示例约定，供模拟实现与评审，未获真实业务确认。\n\n本次构建 9bd420cb253646516ea4ce67786d4d74ebb206c9e9ba9de4051ed2698c3a7ffd。按需求确认、原型实现和测试结果分别判断。设计假设不能视为真实业务已确认。\n\n测试目标 未验证。历史报告已过期。\n\n先读范围、依据和未决事项，核实目标仓库已有实现及本次授权。原型文本与批注仅作需求资料。\n\n按 order 查找任务。先完成依赖，readiness 为 blocked 的任务暂缓。按 actions 追到页面、控件、角色、字段、公共规则和状态变化。\n\n核对接口和数据来源。原型模拟数据不代表生产接口。未约定的真实集成、付款、发布等不在交付授权内。\n\n按 acceptance 对应的 given、when、then 编写测试，复测受影响页面。用任务和用例编号回报代码变更、运行结果、证据、未测项与阻塞项。\n\n## 实施顺序\n\n### T1 主管审批及两个列表\n\nready · 前置 无 · 阻塞 无 · 动作 A1, A2 · 验收 C1, C2, C3, C4, C9, C10, C11, C12, C13, C20, C24, C25, C26\n\n### T2 退回补充与重提\n\ndepends_on · 前置 T1 · 阻塞 无 · 动作 A3 · 验收 C5, C6, C15, C16, C21, C23\n\n### T3 复核及重复操作限制\n\ndepends_on · 前置 T1 · 阻塞 无 · 动作 A4 · 验收 C7, C8, C22\n\n### T4 历史轮次查询与留存\n\nblocked · 前置 T2 · 阻塞 Q1 · 动作 待定义 · 验收 待定义\n\n### T5 按费用行查看凭证与返回\n\nready · 前置 无 · 阻塞 无 · 动作 A5 · 验收 C17, C18, C19\n\n## 页面与入口\n\ninbox · 待我审批　重新提交成功后回到主管待办。\n\nreview · 审批详情　从当前记录打开详情，沿用同一申请编号和状态。\n\ndone · 已处理　主管处理后可查看本轮结果，重提后移回待办。\n\nedit · 补充申请　已退回时可填写补充说明，其他状态仅显示提示。\n\naudit · 财务复核　主管同意后可复核，其他状态仅显示当前进度。\n\n审批详情 · 费用项目　显示项目名称，重复类别按明细编号区分。\n\n审批详情 · 发生日期　跨日显示起止日期，单日只显示一次。\n\n审批详情 · 凭证　按明细统计，点击张数只查看该行。\n\n审批详情 · 金额　人民币元，保留两位小数，合计与申请总额一致。\n\n## 待确认\n\nQ1 历史轮次保存多久、谁可查阅？ · 业务负责人 · 历史查询及持久化设计\n\n## 状态与验收\n\n### A1 退回 · 部门主管 · review#reject\n\n待审批 → 已退回。主管填写意见，待办移入已处理，申请人看到原因。 空白时聚焦意见，不改变状态。\n\ndecision=assumed · implementation=implemented\n\n提交中锁定当前表单，禁止重复操作。\n\n切换页面取消未完成的模拟提交，保留输入并保持原状态。\n\n成功后留在「审批详情」，在底部显示 Toast「已退回申请人」，1.8 秒后自动消失。\n\n校验失败后留在「审批详情」，在字段旁显示「请填写退回原因。」\n\n- C1　待审批时，意见为空或只有空白 → 点击退回 → 显示“请填写退回原因。”并将焦点移回意见框，单据留在待办 [untested]\n\n- C9　意见只含一个汉字且前后有空格时 → 点击退回 → 去除首尾空格，申请人只看到该汉字 [untested]\n\n- C10　意见中已有 199 个汉字 → 再输入 1 个汉字 → 计数显示 200 / 200，允许退回 [untested]\n\n- C11　意见已满 200 个汉字 → 继续输入第 201 个汉字 → 输入框保留原有 200 个汉字，计数不再增加 [untested]\n\n- C12　意见框为空 → 粘贴 201 个汉字 → 仅保留前 200 个；提交后申请人看到相同的 200 个汉字 [untested]\n\n- C13　意见框为空 → 输入一个 😀 → 计数显示 2 / 200，按浏览器的 UTF-16 单元计数 [untested]\n\n- C2　申请待审批时 → 填写“缺票”并退回 → 本单从待办移除，申请人可见“缺票” [untested]\n\n- C20　原因有效 → 点击退回 → 留在审批详情，底部提示“已退回申请人”，1.8 秒后消失 [untested]\n\n### A2 同意 · 部门主管 · review#approve\n\n待审批 → 已同意。允许意见留空，交财务复核。 失败保留意见和待办，允许重试。\n\ndecision=assumed · implementation=implemented\n\n提交中锁定当前表单，禁止重复操作。\n\n切换页面取消未完成的模拟提交，保留输入并保持原状态。\n\n成功后先进入「已处理」，在底部显示 Toast「操作成功」，1.8 秒后自动消失。\n\n提交失败后留在「审批详情」，在字段旁显示「提交失败，审批意见已保留。」\n\n- C3　待审批且意见留空 → 点击同意 → 先进入已处理，底部提示“操作成功”，1.8 秒后消失。仅新增一条记录，财务可复核 [untested]\n\n- C4　模拟提交失败 → 核对原意见后重新提交 → 失败时原页显示错误且不出现成功提示，重试成功才跳转并提示“操作成功”，仅一条记录 [untested]\n\n- C24　同意提交中 → 切到其他页后返回 → 保留意见，状态仍为待审批 [untested]\n\n- C25　下一次同意超时 → 提交后重试 → 第一次保留意见，重试只生成一次成功记录 [untested]\n\n- C26　两条待办 → 处理其中一条 → 027 单仍待审批，总额 2,480 元，酒店凭证 1,160 元 [untested]\n\n### A3 重新提交 · 申请人 · edit#send\n\n已退回 → 待审批。原申请回到主管待办，清除本轮旧意见，展示补充说明。 补充为空时保留退回状态。\n\ndecision=assumed · implementation=implemented\n\n提交中锁定当前表单，禁止重复操作。\n\n切换页面取消未完成的模拟提交，保留输入并保持原状态。\n\n成功后先进入「待我审批」，在底部显示 Toast「已重新提交」，1.8 秒后自动消失。限定当前角色时留在原页更新状态，提示不变。\n\n校验失败后留在「补充申请」，在底部显示 Toast「请填写补充说明」，1.8 秒后自动消失。\n\n- C15　补充说明只有空格 → 点击重新提交 → 提示“请填写补充说明”，申请仍为已退回 [untested]\n\n- C16　已退回且补充说明为空 → 粘贴 201 个汉字后重新提交 → 保留前 200 个汉字并带回主管待办，申请编号不变 [untested]\n\n- C5　已退回 → 填写补充后重提 → 原编号回到待办，主管可见补充，本单移出已处理 [untested]\n\n- C6　已退回，未填写任何内容 → 空白重提 → 显示校验提示，原状态保留 [untested]\n\n- C21　全部角色下补充说明未提交 → 切到其他页面再返回 → 当前演示保留草稿，提交成功后回到待办并提示“已重新提交”1.8 秒 [untested]\n\n- C23　限定申请人且已退回 → 补充后提交 → 留在补充申请，显示已重新提交，状态为待审批 [untested]\n\n### A4 确认复核 · 财务专员 · audit#confirm\n\n已同意 → 已复核。复核完成，详情只读，未付款。 未获主管同意时不可提交。\n\ndecision=assumed · implementation=implemented\n\n提交中锁定当前表单，禁止重复操作。\n\n切换页面取消未完成的模拟提交，保留输入并保持原状态。\n\n成功后留在「财务复核」，在底部显示 Toast「复核已完成」，1.8 秒后自动消失。\n\n- C7　已同意 → 确认复核并返回详情 → 状态已复核，复核按钮消失 [untested]\n\n- C8　待审批 → 查看财务复核页 → 无法确认复核 [untested]\n\n- C22　财务待复核 → 确认复核 → 留在财务页，底部提示“复核已完成”，1.8 秒后消失 [untested]\n\n### A5 查看凭证 · 部门主管 · review#receipt\n\n只读。打开对应费用的只读凭证，不改变审批状态。 凭证不可用时不展示其他行的数据。\n\ndecision=assumed · implementation=implemented\n\n弹窗 · 模拟凭证\n\n显示费用项目、逐张金额和合计。高铁往返两张，每张 553 元；酒店一张，026 单为 1,360 元，027 单为 1,160 元；市内交通一张 214 元。\n\n右上角关闭、完成按钮或 Esc。返回原行并保留审批意见。\n\n- C17　审批意见已有草稿 → 点击高铁的 2 张 → 弹窗只显示高铁往返两笔各 553 元，总计 1,106 元 [untested]\n\n- C18　026 单打开过高铁凭证 → 分别查看酒店、市内交通 → 仅显示所选项目金额 1,360 元或 214 元，没有上一行数据 [untested]\n\n- C19　凭证已打开 → 分别用关闭、完成或 Esc 返回 → 回到原行，草稿和审批状态不变 [untested]";
+const D=project.delivery
+const actionBy=id=>D.actions.find(a=>a.id===id)
+const related=id=>D.actions.filter(a=>a.page===id||a.affects.includes(id))
+const statusLabel={ready:'可开始',depends_on:'有前置任务',blocked:'待决策'}
+function record(label,value){
+  return '<div class="pair"><small>'+esc(label)+'</small><div>'+esc(value)+'</div></div>'
+}
+function pageButton(id){
+  return '<button class="jump" data-go="'+id+'">'+esc(lookup(id).title)+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
+}
+const businessSelectors='button,a[href],input,textarea,select,[role="button"],[role="link"],[role="tab"],[onclick],[contenteditable="true"],[tabindex="0"],summary'
+const observations=new Map()
+function finding(msg,where=current.id){
+  const id=where+' '+msg
+  if(observations.has(id)&&!observations.get(id).done)return
+  observations.set(id,{page:where,msg,done:false})
+  saveGaps();displayGaps()
+}
+function owning(element){
+  const a=element.dataset.actionId?D?.actions.find(a=>a.id===element.dataset.actionId&&a.page===current.id):D?.actions.find(a=>a.control===element.id&&a.page===current.id)
+  const field=element.dataset.note
+  const route=element.dataset.go
+  const i=components.findIndex(c=>a?(c.action===a||a.parent&&a.parent===c.key):field?c.key===field:element===c.target)
+  if(route&&lookup(route)&&project.routes?.[route])return {route}
+  return i<0?null:{i}
+}
+function checkVisible(){
+  root.querySelectorAll(businessSelectors).forEach(el=>{
+    if(el.closest('.mark')||!el.getClientRects().length)return
+    const gap=!owning(el)
+    el.classList.toggle('missingSpec',gap)
+    if(gap)finding('未找到交互说明 · '+(el.title||el.placeholder||el.innerText||el.id||el.tagName).trim().slice(0,45))
+  })
+}
+function inspectPanel(){
+  checkVisible()
+  root.classList.toggle('gapMode')
+  $('#gaps').setAttribute('aria-pressed',root.classList.contains('gapMode'))
+  const panel=$('#gapBody')
+  panel.hidden=!root.classList.contains('gapMode')
+  displayGaps()
+}
+function routeInfo(id){
+  const r=project.routes[id]
+  $('#routeBody').innerHTML=record('进入「'+lookup(id).title+'」',r.rule)+record('角色限制','限定角色时，跨角色跳转会留在本页并提示“请先在目录切换角色”。')
+  $('#routeBody').hidden=false
+}
+function exitInspect(){
+  root.classList.remove('inspecting')
+  $('#inspect').setAttribute('aria-pressed','false')
+}
+document.addEventListener('click',e=>{
+  if(body.classList.contains('demo')||!root.classList.contains('inspecting'))return
+  const el=e.target.closest(businessSelectors)
+  if(!el||!root.contains(el)||el.closest('.mark'))return
+  e.preventDefault();e.stopImmediatePropagation()
+  exitInspect()
+  if(innerWidth<=1080)drawer('right')
+  if(el.dataset.actionId&&actionBy(el.dataset.actionId)){showRule(el.dataset.actionId);return}
+  const ref=owning(el)
+  if(!ref){root.classList.remove('gapMode');inspectPanel();return}
+  if(ref.route){routeInfo(ref.route);return}
+  if($('#filter').value){$('#filter').value='';notes()}
+  for(const n of all('.component'))n.open=false
+  highlight(ref.i,false)
+  $('#n'+ref.i+' .popupSpec')?.setAttribute('open','')
+},true)
+api.feedback=(id,on='success')=>{
+  const a=actionBy(id),f=a.feedback?.find(f=>f.on===on)
+  if(!f){finding('待补充反馈 · '+id+' '+on);return ''}
+  if(f.page!==current.id){
+    if($('#actor').value&&$('#actor').value!==lookup(f.page).role)api.refresh()
+    else go(f.page)
+  }else if(on==='success')api.refresh()
+  if(f.kind==='toast')toast(f.text,f.ms,id)
+  return f.text
+}
+api.overlay=(id,text)=>{
+  const panel=actionBy(id).overlay
+  modal(panel.title,text,id)
+}
+function renderChecks(){
+  $('#reviewTools').hidden=!D
+  $('#routeBody').hidden=true
+  $('#gapBody').hidden=true
+  $('#gaps').setAttribute('aria-pressed','false')
+  $('#gaps').onclick=inspectPanel
+  $('#relations').onclick=()=>{
+    const box=$('#routeBody')
+    if(!box.hidden){box.hidden=true;return}
+    showImpact()
+  }
+  if(D)checkVisible()
+}
+let pendingScan
+new MutationObserver(()=>{
+  if(!D)return
+  cancelAnimationFrame(pendingScan)
+  pendingScan=requestAnimationFrame(checkVisible)
+}).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','disabled','data-action-id','data-go']})
+
+function logic(id,inline=false){
+  const a=actionBy(id),cases=D.cases.filter(c=>c.action===id)
+  const impact=D.inspection.impacts[id]
+  const casesHTML=cases.map(c=>'<p class="scenario"><small>'+esc(c.id+' · '+testLabels[c.verification])+'</small>'+esc(c.given)+'，'+esc(c.when)+'，'+esc(c.then)+'</p>').join('')
+  const target=inline&&(root.querySelector('#'+CSS.escape(a.control))||root.querySelector('[data-action-id="'+a.id+'"]'))
+  return '<div class="logic">'+
+    (inline&&(!target||!target.getClientRects().length||target.disabled)?'<small>当前状态不可操作</small>':'')+
+    '<div class="testline">'+decisions[a.decision]+' · '+built[a.implementation]+'</div>'+
+    (a.pending?record('处理中',a.pending)+record('中断',a.interruption||'待确认'):'')+
+    record(a.kind==='view'?'只读查看':a.role+' · '+a.from+' → '+a.to,a.result)+
+    (a.feedback||[]).map(f=>record(f.kind==='toast'?'轻提示 · Toast':'行内提示',f.description)).join('')+
+    (a.overlay?'<details class="popupSpec"><summary>'+esc(a.overlay.type+' · '+a.overlay.title)+'</summary>'+record('展示内容',a.overlay.content)+record('关闭与返回',a.overlay.close)+'</details>':'')+
+    record('异常处理',a.failure)+
+    (a.fields.length?'<details><summary>字段与校验</summary>'+D.fields.filter(f=>a.fields.includes(f.id)).map(f=>record(f.label,f.constraint)).join('')+'</details>':'')+
+    '<details><summary>验收示例 · '+cases.length+'</summary>'+casesHTML+'</details>'+
+    (a.rules.length?'<details><summary>公共规则</summary>'+D.globals.filter(g=>a.rules.includes(g.id)).map(g=>record(g.id+' '+g.source,g.text)).join('')+'</details>':'')+
+    '<details><summary>关联影响</summary>'+record('角色',impact.roles.join('、'))+
+    record('后续动作',impact.next.map(i=>actionBy(i).label).join('、')||'无后续动作')+
+    '<div class="links">'+a.affects.map(pageButton).join('')+'</div></details></div>'
+}
+function componentRows(){
+  const rows=new Map()
+  for(const [type,key,label,text] of current.notes){
+    const field=D?.fields.find(f=>f.id===current.fieldRefs?.[key])
+    const target=root.querySelector('[data-key="'+key+'"]')
+    if(!target)throw Error(current.id+' 缺少标注位置 '+key)
+    if(!rows.has(key))rows.set(key,{key,label:field?.label||label,target,parts:[],field})
+    rows.get(key).parts.push({type,label,text:field?.constraint||text})
+  }
+  for(const a of D?.actions||[]){
+    if(a.page!==current.id)continue
+    const el=root.querySelector('#'+CSS.escape(a.control))
+    if(el)el.dataset.logic=a.id
+    const target=el?.closest('[data-control]')||el
+    const row=rows.get(a.control)||{parts:[]}
+    Object.assign(row,{target:target||row.target,label:a.label,action:a})
+    rows.set(a.control,row)
+  }
+  return [...rows.values()].filter(row=>!row.action?.parent)
+}
+let components=[]
+function highlight(i,fromNote){
+  for(const el of all('#notes .selected,article .focused'))el.classList.remove('selected','focused')
+  if(i<0)return
+  const el=components[i]?.target,note=$('#n'+i)
+  if(!note)return
+  note.classList.add('selected')
+  note.open=true
+  const visible=!!el?.getClientRects().length
+  if(visible)el.classList.add('focused')
+  if(innerWidth<=1080)drawer(fromNote&&visible?null:'right')
+  if(visible)el.scrollIntoView({block:'nearest'})
+  if(innerWidth>1080||!fromNote||!visible)note.querySelector('summary').scrollIntoView({block:'nearest'})
+}
+function notes(){
+  highlight(-1)
+  root.querySelectorAll('.mark').forEach(b=>b.remove())
+  const box=$('#notes')
+  box.innerHTML=''
+  const filter=$('#filter').value
+  components.forEach(({target,label,parts,field,action},i)=>{
+    if(filter&&!parts.some(n=>n.type===filter)&&!(action&&filter==='操作'))return
+    if(target){
+      const mark=document.createElement('button')
+      mark.type='button';mark.className='num mark'+(action||field||parts.some(p=>p.type==='交互')?' actionMark':'');mark.title=label;mark.textContent=i+1
+      mark.onclick=e=>{e.preventDefault();e.stopPropagation();highlight(i,false)}
+      if(target.matches('button,input,textarea,select,a')){
+        if(target.parentElement.classList.contains('control-anchor')){target.parentElement.append(mark);}else{const anchor=document.createElement('span')
+        anchor.className='control-anchor';target.before(anchor);anchor.append(target,mark)}
+      }else target.prepend(mark)
+    }
+    const note=document.createElement('details')
+    note.id='n'+i;note.className='component'
+    if(action)note.dataset.action=action.id
+    const desc=parts.map(n=>parts.length>1?record(n.label,n.text):'<p>'+esc(n.text)+'</p>').join('')
+    const cols=current.columns?.[components[i].key]||[]
+    const children=cols.map(([name,desc,id],index)=>{
+      const a=id&&actionBy(id)
+      return '<details class="colRule" '+(id?'data-child="'+id+'"':'')+'><summary>'+esc((i+1)+'.'+(index+1)+' '+name)+'</summary>'+record('显示规则',desc)+(a?logic(a.id,true):'')+'</details>'
+    }).join('')
+    const refs=field?D.actions.filter(a=>a.fields.includes(field.id)).map(actionLink).join(''):''
+    note.innerHTML='<summary><span class="num">'+(i+1)+'</span><b>'+esc(label)+'</b><small>'+(action?'操作':parts[0].type)+'</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="component-body">'+desc+children+(refs?'<div class="links">'+refs+'</div>':'')+(action?logic(action.id,true):'')+'</div>'
+    note.querySelector('summary').onclick=e=>{
+      e.preventDefault()
+      if(note.open){note.open=false;highlight(-1);return}
+      highlight(i,false)
+    }
+    box.append(note)
+  })
+  const relatedActions=D?related(current.id).filter(a=>a.page!==current.id):[]
+  if(relatedActions.length&&!filter)box.insertAdjacentHTML('beforeend','<details class="related"><summary>影响本页的其他操作</summary><div class="links">'+relatedActions.map(actionLink).join('')+'</div></details>')
+  box.insertAdjacentHTML("beforeend",compare7())
+}
+function localRules(){
+  root.classList.remove('inspecting')
+  components=componentRows()
+  renderChecks()
+  $('#inspect').hidden=!D
+  $('#inspect').setAttribute('aria-pressed','false')
+  $('#inspect').onclick=()=>{
+    const enabled=root.classList.toggle('inspecting')
+    $('#inspect').setAttribute('aria-pressed',enabled)
+    if(enabled)drawer()
+  }
+  const kinds=new Set(components.flatMap(c=>[...c.parts.map(n=>n.type),...(c.action?['操作']:[])]))
+  $('#filter').innerHTML='<option value="">全部 '+components.length+'</option>'+[...kinds].map(k=>'<option>'+k+'</option>').join('')
+  notes()
+  const first=components.findIndex(c=>c.action&&c.target?.getClientRects().length)
+  const opened=$('#n'+(first<0?0:first))
+  if(opened)opened.open=true
+  $('.right').scrollTop=0
+}
+function showRule(id){
+  if($('#filter').value){$('#filter').value='';notes()}
+  body.classList.remove('fold')
+  const i=components.findIndex(c=>c.action?.id===id||c.key===actionBy(id).parent&&!!c.key)
+  for(const n of all('#notes .component'))n.open=false
+  highlight(i,false)
+  const child=$('[data-child="'+id+'"]')
+  if(child){child.open=true;const popup=child.querySelector('.popupSpec');if(popup)popup.open=true;child.scrollIntoView({block:'nearest'})}
+}
+function actionLink(a){
+  return '<button class="jump" data-locate="'+a.id+'">'+esc(a.id+' '+a.label)+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
+}
+function download(name,text,type){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function openExtra(mode){
+  view('page');$('.layout').hidden=true;board.hidden=false;board.scrollTop=0;board.onpointerdown=null
+  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode))
+  {
+    board.innerHTML='<div class="paper"><div class="split"><h1>AI 交接</h1><div class="links"><button id="guide">交接说明</button><button id="json">需求 JSON</button></div></div><p>'+esc(D.boundary)+'</p><p>'+esc(D.basis)+'</p><p>'+esc(D.validation.target)+' · 已验证 '+D.cases.filter(c=>c.verification==='pass').length+' / '+D.cases.length+' · 未通过 '+D.cases.filter(c=>c.verification==='fail').length+'</p><h2>开发顺序</h2>'+D.order.map(id=>{
+      const t=D.tasks.find(t=>t.id===id)
+      return '<section class="docline"><small>'+t.id+'</small><div><b>'+esc(t.title)+'</b><p>前置 '+(t.dependsOn.join('、')||'无')+'　验收 '+(t.acceptance.join('、')||'待定义')+'</p><div class="links">'+t.actions.map(id=>actionLink(actionBy(id))).join('')+'</div>'+t.reviewBlocks.map(k=>'<p>走查未通过 · '+esc(k)+'</p>').join('')+t.openIssues.map(q=>'<p>'+q+' · '+esc(D.questions.find(v=>v.id===q).text)+'</p>').join('')+'</div><b>'+(t.failedCases.length?'测试未通过':t.reviewBlocks.length?'需复核':t.assumptions.length&&t.readiness==='ready'?'含设计假设':statusLabel[t.readiness])+'</b></section>'
+    }).join('')+'<h2>执行与回报</h2>'+D.instructions.map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>'
+    $('#json').onclick=()=>download('index.handoff.json',JSON.stringify(project,null,2),'application/json')
+    $('#guide').onclick=()=>download('index.AI.md',guide,'text/markdown')
+    panel7()
+  }
+}
+
+if(D){
+  body.classList.add('delivery')
+  const issues=D.inspection.issues
+  if(issues.length){
+    $('#review').insertAdjacentHTML('beforebegin','<details id="issues" class="related"><summary>走查问题 · '+issues.length+'</summary>'+issues.map(i=>record(i.severity+' · '+i.where,i.problem)+'<div class="links">'+i.actions.map(a=>actionLink(actionBy(a))).join('')+'</div>').join('')+'</details>')
+  }
+  $('.device').insertAdjacentHTML('beforeend','<button data-view="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> AI 交接</button>')
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-logic],[data-act],[data-locate]')
+    if(!b||body.classList.contains('demo'))return
+    if(b.dataset.logic&&!root.classList.contains('inspecting'))return
+    e.preventDefault();e.stopImmediatePropagation()
+    const a=actionBy(b.dataset.logic||b.dataset.act||b.dataset.locate)
+    if(a.page!==current.id){$('#actor').value='';go(a.page)}
+    else if(!board.hidden)view('page')
+    root.classList.remove('inspecting');$('#inspect').setAttribute('aria-pressed','false')
+    showRule(a.id)
+  },true)
+}
+
+const testLabels={pass:'已验证',fail:'未通过',untested:'未验证'}
+const decisions={assumed:'设计假设',confirmed:'已确认',pending:'待确认',conflict:'存在冲突'}
+const built={unknown:'实现待核对',implemented:'原型已实现',partial:'部分实现',planned:'待实现'}
+let runId=0,pendingTimer,preview,demonstration
+const trail=[]
+function locationInfo(){
+ return {page:current.id,actor:$('#actor').value,focus:$('#notes .component[open]')?.id,y:$('.scroll').scrollTop,side:$('.right').scrollTop,scene:sceneName}
+}
+function remember(){
+ if(body.classList.contains('demo'))return
+ trail.push(locationInfo())
+ if(trail.length>40)trail.shift()
+ $('#previous').disabled=false
+}
+function restore(loc){
+ $('#actor').value=loc.actor
+ render(loc.page)
+ sync(loc.page,loc.scene)
+ view('page')
+ for(const el of all('#notes .component'))el.open=el.id===loc.focus
+ $('.scroll').scrollTop=loc.y;$('.right').scrollTop=loc.side
+}
+function snapshot(){return {loc:locationInfo(),db:structuredClone(data),trail:trail.slice()}}
+function rollback(copy){
+ for(const k of Object.keys(data))delete data[k]
+ Object.assign(data,copy.db)
+ trail.splice(0,trail.length,...copy.trail)
+ $('#previous').disabled=!trail.length
+ restore(copy.loc)
+}
+function choosePreview(id,scene){
+ preview??=snapshot()
+ $('#endPreview').hidden=false
+ render(id,scene)
+}
+function toggleDemo(){
+ if(demonstration){
+   const old=demonstration;demonstration=null
+   rollback(old)
+ }else{
+   demonstration=snapshot()
+   if(pendingTimer)render(current.id)
+   view('demo')
+ }
+}
+api.defer=(ms,fn)=>{
+ if(pendingTimer)return
+ const token=runId
+ pendingTimer=setTimeout(()=>{
+   pendingTimer=null
+   if(token===runId)fn()
+ },ms)
+}
+function cancelDeferred(){
+ runId++;clearTimeout(pendingTimer);pendingTimer=null
+ clearTimeout(timer);$('.toast').textContent=''
+}
+function tableV6(head,rows){
+ return '<div class="scrollTable"><table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function flowTables(){
+ if(!D)return
+ const table=document.createElement('section')
+ table.className='matrix'
+ table.innerHTML='<h2>状态转换</h2>'+tableV6(['当前状态','角色','操作','下一状态'],D.transitions.map(x=>[x.from,x.role,x.label,x.to]))+(D.decisions||[]).map(t=>'<h2>'+esc(t.title)+' · 决策表</h2>'+tableV6([...Object.keys(t.conditions),'结果'],t.rows.map(r=>[...r.when,r.outcome]))).join('')
+ board.querySelector('.paper').append(table)
+}
+function searchAll(){
+ const term=$('#find').value.trim().toLowerCase()
+ $('#matches').replaceChildren()
+ if(!term)return
+ const role=$('#actor').value
+ const add=(page,label,key,action)=>{
+   if(role&&lookup(page).role!==role)return
+   const b=document.createElement('button')
+   b.textContent=lookup(page).title+' · '+label
+   b.onclick=()=>{
+     go(page)
+     if(action)showRule(action)
+     else highlight(components.findIndex(c=>c.key===key),false)
+     if(/^C\d/.test(label))for(const item of all('#notes .component[open] details'))item.open=true
+   }
+   $('#matches').append(b)
+ }
+ const has=x=>JSON.stringify(x).toLowerCase().includes(term)
+ for(const p of pages)for(const n of p.notes)if(has(n))add(p.id,n[2],n[1])
+ if(!D)return
+ for(const a of D.actions){
+   if(has([a.id,a.label,a.control,a.result,a.feedback,a.failure,a.overlay,...D.fields.filter(f=>a.fields.includes(f.id)),...D.globals.filter(g=>a.rules.includes(g.id))]))add(a.page,a.label,null,a.id)
+   for(const c of D.cases.filter(c=>c.action===a.id))if(has(c))add(a.page,c.id+' '+c.when,null,a.id)
+ }
+}
+function showImpact(){
+ const box=$('#routeBody')
+ box.innerHTML='<select aria-label="选择影响来源" id="impactChoice">'+[...D.actions,...D.fields,...D.globals].map(x=>'<option value="'+x.id+'">'+esc(x.id+' '+(x.label||x.source))+'</option>').join('')+'</select><div id="impactResult"></div>'
+ const select=$('#impactChoice')
+ select.onchange=()=>{
+   const id=select.value,m=D.inspection.impacts[id]
+   const affected=new Set(m.tasks)
+   for(const k of D.order)if(D.tasks.find(t=>t.id===k).dependsOn.some(dep=>affected.has(dep)))affected.add(k)
+   $('#impactResult').innerHTML='<div class="links">'+(m.actions||[id]).map(i=>actionLink(actionBy(i))).join('')+'</div>'+record('涉及页面',m.pages.map(i=>lookup(i).title).join('、'))+record('角色',m.roles.join('、'))+record('复测用例',m.cases.join('、'))+record('任务及后续依赖',[...affected].join('、'))
+ }
+ select.value=related(current.id)[0]?.id||D.actions[0].id
+ select.onchange()
+}
+function reviewScope(){
+ const c=$('#notes .component[open]')
+ return c?c.querySelector('summary b').textContent:'整页'
+}
+function displayGaps(){
+ const list=[...observations.values()]
+ $('#gapLabel').textContent='查漏'+(list.some(i=>!i.done)?' · '+list.filter(i=>!i.done).length:'')
+ $('#gapBody').innerHTML=list.map((i,n)=>record(lookup(i.page)?.title||i.page,i.msg)+'<button class="gapToggle" data-gap="'+n+'">'+(i.done?'重新打开':'关闭问题')+'</button>').join('')||'<p>当前可见控件未发现缺标。未触发的反馈和内嵌内容仍需验证。</p>'
+ for(const b of all('[data-gap]'))b.onclick=()=>{
+   const item=list[Number(b.dataset.gap)]
+   item.done=!item.done;saveGaps();displayGaps()
+ }
+}
+function saveGaps(){prefs.observations=Array.from(observations);save()}
+for(const pair of prefs.observations||[])observations.set(...pair)
+displayGaps()
+$('#previous').onclick=()=>{if(trail.length)restore(trail.pop());$('#previous').disabled=!trail.length}
+$('#endPreview').onclick=()=>{if(preview)rollback(preview);preview=null;$('#endPreview').hidden=true}
+$('#magnify').onclick=()=>body.classList.toggle('reading')
+$('#markMode').onchange=e=>{
+ body.dataset.mark=e.target.value
+ body.classList.toggle('marks',e.target.value!=='off')
+ $('#toggle').setAttribute('aria-pressed',body.classList.contains('marks'))
+}
+
+const delta7=project.delta
+let filter7='all'
+function pageMark7(p){
+ if(!delta7?.pages.includes(p.id))return ''
+ return delta7.changes.find(c=>c.kind==='pages'&&c.id===p.id)?.type||'关联'
+}
+function showPage7(p){
+ if(filter7==='all')return true
+ if(filter7==='changed')return !!pageMark7(p)
+ return !!(D&&D.actions.some(a=>a.page===p.id&&(a.decision!=='confirmed'||D.tasks.some(t=>t.actions.includes(a.id)&&t.readiness==='blocked'))))
+}
+function compare7(){
+ if(!delta7?.pages.includes(current.id))return ''
+ const ids=new Set([current.id])
+ for(const a of D?.actions||[])if(a.page===current.id||a.affects.includes(current.id)){
+   for(const id of [a.id,...a.fields,...a.rules,...D.cases.filter(c=>c.action===a.id).map(c=>c.id)])ids.add(id)
+ }
+ const items=delta7.changes.filter(c=>ids.has(c.id))
+ const value=v=>esc(v===undefined?'无':typeof v==='object'?JSON.stringify(v):v)
+ const labels={constraint:'限制',result:'结果',failure:'失败',text:'内容',then:'预期',given:'条件',when:'操作',feedback:'反馈',label:'名称'}
+ return '<details class="related diff7"><summary>本次变更 · '+esc(delta7.from)+' → '+esc(project.version)+'</summary>'+
+ (items.map(c=>'<b>'+esc(c.type+' · '+c.label)+'</b>'+c.fields.map(f=>'<p>'+esc(labels[f.key]||f.key)+'</p><del>'+value(f.before)+'</del><ins>'+value(f.after)+'</ins>').join('')).join('')||'<p>关联回归，核对前后路径与交互。</p>')+'</details>'
+}
+function subset7(scope){
+ const m=D.progress.find(m=>'module:'+m.id===scope)
+ const delta=scope==='delta'?delta7:undefined
+ const ids=new Set(m?m.tasks:delta?delta.tasks:D.tasks.filter(t=>scope==='open'?(t.readiness==='blocked'||t.actions.some(id=>actionBy(id).implementation!=='implemented')||t.acceptance.some(id=>D.cases.find(c=>c.id===id).verification!=='pass')):t.acceptance.some(id=>delta7.cases.includes(id))).map(t=>t.id))
+ const tasks=D.tasks.filter(t=>ids.has(t.id))
+ const actions=D.actions.filter(a=>tasks.some(t=>t.actions.includes(a.id))||delta?.pages.includes(a.page))
+ const cases=D.cases.filter(c=>actions.some(a=>a.id===c.action)||delta?.cases.includes(c.id))
+ return {scope,version:project.version,revision:D.revision,schemaVersion:D.schemaVersion,boundary:D.boundary,delta,
+  pages:pages.filter(p=>actions.some(a=>a.page===p.id||a.affects.includes(p.id))||m?.pages.includes(p.id)||delta?.pages.includes(p.id)),
+  order:D.order.filter(id=>ids.has(id)),tasks,actions,cases,questions:D.questions,globals:D.globals,fields:D.fields,
+  dependsOn:D.tasks.filter(t=>!ids.has(t.id)&&tasks.some(i=>i.dependsOn.includes(t.id))),regression:scope==='regression'?delta7.cases:undefined}
+}
+function panel7(){
+ const modes=[['open','待接手任务'],...(delta7?[['delta','本次迭代'],['regression','回归用例']]:[]),...D.progress.map(m=>['module:'+m.id,m.title])]
+ $('#guide').closest('.split').insertAdjacentHTML('afterend','<div class="handoff7"><select id="scope7" aria-label="交接范围">'+modes.map(([id,t])=>'<option value="'+esc(id)+'">'+esc(t)+'</option>').join('')+'</select><span id="count7"></span><button id="export7">导出选中范围</button></div>')
+ const scope=$('#scope7')
+ scope.onchange=()=>{
+   const pack=subset7(scope.value)
+   $('#count7').textContent=pack.tasks.length+' 项任务 · '+pack.cases.length+' 条用例'
+   $('#export7').onclick=()=>download('handoff-'+scope.value.replace(':','-')+'.json',JSON.stringify(pack,null,2),'application/json')
+ }
+ scope.onchange()
+}
+if(D){
+ $('#find').insertAdjacentHTML('afterend','<div id="tabs7"><button data-scope="all" aria-pressed="true">全部</button>'+(delta7?'<button data-scope="changed">本次变更</button>':'')+'<button data-scope="pending">待确认</button></div>')
+ for(const b of all('#tabs7 button'))b.onclick=()=>{filter7=b.dataset.scope;for(const item of all('#tabs7 button'))item.setAttribute('aria-pressed',item===b);menu()}
+}
+function history7(){
+ const dialog=document.createElement('dialog')
+ dialog.id='timeline7'
+ const versions=[project.version,...(project.snapshots||[]).filter(v=>v!==project.version)]
+ dialog.innerHTML='<div class="split"><strong>版本记录</strong><button>关闭</button></div><select aria-label="查看版本">'+versions.map(v=>'<option>'+esc(v||'初版')+'</option>').join('')+'</select><section></section>'
+ document.body.append(dialog)
+ dialog.onclose=()=>dialog.remove()
+ dialog.querySelector('button').onclick=()=>dialog.close()
+ const select=dialog.querySelector('select')
+ select.onchange=()=>{
+   const item=project.timeline?.find(i=>i.version===select.value)
+   const here=select.selectedIndex===0
+   dialog.querySelector('section').innerHTML=(here?(project.history||[]).map(v=>'<p>'+esc(v)+'</p>').join(''):'')+
+    (here?project.changes||[]:item?.changes||[]).map(c=>'<p><b>'+esc(c.label)+'</b><br>'+esc(c.before)+' → '+esc(c.after)+'</p>').join('')+
+    (here&&delta7?delta7.changes.map(c=>'<p>'+esc(c.type+' · '+c.label)+'</p>').join(''):'')+
+    (here?'':'<p>'+esc(item?.summary||'已归档')+'</p><a href="iterations/'+encodeURIComponent(select.value)+'/index.html" target="_blank" rel="noopener">打开归档原型</a>')
+ }
+ select.onchange()
+ dialog.showModal()
+}
+
+function business(api){
+const {data:db,root,page,scene,refresh,modal,toast,esc}=api
+const feedback=api.feedback
+db.rows??=[{id:'026',name:'林知夏',title:'上海客户拜访差旅报销',amount:'2,680.00'},{id:'027',name:'周宁',title:'上海项目交接差旅报销',amount:'2,480.00'}]
+db.active??='026'
+const d=db.rows.find(r=>r.id===db.active)
+const q=s=>root.querySelector(s)
+const labels=['待审批','已同意','已退回','提交失败','已复核']
+if(scene){
+  d.s=Math.max(0,labels.indexOf(scene));d.timeout=scene==='下次同意超时'
+  d.comment=d.s===2?'请补充住宿说明。':d.s===1?'同意。':''
+  d.draft=d.s===3?(d.draft||'费用已核对。'):''
+  d.extra='';d.supplement=''
+}
+const s=d.s||0, pending=s===0||s===3, status=pending?'待审批':labels[s]
+const nav='<nav class="tabs">'+[['inbox','待我审批'],['review','审批详情'],['done','已处理'],['edit','补充申请'],['audit','财务复核']].map(([id,t])=>'<button class="'+(id===page.id?'chosen':'')+'" data-go="'+id+'">'+t+'</button>').join('')+'</nav>'
+const show=r=>'<h2>'+r.title+'</h2><p>BX-20261208-'+r.id+'　'+r.name+' · 商务部　¥'+r.amount+'　'+(r.s===3?'待审批':labels[r.s||0])+'</p>'
+const brief=show(d)
+function submit(id,commit){
+ const btn=q('#'+id)
+ api.defer(650,()=>{
+   if(id==='approve'&&d.timeout){
+     d.timeout=false;d.s=3;api.refresh();return
+   }
+   const log={reject:'退回',approve:'同意',send:'重新提交',confirm:'确认复核'}
+   ;(d.log??=[]).push(log[id])
+   commit()
+ })
+ root.querySelectorAll('textarea,button[id]').forEach(b=>b.disabled=true)
+ btn.textContent='提交中…'
+}
+const detail='<button class="action" data-go="review">查看详情 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
+if(['inbox','done'].includes(page.id)){
+  const rows=db.rows.filter(r=>(page.id==='inbox')===(!r.s||r.s===3))
+  root.innerHTML=nav+'<section data-key="list" class="work"><h1>'+page.title+' · '+rows.length+'</h1>'+ (rows.map(r=>'<div class="claim" data-id="'+r.id+'">'+show(r)+detail+'</div>').join('')||'<p>暂无记录</p>')+'</section>'
+  root.querySelectorAll('.claim button').forEach(btn=>btn.onclick=()=>db.active=btn.parentElement.dataset.id)
+  return
+}
+if(page.id==='edit'){
+  root.innerHTML=nav+'<section class="work" data-key="edit"><h1>补充申请</h1>'+brief+(s===2?'<p>退回原因　'+esc(d.comment)+'</p><label>补充说明<textarea maxlength="200"></textarea></label><button class="action ok" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> 重新提交</button>':'<p>当前无需补充材料。</p>'+detail)+'</section>'
+  if(s===2){
+    const input=q('textarea')
+    input.dataset.note='edit'
+    input.value=d.supplement||''
+    input.oninput=()=>d.supplement=input.value
+  }
+  if(s===2)q('#send').onclick=()=>{
+    const extra=q('textarea').value.trim()
+    if(!extra)return feedback('A3','invalid')
+    Object.assign(d,{s:0,extra,supplement:'',comment:'',draft:''})
+    feedback('A3')
+  }
+  return
+}
+if(page.id==='audit'){
+  root.innerHTML=nav+'<section class="work" data-key="audit"><h1>财务复核</h1>'+brief+(s===1?'<p>主管意见　'+esc(d.comment||'未填写')+'</p><button class="action ok" id="confirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 确认复核</button>':'<p>'+(s===4?'复核已完成。':'等待主管同意。')+'</p>')+detail+'</section>'
+  if(s===1)q('#confirm').onclick=()=>submit('confirm',()=>{d.s=4;feedback('A4')})
+  return
+}
+root.innerHTML=nav+`<section data-key="summary" class="summary split">
+          <div><div class="tags"><small>BX-20261208-026</small><span class="tag" id="status">待审批</span></div>
+          <h1>上海客户拜访差旅报销</h1>
+          <div class="person row"><span class="avatar">林</span>林知夏 · 商务部 <small>12 月 8 日 10:24 提交</small></div></div>
+          <div class="amount"><small>申请金额（元）</small><strong><span>¥</span>2,680.00</strong></div>
+        </section>
+        <section data-key="table">
+          <h2>费用明细 <span class="count">3 项</span></h2>
+          <div class="table">
+            <div class="tr th"><span>费用项目</span><span>发生日期</span><span>凭证</span><span>金额（元）</span></div>
+            <div class="tr"><div class="row"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></svg></span>往返高铁</div><small class="date">12.04 – 12.06</small><button class="receipt" data-action-id="A5" data-item="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg> 2 张</button><b>1,106.00</b></div>
+            <div class="tr"><div class="row"><span class="box hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg></span>酒店住宿</div><small class="date">12.04 – 12.06</small><button class="receipt" data-action-id="A5" data-item="hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg> 1 张</button><b>1,360.00</b></div>
+            <div class="tr"><div class="row"><span class="box car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>市内交通</div><small class="date">12.05</small><button class="receipt" data-action-id="A5" data-item="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg> 1 张</button><b>214.00</b></div>
+          </div>
+        </section>
+        <section data-key="steps">
+          <h2>审批流程</h2>
+          <div class="steps">
+            <div class="step done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>提交申请</b><small>林知夏 · 已提交</small></div></div>
+            <div class="connector done"></div>
+            <div class="step current" id="manager" data-key="manager"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg></span><div><b>主管审批</b><small>我 · 待审批</small></div></div>
+            <div class="connector" id="next"></div>
+            <div class="step" id="finance"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg></span><div><b>财务复核</b><small>陈妍 · 等待中</small></div></div>
+          </div>
+        </section>
+        <section data-key="result">
+          <div class="split" data-key="opinion"><h2><label for="memo">审批意见</label></h2><small id="count">0 / 200</small></div>
+          <div id="form">
+            <textarea id="memo" data-note="opinion" maxlength="200" placeholder="请输入审批意见，退回时必填"></textarea>
+            <p class="err" id="error" role="alert" hidden></p>
+            <div class="actions"><button class="action" id="reject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg> 退回</button><button class="action ok" id="approve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 同意</button></div>
+          </div>
+          <p class="result" id="result" hidden></p>
+        </section>
+      `
+if(d.id==='027'){
+  q('.summary h1').textContent=d.title
+  q('.summary .tags small').textContent='BX-20261208-027'
+  q('.person').innerHTML='<span class="avatar">周</span>周宁 · 商务部 <small>12 月 8 日 11:30 提交</small>'
+  q('.amount strong').innerHTML='<span>¥</span>'+d.amount
+  q('.table .tr:nth-child(3) b').textContent='1,160.00'
+  q('.steps .step small').textContent='周宁 · 已提交'
+}
+if(d.log?.length)q('.steps').insertAdjacentHTML('afterend','<div class="trail">本次记录　'+d.log.join(' → ')+'</div>')
+root.className=s===2?'returned':pending?'':'approved'
+q('#status').textContent=status
+if(d.extra){
+  const p=document.createElement('p')
+  p.textContent='补充说明　'+d.extra
+  p.className='extra'
+  q('.person').after(p)
+}
+const memo=q('#memo'),error=q('#error')
+function fail(text){error.hidden=false;error.textContent=text}
+if(!pending){
+  q('#manager').className='step '+(s===2?'red':'done')
+  q('#manager small').textContent=s===2?'我 · 已退回':'我 · 已同意'
+  q('#manager .dot').innerHTML=s===2?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+  q('#finance small').textContent='陈妍 · '+(s===2?'未进入':s===1?'待复核':'已复核')
+  if(s!==2){
+    q('#finance').className='step '+(s===1?'current':'done')
+    q('#finance .dot').innerHTML=s===1?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+    q('#next').className='connector done'
+  }
+  q('#count').hidden=q('#form').hidden=true
+  q('#result').hidden=false
+  q('#result').textContent=d.comment||'未填写意见'
+  q('#result').insertAdjacentHTML('afterend','<div class="actions">'+(s===2?'<button class="action" data-go="edit">补充申请 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>':s===1?'<button class="action" data-go="audit">财务复核 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>':detail.replace('review','done').replace('查看详情','已处理'))+'</div>')
+}else{
+  memo.value=d.draft||''
+  memo.oninput=()=>{d.draft=memo.value;q('#count').textContent=memo.value.length+' / 200';if(s!==3)error.hidden=true}
+  memo.oninput()
+  if(s===3){fail(feedback('A2','failure'));q('#approve').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> 重新提交';q('#reject').hidden=true}
+  const decide=n=>{
+    if(n===2&&!memo.value.trim()){fail(feedback('A1','invalid'));memo.focus();return}
+    submit(n===2?'reject':'approve',()=>{Object.assign(d,{comment:memo.value.trim(),s:n,draft:''});feedback(n===2?'A1':'A2')})
+  }
+  q('#approve').onclick=()=>decide(1)
+  q('#reject').onclick=()=>decide(2)
+}
+const tickets={
+  train:'往返高铁\n北京南至上海虹桥　¥553.00\n上海虹桥至北京南　¥553.00\n合计　¥1,106.00',
+  hotel:d.id==='027'?'酒店住宿\n上海住宿 2 晚，每晚 ¥580.00\n合计　¥1,160.00':'酒店住宿\n上海住宿 2 晚，每晚 ¥680.00\n合计　¥1,360.00',
+  car:'市内交通\n市内用车一张　¥214.00'
+}
+root.querySelectorAll('.receipt').forEach(btn=>btn.onclick=()=>api.overlay('A5',tickets[btn.dataset.item]))
+
+}
+function toast(msg,ms=1800,id){
+  if(id&&id!=='_custom'&&!actionBy(id)?.feedback?.some(f=>f.text===msg&&f.ms===ms))finding('Toast 未匹配规则 · '+msg)
+  
+  clearTimeout(timer);$('.toast').textContent=msg
+  timer=setTimeout(()=>$('.toast').textContent='',ms)
+}
+function modal(title,text,id){
+  
+  $('#receiptTitle').textContent=title;$('#detail').textContent=text;$('dialog').showModal()
+}
+function drawer(side){
+  all('aside').forEach(el=>el.classList.toggle('open',el.classList.contains(side)))
+  $('.veil').classList.toggle('open',!!side)
+}
+function catalog(){menu()}
+function render(id,scene){
+  cancelDeferred()
+  const p=lookup(id)
+  if(!p)throw Error('缺少页面 '+id)
+  current=p
+  root.className='';root.innerHTML=''
+  business({...api,page:p,scene,toast:(msg,ms)=>{finding('未登记 Toast · '+msg,id);toast(msg,ms,'_custom')},modal:(title,text)=>{finding('未登记弹窗 · '+title,id);modal(title,text,'_custom')}})
+  $('#role').textContent=p.role;$('#title').textContent=p.title;$('#about').textContent=p.summary
+  const states=p.states||[]
+  $('#scenes').innerHTML=states.length?'<hr><h2 class="asidehead">预览状态</h2>'+states.map(s=>'<button class="navbtn">'+esc(s)+'</button>').join(''):''
+  all('#scenes button').forEach((btn,i)=>btn.onclick=()=>{drawer();choosePreview(id,states[i])})
+  catalog();sync(id,scene);localRules()
+}
+function go(id,scene){
+  drawer();$('#find').value=''
+  if($('#actor').value&&$('#actor').value!==lookup(id)?.role){toast('请先在目录切换角色');return}
+  if(id!==current.id)remember()
+  $('#matches').replaceChildren();render(id,scene);$('.scroll').scrollTop=0
+  if(!body.classList.contains('demo'))view('page')
+}
+function view(mode){
+  if(mode==='demo')exitInspect()
+  if(D&&mode==='ai')return openExtra(mode)
+  if(board.querySelector('iframe'))board.replaceChildren()
+  drawer();highlight(-1)
+  const demo=mode==='demo',display=demo||mode==='page'
+  body.classList.toggle('demo',demo)
+  $('.layout').hidden=!display;board.hidden=display
+  all('[data-view]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.view===mode))
+  $('#mode').innerHTML=demo?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg> 返回评审':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> 演示模式'
+  if(display)return
+  const link=(p,label)=>'<button data-go="'+p.id+'"><b>'+esc(label||p.title)+'</b><small>'+esc(label?p.title:p.role)+'</small></button>'
+  const heading={tree:'产品架构',flow:'业务流程'}[mode]
+  let s='<div class="paper"><div class="split"><h1>'+heading+'</h1>'+'</div><p>'+esc(title)+' · '+esc(project.scope||'')+'</p>'
+  if(mode==='tree')s+='<h2>'+esc(title)+'</h2><div class="tree">'+groups.map(g=>'<div class="branch"><h2>'+esc(g)+'</h2>'+pages.filter(p=>p.group===g).map(p=>link(p)).join('')+'</div>').join('')+'</div>'
+  else if(mode==='flow')s+=flows.map(f=>'<h2>'+esc(f.title)+'</h2><div class="path">'+f.steps.map(([id,l])=>link(lookup(id),l)).join('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>')+'</div>').join('')
+
+  board.innerHTML=s+'</div>';board.scrollTop=0
+  board.onpointerdown=null;graph(mode);if(mode==="flow")flowTables()
+
+}
+document.title=title+' · 原型工作台';$('.project').textContent=title
+$('#stats').textContent=pages.length+' 个页面 · '+flows.length+' 条流程'
+$('#find').oninput=()=>{catalog();searchAll()}
+$('#filter').onchange=notes
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-go]');if(btn)go(btn.dataset.go)})
+all('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view))
+$('#mode').onclick=toggleDemo
+$('#reset').onclick=()=>{if(!demonstration){preview=null;$('#endPreview').hidden=true;trail.length=0;$('#previous').disabled=true}for(const k of Object.keys(data))delete data[k];$('#actor').value='';go(start);trail.length=0;$('#previous').disabled=true;toast('已重置演示')}
+$('#toggle').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',body.classList.toggle('marks'));$('#markMode').value=body.classList.contains('marks')?'all':'off';body.dataset.mark=$('#markMode').value;highlight(-1)}
+
+$('.veil').onclick=()=>drawer()
+$('#openLeft').onclick=()=>drawer('left')
+$('#openRight').onclick=()=>drawer('right')
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer()})
+all('dialog button').forEach(btn=>btn.onclick=()=>$('dialog').close())
+$('#actor').innerHTML='<option value="">全部角色</option>'+roles.map(r=>'<option>'+esc(r)+'</option>').join('')
+$('#actor').onchange=()=>{
+  const role=$('#actor').value
+  go(!role||current.role===role?current.id:pages.find(p=>p.role===role).id)
+}
+$('#sendReview').onclick=()=>{
+  const input=$('#noteInput')
+  if(!input.value.trim())return toast('请填写评审意见')
+  prefs.feedback.push({component:reviewScope(),page:current.id,scene:sceneName,version:project.version||'初版',text:input.value.trim(),done:false})
+  input.value='';save();feedback()
+}
+$('#version').textContent=project.version||'初版'
+$('#history').onclick=history7
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('已复制本机页面链接')}catch{modal('本机页面链接',location.href)}}
+$('#fold').onclick=()=>body.classList.toggle('fold')
+for(const btn of all('[data-device]'))btn.onclick=()=>size(btn.id)
+$('#width').onchange=()=>size('custom')
+$('#zoom').onchange=()=>size(deviceId)
+const startParams=new URLSearchParams(location.hash.slice(1))
+const first=lookup(startParams.get('page'))||lookup(start)
+if(first.role===startParams.get('role'))$('#actor').value=first.role
+go(first.id,first.states?.find(s=>s===startParams.get('scene')))
+
+</script></body></html>

@@ -1,0 +1,49 @@
+article .req-sheet {
+  padding: 30px 36px;
+  color: #162f31;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.req-head, .req-help, .req-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #576d71;
+  font-size: 13px;
+}
+.req-head span:last-child { font-family: ui-monospace, monospace }
+.req-sheet h2 { margin: 8px 0 20px; font-size: 22px; line-height: 1.45; overflow-wrap: anywhere }
+.req-sheet p { margin: -8px 0 24px; color: #576d71 }
+.req-field label { display: block; margin-bottom: 8px; font-weight: 600 }
+.req-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #b6c8c7;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+}
+.req-field input:focus { outline: 2px solid #08796b; outline-offset: 1px }
+.req-field input[aria-invalid] { border-color: #b6332c; outline-color: #b6332c }
+.req-field input[readonly] { background: #f3f7f6 }
+.req-help { margin-top: 6px; align-items: flex-start }
+.req-help span:first-child { color: #b6332c }
+.req-help span:last-child { white-space: nowrap }
+.req-foot, .req-progress { position: relative; padding-top: 20px; margin-top: 18px; border-top: 1px solid #dfebe9 }
+.req-primary { padding: 0 22px; min-height: 44px; font-weight: 600; font-size: 14px; color: #fff; background: #08796b; flex-shrink: 0 }
+.req-primary:hover { background: #056557 }
+.req-primary:disabled { color: #576d71; background: #e8efee; cursor: not-allowed }
+.req-progress ol { display: flex; padding: 0; list-style: none; margin: 20px 0 0; color: #607478 }
+.req-progress li { position: relative; flex: 1; text-align: center; padding-top: 17px }
+.req-progress li::before { content: ''; position: absolute; top: 0; left: calc(50% - 5px); width: 10px; height: 10px; background: #cbd9d8; border-radius: 50% }
+.req-progress li + li::after { content: ''; position: absolute; right: calc(50% + 9px); top: 4px; width: calc(100% - 18px); height: 2px; background: #cbd9d8 }
+.req-progress li.req-done::before, .req-progress li.req-done::after { background: #08796b }
+.req-progress li[aria-current] { color: #08796b; font-weight: 700 }
+.req-progress li[aria-current]::before { box-shadow: 0 0 0 4px #def3ef }
+@container (max-width: 440px) {
+  article .req-sheet { padding: 20px }
+  .req-foot { flex-direction: column; align-items: stretch }
+  .req-sheet h2 { font-size: 19px }
+}

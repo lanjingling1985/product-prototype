@@ -1,0 +1,53 @@
+{
+  "pages": [
+    {
+      "id": "agent-queue", "group": "处理端", "role": "处理人", "title": "待办工单",
+      "summary": "仅显示已提交且尚未办结的工单。", "states": ["待处理", "已办结"],
+      "notes": [["数据","agent-count","待处理数量","草稿不进入队列。提交后计为 1，办结后回到 0。"]]
+    },
+    {
+      "id": "agent-detail", "group": "处理端", "role": "处理人", "title": "工单处理",
+      "summary": "核对工单号和标题，完成处理后更新申请端。", "states": ["待处理", "已办结"],
+      "notes": [["权限","agent-record","内容可见性","处理人看不到未提交的草稿。已办结的工单只读，不能再次办结。"]]
+    }
+  ],
+  "flows": [
+    {"title":"工单处理与回查","steps":[["agent-queue","查看待办"],["agent-detail","核对并办结"],["agent-queue","核对待办数量"],["request-detail","申请人查看结果"]]}
+  ],
+  "delivery": {
+    "actions": [
+      {
+        "id":"AgentA1","page":"agent-queue","control":"agent-open","label":"查看工单","kind":"view",
+        "allowedRoles":["处理人"],"fields":["FTitle"],"rules":["GRoute"],"affects":["agent-detail"],
+        "result":"进入同一工单的处理页，显示编号、标题和状态，不修改数据。",
+        "failure":"未提交或已办结时队列为空，不显示查看入口。",
+        "implementation":"implemented"
+      },
+      {
+        "id":"AgentA2","page":"agent-detail","control":"agent-finish","label":"确认办结","from":"待处理","to":"已办结",
+        "allowedRoles":["处理人"],"fields":["FTitle"],"rules":["GRoute"],"affects":["agent-queue","request-detail"],
+        "result":"处理人在待处理状态下确认后立即办结，待办清零，申请人可查看已办结状态。",
+        "failure":"仅允许办结待处理工单。未提交或已办结时不显示该操作，重复触发不再写入。",
+        "feedback":[{"on":"success","kind":"toast","page":"agent-queue","text":"工单已办结","ms":1800}],
+        "implementation":"implemented"
+      },
+      {
+        "id":"AgentA3","page":"agent-detail","control":"agent-back","label":"返回待办","kind":"view",
+        "allowedRoles":["处理人"],"fields":[],"rules":["GRoute"],"affects":["agent-queue"],
+        "result":"返回待办队列，不修改状态或数量。",
+        "failure":"没有待处理记录时返回空队列，不创建工单。",
+        "implementation":"implemented"
+      }
+    ],
+    "cases": [
+      {"id":"AgentC1","action":"AgentA1","given":"申请人提交会议室灯具报修","when":"处理人打开唯一的待办","then":"工单号为 WO-2107，标题为会议室灯具报修，状态为待处理。"},
+      {"id":"AgentC2","action":"AgentA2","given":"申请人提交后处理人进入详情","when":"点击确认办结","then":"先返回队列，待办变成 0，底部显示“工单已办结”并在 1.8 秒后消失。申请端显示已办结，重进处理页不能再次办结。"},
+      {"id":"AgentC3","action":"AgentA2","given":"申请人只填写标题而未提交","when":"处理人查看队列并直接进入处理页","then":"队列为空，不提供查看入口。处理页不透露草稿内容，不能办结。"},
+      {"id":"AgentC4","action":"AgentA3","given":"处理人已打开待办工单","when":"点击返回待办","then":"待办数量仍为 1，工单可再次打开，状态保持待处理。"}
+    ],
+    "tasks": [
+      {"id":"AgentT1","title":"查看待处理工单并支持无修改返回","actions":["AgentA1","AgentA3"],"acceptance":["AgentC1","AgentC4"],"dependsOn":["ReqT1"],"blockedBy":[]},
+      {"id":"AgentT2","title":"限制可办结状态并同步申请端","actions":["AgentA2"],"acceptance":["AgentC2","AgentC3"],"dependsOn":["AgentT1"],"blockedBy":[]}
+    ]
+  }
+}

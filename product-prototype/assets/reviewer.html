@@ -1,0 +1,351 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>产品原型</title>
+<!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1f2532;--ink:#6750dc;--soft:#f1efff;--line:#e7e9ef;--sub:#697284;--brand:#007e73;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;border-radius:6px;transition:background .15s,color .15s}
+button:hover{background:#f1f3f7}
+button:focus-visible{outline:2px solid var(--ink)}
+svg{height:17px;width:17px;flex:none}
+b,h1,h2,h3{font-weight:600}
+h1,h2,h3,p{margin:0}
+h2{font-size:15px}
+h3{font-size:14px}
+small,.small{font-size:12px;color:var(--sub)}
+.row,header,.split,.tools,.brand,.navbtn,article h2,.receipt,.step,.tags{display:flex;align-items:center;gap:10px}
+.split,header{justify-content:space-between}
+header{height:62px;border-bottom:1px solid var(--line);padding:0 22px;position:relative}
+.brand{font-size:16px}
+.logo{background:var(--ink);color:white;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
+.logo svg{width:21px;height:21px}
+.project{padding-left:16px;margin-left:6px;border-left:1px solid #d9dce5;font-size:14px;color:#535d70}
+.device{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:#f3f4f7;border:1px solid var(--line);padding:3px;border-radius:8px}
+.device button{width:42px;height:28px;color:#6b7382}
+.device button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #11142b23}
+.cmd{padding:0 13px;height:34px;font-size:13px;font-weight:500}
+.violet{background:var(--ink);color:white}
+.violet:hover{background:#523ec1}
+.tools{gap:12px}
+.tools .cmd:first-child{color:var(--sub)}
+.layout{display:flex;height:calc(100dvh - 62px)}
+aside{overflow:auto;background:white;padding:22px 16px;width:clamp(195px,16vw,245px);flex:none;display:flex;flex-direction:column}
+.left{border-right:1px solid var(--line)}
+.right{width:clamp(275px,22vw,330px);border-left:1px solid var(--line);padding:22px 20px}
+.asidehead{margin:0 7px 16px}
+.navbtn{height:39px;text-align:left;width:100%;padding:0 12px;justify-content:flex-start;margin-bottom:4px;color:#515969;font-size:13px;gap:11px}
+.navbtn svg{color:#778197}
+.navbtn.on,.navbtn.on svg{background:var(--soft);color:var(--ink);font-weight:600}
+.navbtn.on:after{content:"";margin-left:auto;border-radius:50%;width:6px;height:6px;background:var(--ink)}
+hr{height:1px;width:100%;border:0;background:var(--line);margin:21px 0}
+.navbtn small{font:12px Consolas;color:#878fa0}
+.foot{margin-top:auto;padding:30px 8px 0;line-height:2}
+.foot .row{font-size:13px;gap:6px}
+.foot .row:before{content:"";background:#12a890;width:7px;height:7px;border-radius:50%}
+.pane{flex:1;min-width:0;display:flex;flex-direction:column;background-color:#f5f6fa;background-image:radial-gradient(#dde0eb .85px,transparent .95px);background-size:16px 16px}
+.bar{padding:0 26px;height:55px;flex:none;font-size:13px;color:#5d6678}
+.bar svg{width:15px}
+.bar b{color:#292f40}
+.switch{width:30px;height:17px;background:#b4bbc8;border-radius:12px;padding:3px}
+.switch:before{display:block;border-radius:50%;background:white;content:"";width:11px;height:11px}
+.marks .switch{background:var(--ink)}
+.marks .switch:before{margin-left:auto}
+.scroll{overflow:auto;flex:1;padding:2px 28px 30px;scroll-behavior:smooth}
+article{background:white;max-width:900px;margin:0 auto;border:1px solid #dfe3ea;box-shadow:0 4px 16px #21284309,0 1px 3px #21284308;border-radius:8px;container-type:inline-size;color:#192f36;--sub:#62747e;font-variant-numeric:tabular-nums}
+article>section{position:relative;padding:21px 28px;border-bottom:1px solid var(--line)}
+article>section:last-child{border:0}
+.mark{position:absolute;top:20px;left:-12px;display:none}
+.marks:not(.demo) .mark{display:flex}
+.num{background:var(--ink);color:white;justify-content:center;align-items:center;border-radius:50%;width:21px;height:21px;font:600 12px Arial;flex:none;display:inline-flex}
+.mark.num{box-shadow:0 0 0 2px white,0 2px 6px #271d6830;display:none}
+.mark:hover,.active .mark{background:#422bb3;box-shadow:0 0 0 4px #dbd5ff}
+section.active{outline:2px solid #9988ef;outline-offset:-2px}
+.about{font-size:13px;color:#5c6679;line-height:1.8;margin-top:11px}
+.right hr{margin:20px 0}
+.right .count{color:var(--ink);background:var(--soft)}
+.note{display:block;text-align:left;width:100%;margin:11px 0 0;padding:11px 9px;border:1px solid transparent}
+.note p{margin:7px 0 0 30px;font-size:13px;line-height:1.75;color:#616a7b}
+.note .row{gap:9px}
+.note.selected{background:#f6f4ff;border-color:#dcd6ff}
+.note.selected b{color:#5842bd}
+.note small{margin-left:auto;font-size:11px;background:#f0f3f6;padding:1px 6px;border-radius:4px}
+.note b{font-size:14px}
+.result{padding:12px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.mobile article{max-width:390px}
+.demo aside,.demo .bar,.demo .device,.demo .mark,.drawer,.veil{display:none}
+.demo .scroll{padding-top:28px}
+.demo .pane{background:#f4f6f7}
+.demo section{outline:none}
+dialog{border:none;border-radius:8px;max-width:min(410px,92vw);width:100%;padding:24px;color:inherit;box-shadow:0 14px 65px #10182c30}
+dialog::backdrop,.veil{background:#17213652}
+dialog p{margin:18px 0;color:#546472;white-space:pre-wrap;line-height:2}
+dialog .action{margin-left:auto;display:flex}
+.close{padding:5px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9;color:white;background:#253039;padding:9px 18px;border-radius:6px;font-size:13px;white-space:nowrap}
+.toast:empty,[hidden]{display:none!important}
+
+@media(max-width:1080px){.drawer{display:flex;padding:5px}
+.bar{padding:0 16px}
+aside{position:fixed;top:62px;bottom:0;z-index:3;display:none}
+.left{left:0;width:220px}
+.right{right:0;width:min(310px,88vw)}
+aside.open{display:flex}
+.veil.open{display:block;position:fixed;inset:62px 0 0;z-index:2;border-radius:0}
+.veil:hover{background:#17213652}
+}
+
+@media(max-width:720px){.project,.device,.crumb,.resetText{display:none}
+header{padding:0 13px}
+.tools{gap:2px}
+.bar{height:47px;padding:0 9px}
+.bar .row{gap:5px}
+.scroll{padding:2px 17px 18px}
+.demo .scroll{padding:12px 7px}
+.brand{font-size:14px}
+.cmd{padding:0 9px}
+.logo{height:28px;width:28px}
+}
+
+
+.device{position:static;transform:none}
+.device button{width:76px;font-size:13px}
+.viewbar{display:flex;align-items:center;gap:7px}
+.viewbar button{padding:5px}
+.viewbar button.on{color:var(--ink);background:#eae6ff}
+
+#find,select{padding:7px;border-radius:6px;font:inherit;font-size:13px;border:1px solid #dde0ea;color:inherit;background:white;min-width:0}
+#find{width:100%}
+.left h3{margin:16px 8px 7px;font-size:12px;color:var(--sub)}
+.navbtn{height:auto;min-height:38px;text-align:left}
+
+#board{height:calc(100dvh - 62px);overflow:auto;background:#f7f8fb;padding:36px 6%}
+
+.paper{max-width:1050px;margin:auto}
+.paper>h1{font-size:24px}
+.paper h2{margin:25px 0 10px;font-size:17px}
+.paper p{color:#596478;line-height:1.9;margin:6px 0}
+.paper button{padding:8px 12px;color:var(--ink);background:white;border:1px solid #dedef1}
+.paper button:hover{border-color:var(--ink)}
+
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;border-top:1px solid #bfc3d4;margin-top:30px}
+.branch{padding-left:25px;border-left:1px solid #bfc3d4}
+.branch button{display:flex;position:relative;width:100%;margin-bottom:15px;justify-content:space-between;padding:15px}
+.branch button:before{content:'';width:25px;border-top:1px solid #bfc3d4;position:absolute;left:-26px}
+
+.path{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:15px 0 25px;border-bottom:1px solid #dddfea}
+.path button{flex-direction:column;min-width:124px;gap:2px;padding:15px}
+.path svg{color:#8785ae}
+
+#board .doc{padding:18px 0;border-bottom:1px solid #dce1ea}
+.doc b{color:#394254}
+.note{margin:6px 0 0;padding:8px 6px}
+.note p{margin-top:4px}
+.right{padding:20px 15px}
+.right hr{margin:14px 0}
+.navbtn.on:after{flex:none}
+.bar{padding:0 16px}
+
+[data-key]{position:relative}
+.active[data-key]{outline:2px solid #9988ef;outline-offset:-2px}
+.mark.num{left:-11px;top:15px;z-index:1}
+.mark+ .mark{top:43px}
+.mark+ .mark+ .mark{top:71px}
+
+@media(max-width:950px){.project{display:none}
+}
+
+@media(max-width:720px){header{height:92px;flex-wrap:wrap;gap:0}
+.device{display:flex;order:3;width:100%;justify-content:center}
+.device button{width:25%}
+.layout,#board{height:calc(100dvh - 92px)}
+aside,.veil.open{top:92px}
+.viewbar{display:none}
+.bar{padding:0 7px}
+.path{flex-direction:column}
+.path svg{transform:rotate(90deg)}
+.path button{width:100%}
+.demo header{height:50px}
+.demo .layout{height:calc(100dvh - 50px)}
+.paper h1{font-size:19px}
+.bar b{max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+
+%%EXTRA%%
+%%CSS%%
+</style></head>
+<body class="marks">
+<header>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><b>原型工作台</b><span class="project"></span></div>
+  <div class="device"><button data-view="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg> 架构</button><button data-view="flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg> 流程</button><button data-view="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg> 原型</button></div>
+<div class="tools"><button id="history" title="版本记录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> <span id="version"></span></button><button class="cmd" id="reset" title="重置演示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span class="resetText">重置</span></button><button class="cmd violet" id="mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> 演示模式</button></div>
+</header>
+<div class="layout">
+  <aside class="left">
+    <h2 class="asidehead">页面目录</h2><select id="actor" aria-label="预览角色"></select><input id="find" type="search" placeholder="搜索页面、规则、用例" aria-label="搜索页面或角色"><div id="matches"></div><nav id="catalog"></nav><button id="endPreview" hidden>退出预览并还原</button><div id="scenes"></div><div class="foot"><div class="row">模拟数据</div><small id="stats"></small></div></aside>
+<main class="pane"><div class="bar split">
+<div class="row"><button class="drawer" title="页面目录" id="openLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button><button id="previous" disabled title="返回上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><b id="title"></b></div>
+<div class="viewbar"><button class="on" data-device id="desktop" title="桌面预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button><button data-device id="tablet" title="平板预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg></button><button data-device id="phone" title="手机预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></button><input type="number" min="280" max="2200" value="900" id="width" title="自定义宽度"><select title="预览缩放" id="zoom"><option value=".5">50%</option><option value=".75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option></select></div>
+<div class="row"><button title="复制本机页面链接" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button title="折叠或展开说明" id="fold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button><button id="toggle" aria-pressed="true"><span class="switch"></span>显示标注</button><button class="drawer" title="查看页面说明" id="openRight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg></button></div></div>
+    <div class="scroll">
+      <article></article></div></main>
+<aside class="right"><div class="split"><h2>页面说明</h2><small id="role"></small></div><p class="about" id="about"></p><hr>
+<div class="split"><h2>业务逻辑</h2><button id="inspect" title="查看控件规则" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg> 查逻辑</button><select id="filter" aria-label="按类型筛选"></select></div><div id="reviewTools"><button title="放大说明" id="magnify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button><select id="markMode" aria-label="标注显示"><option value="all">全部标注</option><option value="actions">仅交互</option><option value="hover">悬停</option><option value="off">隐藏</option></select><button id="gaps" title="检查遗漏" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg> <span id="gapLabel">查漏</span></button><button id="relations" title="查看关联页面、任务和用例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg> 关联</button></div><div id="gapBody" hidden></div><div id="routeBody" hidden></div><div id="notes"></div><details id="review"><summary>评审意见 · <span id="pending"></span> 待处理</summary><textarea id="noteInput" placeholder="本机评审意见" maxlength="1000"></textarea><button id="sendReview" class="cmd violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg> 添加意见</button><div id="reviews"></div></details></aside>
+<button class="veil" aria-label="关闭侧栏"></button></div>
+<div id="board" hidden></div>
+<dialog><div class="split"><h2 id="receiptTitle"></h2><button class="close" title="关闭">@X</button></div><p id="detail"></p><button class="action ok">完成</button></dialog>
+<div class="toast" role="status"></div>
+<script type="application/json" id="prototype-data">%%DATA%%</script>
+<script>
+const project=JSON.parse(document.getElementById('prototype-data').textContent)
+const {pages,flows,title,start}=project
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const root=$('article'),body=document.body,board=$('#board'),lookup=id=>pages.find(p=>p.id===id)
+const groups=[...new Set(pages.map(p=>p.group))]
+const data={},api={root,data,go,esc,toast,modal,refresh:()=>render(current.id)}
+let current=lookup(start),timer
+%%PLUGINS%%
+function business(api){
+%%APP%%
+}
+function toast(msg,ms=1800,id){
+  if(id&&id!=='_custom'&&!actionBy(id)?.feedback?.some(f=>f.text===msg&&f.ms===ms))finding('Toast 未匹配规则 · '+msg)
+  
+  clearTimeout(timer);$('.toast').textContent=msg
+  timer=setTimeout(()=>$('.toast').textContent='',ms)
+}
+function modal(title,text,id){
+  
+  $('#receiptTitle').textContent=title;$('#detail').textContent=text;$('dialog').showModal()
+}
+function drawer(side){
+  all('aside').forEach(el=>el.classList.toggle('open',el.classList.contains(side)))
+  $('.veil').classList.toggle('open',!!side)
+}
+function catalog(){menu()}
+function render(id,scene){
+  cancelDeferred()
+  const p=lookup(id)
+  if(!p)throw Error('缺少页面 '+id)
+  current=p
+  root.className='';root.innerHTML=''
+  business({...api,page:p,scene,toast:(msg,ms)=>{finding('未登记 Toast · '+msg,id);toast(msg,ms,'_custom')},modal:(title,text)=>{finding('未登记弹窗 · '+title,id);modal(title,text,'_custom')}})
+  $('#role').textContent=p.role;$('#title').textContent=p.title;$('#about').textContent=p.summary
+  const states=p.states||[]
+  $('#scenes').innerHTML=states.length?'<hr><h2 class="asidehead">预览状态</h2>'+states.map(s=>'<button class="navbtn">'+esc(s)+'</button>').join(''):''
+  all('#scenes button').forEach((btn,i)=>btn.onclick=()=>{drawer();choosePreview(id,states[i])})
+  catalog();sync(id,scene);localRules()
+}
+function go(id,scene){
+  drawer();$('#find').value=''
+  if($('#actor').value&&$('#actor').value!==lookup(id)?.role){toast('请先在目录切换角色');return}
+  if(id!==current.id)remember()
+  $('#matches').replaceChildren();render(id,scene);$('.scroll').scrollTop=0
+  if(!body.classList.contains('demo'))view('page')
+}
+function view(mode){
+  if(mode==='demo')exitInspect()
+  if(D&&mode==='ai')return openExtra(mode)
+  if(board.querySelector('iframe'))board.replaceChildren()
+  drawer();highlight(-1)
+  const demo=mode==='demo',display=demo||mode==='page'
+  body.classList.toggle('demo',demo)
+  $('.layout').hidden=!display;board.hidden=display
+  all('[data-view]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.view===mode))
+  $('#mode').innerHTML=demo?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg> 返回评审':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> 演示模式'
+  if(display)return
+  const link=(p,label)=>'<button data-go="'+p.id+'"><b>'+esc(label||p.title)+'</b><small>'+esc(label?p.title:p.role)+'</small></button>'
+  const heading={tree:'产品架构',flow:'业务流程'}[mode]
+  let s='<div class="paper"><div class="split"><h1>'+heading+'</h1>'+'</div><p>'+esc(title)+' · '+esc(project.scope||'')+'</p>'
+  if(mode==='tree')s+='<h2>'+esc(title)+'</h2><div class="tree">'+groups.map(g=>'<div class="branch"><h2>'+esc(g)+'</h2>'+pages.filter(p=>p.group===g).map(p=>link(p)).join('')+'</div>').join('')+'</div>'
+  else if(mode==='flow')s+=flows.map(f=>'<h2>'+esc(f.title)+'</h2><div class="path">'+f.steps.map(([id,l])=>link(lookup(id),l)).join('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>')+'</div>').join('')
+
+  board.innerHTML=s+'</div>';board.scrollTop=0
+  board.onpointerdown=null;graph(mode);if(mode==="flow")flowTables()
+
+}
+document.title=title+' · 原型工作台';$('.project').textContent=title
+$('#stats').textContent=pages.length+' 个页面 · '+flows.length+' 条流程'
+$('#find').oninput=()=>{catalog();searchAll()}
+$('#filter').onchange=notes
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-go]');if(btn)go(btn.dataset.go)})
+all('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view))
+$('#mode').onclick=toggleDemo
+$('#reset').onclick=()=>{if(!demonstration){preview=null;$('#endPreview').hidden=true;trail.length=0;$('#previous').disabled=true}for(const k of Object.keys(data))delete data[k];$('#actor').value='';go(start);trail.length=0;$('#previous').disabled=true;toast('已重置演示')}
+$('#toggle').onclick=e=>{e.currentTarget.setAttribute('aria-pressed',body.classList.toggle('marks'));$('#markMode').value=body.classList.contains('marks')?'all':'off';body.dataset.mark=$('#markMode').value;highlight(-1)}
+
+$('.veil').onclick=()=>drawer()
+$('#openLeft').onclick=()=>drawer('left')
+$('#openRight').onclick=()=>drawer('right')
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer()})
+all('dialog button').forEach(btn=>btn.onclick=()=>$('dialog').close())
+$('#actor').innerHTML='<option value="">全部角色</option>'+roles.map(r=>'<option>'+esc(r)+'</option>').join('')
+$('#actor').onchange=()=>{
+  const role=$('#actor').value
+  go(!role||current.role===role?current.id:pages.find(p=>p.role===role).id)
+}
+$('#sendReview').onclick=()=>{
+  const input=$('#noteInput')
+  if(!input.value.trim())return toast('请填写评审意见')
+  prefs.feedback.push({component:reviewScope(),page:current.id,scene:sceneName,version:project.version||'初版',text:input.value.trim(),done:false})
+  input.value='';save();feedback()
+}
+$('#version').textContent=project.version||'初版'
+$('#history').onclick=history7
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('已复制本机页面链接')}catch{modal('本机页面链接',location.href)}}
+$('#fold').onclick=()=>body.classList.toggle('fold')
+for(const btn of all('[data-device]'))btn.onclick=()=>size(btn.id)
+$('#width').onchange=()=>size('custom')
+$('#zoom').onchange=()=>size(deviceId)
+const startParams=new URLSearchParams(location.hash.slice(1))
+const first=lookup(startParams.get('page'))||lookup(start)
+if(first.role===startParams.get('role'))$('#actor').value=first.role
+go(first.id,first.states?.find(s=>s===startParams.get('scene')))
+
+</script></body></html>

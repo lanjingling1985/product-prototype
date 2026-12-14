@@ -1,0 +1,7 @@
+* -text
+*.png binary
+product-prototype/assets/vendor/*.js linguist-vendored
+product-prototype/assets/vendor/*.css linguist-vendored
+*/index.html linguist-generated
+*/index.verify.cjs linguist-generated
+install.sh text eol=lf

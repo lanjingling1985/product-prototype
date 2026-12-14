@@ -1,0 +1,8 @@
+.scrollTable{overflow:auto} .matrix table{border-collapse:collapse;background:white;width:100%;font-size:13px}.matrix th,.matrix td{padding:10px 14px;text-align:left;border-bottom:1px solid #e7eaf2;min-width:100px}.matrix th{color:#525d78;background:#f0f1f6}
+#matches button{font-size:12px;display:block;text-align:left;padding:6px;color:var(--ink)}#previous,#magnify{padding:4px;color:var(--ink)}#previous:disabled{opacity:.3}
+#endPreview,.gapToggle{font-size:12px;padding:5px;color:var(--ink);background:var(--soft)}#markMode{width:88px;padding:3px}#reviewTools{flex-wrap:wrap}
+.reading .right{width:min(510px,90vw);max-width:90vw}.reading .right :is(.logic,.pair,.component-body,.scenario){font-size:15px}
+body[data-mark="hover"] .mark{opacity:0}body[data-mark="hover"] :hover>.mark,body[data-mark="hover"] .mark:focus{opacity:1}body[data-mark="actions"] .mark:not(.actionMark){display:none!important}
+.testline{color:#21635c;font-size:12px;line-height:1.8;margin:5px 0}
+#impactChoice{width:100%}.left>*{flex-shrink:0}.right>*{flex-shrink:0}
+@media(max-width:720px){.reading .right{min-width:0}.bar .row{min-width:0}}

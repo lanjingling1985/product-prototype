@@ -1,0 +1,53 @@
+.agent-work {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 24px 20px;
+  color: #1b302f;
+  font-size: 14px;
+  line-height: 1.6;
+  background: #fff;
+  container-type: inline-size;
+}
+.agent-heading, .agent-row, .agent-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 21px 14px;
+}
+.agent-heading { gap: 10px; padding-top: 8px; border-bottom: 1px solid #dce6e2 }
+.agent-heading h2 { font-size: 21px; margin: 0 }
+.agent-heading #agent-count, .agent-badge {
+  color: #07685d;
+  background: #e3f5f0;
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.agent-row { border-bottom: 1px solid #e4ebe9 }
+.agent-info { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere }
+.agent-code, .agent-empty p { color: #536765; font-size: 13px }
+.agent-code { font-variant-numeric: tabular-nums }
+.agent-info strong, .agent-empty strong { display: block; margin-top: 6px; font-size: 16px }
+.agent-actions { justify-content: flex-end }
+.agent-work .agent-primary, .agent-work .agent-secondary {
+  padding: 8px 16px;
+  min-height: 44px;
+  font: inherit;
+  border: 1px solid #08796b;
+  border-radius: 6px;
+  background: #08796b;
+  color: white;
+  cursor: pointer;
+}
+.agent-work .agent-secondary { background: white; border-color: #adbfbb; color: #234542 }
+.agent-work .agent-primary:hover { background: #065f54 }
+.agent-work .agent-secondary:hover { background: #eff8f5 }
+.agent-empty { padding: 56px 0; text-align: center }
+.agent-empty p { margin: 6px 0 }
+@container (max-width: 390px) {
+  .agent-info { flex-basis: 100% }
+  .agent-row, .agent-actions { gap: 14px; padding-inline: 8px; justify-content: space-between }
+  .agent-work .agent-primary, .agent-work .agent-secondary { padding-inline: 10px }
+}

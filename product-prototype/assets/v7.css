@@ -1,0 +1,14 @@
+#tabs7,.handoff7{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#tabs7{margin:8px 0 4px}
+#tabs7 button,.handoff7 button,#timeline7 button{font:inherit;font-size:12px;border:0;color:#495563;background:transparent;padding:6px 9px;border-radius:5px;cursor:pointer}
+#tabs7 button[aria-pressed=true],.handoff7 button,#timeline7 button{color:#28589c;background:#e9f1ff}
+.navbtn small{color:#08796b;font-size:11px;margin-left:auto;white-space:nowrap}
+.diff7{overflow-wrap:anywhere}
+.diff7 ins,.diff7 del{display:block;padding:6px;margin-bottom:5px;color:#913b34;background:#fff2ee}
+.diff7 ins{background:#e6f6ee;color:#13624d;text-decoration:none}
+.handoff7{gap:12px;font-size:13px;color:#535f6c;margin:12px 0}
+.handoff7 select,#timeline7 select{font:inherit;border:1px solid #d5dce4;border-radius:5px;padding:6px;background:white;color:#203040;max-width:100%}
+#timeline7{padding:22px;width:min(440px,92vw);max-height:80vh;border:0;border-radius:8px;color:#263546;font-size:14px;line-height:1.6}
+#timeline7 .split{display:flex;justify-content:space-between;margin-bottom:14px}
+#timeline7::backdrop{background:#101b2b66}
+.demo #history,.demo #tabs7,.demo .diff7{display:none!important}

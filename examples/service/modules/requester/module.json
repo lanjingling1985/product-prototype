@@ -1,0 +1,51 @@
+{
+  "pages": [
+    {
+      "id": "request-new", "title": "新建工单", "group": "申请端", "role": "申请人",
+      "summary": "填写问题标题，将工单提交给服务台。",
+      "fieldRefs": {"req-field": "FTitle"},
+      "notes": [
+        ["字段", "req-field", "工单标题", "提交前检查标题。"],
+        ["交互", "req-field", "草稿和计数", "输入时去除首尾空白计数，保留原文以便修正。切换页面再返回可继续填写，重置或刷新清空草稿。已提交后标题只读。"]
+      ]
+    },
+    {
+      "id": "request-detail", "title": "我的工单", "group": "申请端", "role": "申请人",
+      "summary": "查看本人工单的编号、标题及服务台最新处理状态。",
+      "notes": [
+        ["数据", "req-record", "工单信息", "按同一工单编号读取。提交前仅展示草稿及未提交提示，提交后显示去除首尾空白的标题。"],
+        ["状态", "req-progress", "办理进度", "草稿仅申请人可见。提交后工单进入待处理队列，处理人办结后重新打开详情可见已办结。"]
+      ]
+    }
+  ],
+  "flows": [{"title": "申请人提交工单", "steps": [["request-new", "填写并提交"], ["request-detail", "查看办理进度"]]}],
+  "delivery": {
+    "actions": [
+      {
+        "id": "ReqA1", "label": "提交工单", "page": "request-new", "control": "req-submit",
+        "allowedRoles": ["申请人"], "from": "草稿", "to": "待处理",
+        "fields": ["FTitle"], "rules": ["GRoute"], "affects": ["request-detail", "agent-queue", "agent-detail"],
+        "decision": "assumed", "implementation": "implemented",
+        "draft": true, "resume": "本次预览内回到新建页时恢复草稿。",
+        "result": "点击提交或按回车，校验后同步写入同一工单并进入我的工单。再次返回新建页时禁用提交。",
+        "failure": "无效输入不写入队列，保留原文，焦点回到标题。输入修正后清除提示，可重新提交。",
+        "feedback": [
+          {"on": "invalid", "page": "request-new", "kind": "inline", "text": "请填写工单标题"},
+          {"on": "标题过长", "page": "request-new", "kind": "inline", "text": "工单标题不能超过 40 个字"},
+          {"on": "success", "page": "request-detail", "kind": "toast", "text": "工单已提交", "ms": 1800}
+        ]
+      }
+    ],
+    "cases": [
+      {"id": "ReqC1", "action": "ReqA1", "given": "标题只有空白", "when": "提交工单", "then": "留在新建页，提示“请填写工单标题”，焦点回到标题，无成功提示"},
+      {"id": "ReqC2", "action": "ReqA1", "given": "标题去除首尾空白后仅一个字", "when": "按回车提交", "then": "进入我的工单，标题保留一个字，状态变为待处理，底部 Toast 显示“工单已提交”并在 1.8 秒后消失"},
+      {"id": "ReqC3", "action": "ReqA1", "given": "标题有 40 个字", "when": "点击提交工单", "then": "详情完整显示标题，状态为待处理"},
+      {"id": "ReqC4", "action": "ReqA1", "given": "粘贴 41 个字符", "when": "提交工单后修正再试", "then": "先提示“工单标题不能超过 40 个字”并保留原文，修正后提示清除，再次提交可查看正确标题"},
+      {"id": "ReqC5", "action": "ReqA1", "given": "已提交工单", "when": "返回新建页", "then": "标题只读，提交按钮禁用，无法重复提交"},
+      {"id": "ReqC6", "action": "ReqA1", "given": "已输入草稿但未提交", "when": "切换至我的工单后返回", "then": "状态仍为草稿，恢复原输入，允许继续提交"}
+    ],
+    "tasks": [
+      {"id": "ReqT1", "title": "实现申请人提交、校验与进度查看", "actions": ["ReqA1"], "acceptance": ["ReqC1","ReqC2","ReqC3","ReqC4","ReqC5","ReqC6"], "dependsOn": [], "blockedBy": []}
+    ]
+  }
+}

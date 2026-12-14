@@ -1,0 +1,89 @@
+{
+  "title": "服务台 · 工单协作",
+  "version": "1.0.0",
+  "start": "request-new",
+  "expected": [
+    "request-new",
+    "request-detail",
+    "agent-queue",
+    "agent-detail"
+  ],
+  "profiles": [
+    "web",
+    "roles",
+    "workflow"
+  ],
+  "modules": [
+    {
+      "id": "requester",
+      "title": "申请端",
+      "owner": "申请组",
+      "planned": 2
+    },
+    {
+      "id": "processor",
+      "title": "处理端",
+      "owner": "服务组",
+      "planned": 2,
+      "dependsOn": [
+        "requester"
+      ]
+    }
+  ],
+  "routes": {
+    "request-new": {
+      "label": "request-new",
+      "rule": "新建申请，提交后只读"
+    },
+    "request-detail": {
+      "label": "request-detail",
+      "rule": "查看本人当前记录"
+    },
+    "agent-queue": {
+      "label": "agent-queue",
+      "rule": "查询待处理工单"
+    },
+    "agent-detail": {
+      "label": "agent-detail",
+      "rule": "待处理时可办结"
+    }
+  },
+  "checkpoint": {
+    "last": "合并申请端与处理端",
+    "next": "核对角色权限及真实服务接口"
+  },
+  "delivery": {
+    "purpose": "核对申请与办结是否共享同一条工单",
+    "basis": "协作示例，规则均为设计假设",
+    "boundary": "单工单、角色切换、本地模拟，无真实消息与账号",
+    "states": [
+      "草稿",
+      "待处理",
+      "已办结"
+    ],
+    "initialState": "草稿",
+    "terminalStates": [
+      "已办结"
+    ],
+    "fields": [
+      {
+        "id": "FTitle",
+        "label": "工单标题",
+        "key": "title",
+        "type": "string",
+        "constraint": "单行，去除首尾空白后按 Unicode 码点计数 1～40。"
+      }
+    ],
+    "globals": [
+      {
+        "id": "GRoute",
+        "text": "申请人提交草稿，处理人仅可办结待处理工单，已办结不可再次提交或处理。",
+        "source": "演示约定"
+      }
+    ],
+    "actions": [],
+    "cases": [],
+    "tasks": [],
+    "questions": []
+  }
+}

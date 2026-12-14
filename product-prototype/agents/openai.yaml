@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品原型"
+  short_description: "从需求或已有项目生成可交互的产品原型、业务流程图与评审标注"
+  default_prompt: "请用 $product-prototype 根据我的需求制作可交互的产品原型，附上页面说明与关键业务流程。"

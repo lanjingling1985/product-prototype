@@ -1,0 +1,42 @@
+[
+  {
+    "name": "element-plus",
+    "version": "2.14.9",
+    "license": "MIT",
+    "repository": "git+https://github.com/element-plus/element-plus.git",
+    "source": "https://registry.npmjs.org/element-plus/-/element-plus-2.14.9.tgz",
+    "integrity": "sha512-ugBD9sxCQNLNhqzQLB2xdtkqGAE395pJ/p8ck8wzKS490lAf6OfANOuZN3+n97fFA7DfTgn/8W+p74e9IIMUYQ=="
+  },
+  {
+    "name": "@element-plus/icons-vue",
+    "version": "2.3.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/element-plus/element-plus-icons.git",
+    "source": "https://registry.npmjs.org/@element-plus/icons-vue/-/icons-vue-2.3.2.tgz",
+    "integrity": "sha512-OzIuTaIfC8QXEPmJvB4Y4kw34rSXdCJzxcD1kFStBvr8bK6X1zQAYDo0CNMjojnfTqRQCJ0I7prlErcoRiET2A=="
+  },
+  {
+    "name": "vant",
+    "version": "4.10.2",
+    "license": "MIT",
+    "repository": "https://github.com/vant-ui/vant.git",
+    "source": "https://registry.npmjs.org/vant/-/vant-4.10.2.tgz",
+    "integrity": "sha512-7lm1KtFub11ozleFqQ6rL8oa3Z8i33G3IUEuJGWBXlQwPTRfu8BYWGGZ/GhA5QdWhERp5mtBq6TjpYEmLcwwow=="
+  },
+  {
+    "name": "vue",
+    "version": "3.5.47",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "source": "https://registry.npmjs.org/vue/-/vue-3.5.47.tgz",
+    "integrity": "sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w=="
+  },
+  {
+    "name": "vue-element-plus-x",
+    "version": "2.0.3",
+    "license": "MIT",
+    "repository": "git+https://github.com/HeJiaYue520/Element-Plus-X.git",
+    "source": "https://registry.npmjs.org/vue-element-plus-x/-/vue-element-plus-x-2.0.3.tgz",
+    "integrity": "sha512-rWsIvozmZkJQLo0aV84YDQkfBf73AlooDZYWskg7I0EMJfLtau5CoPJkJaT76Qkbr9LUCnFIhLiAEFP/bOV/8w=="
+  }
+]

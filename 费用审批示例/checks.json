@@ -1,0 +1,1068 @@
+[
+  {
+    "id": "C1",
+    "title": "空白退回",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "   "
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "assert",
+        "#error",
+        {
+          "contains": "请填写退回原因"
+        }
+      ],
+      [
+        "assert",
+        "#memo",
+        {
+          "focus": true
+        }
+      ],
+      [
+        "assert",
+        "#status",
+        {
+          "contains": "待审批"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C2",
+    "title": "退回原因与待办",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺票"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "缺票"
+        }
+      ],
+      [
+        "click",
+        ".tabs [data-go=inbox]"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "待我审批 · 1"
+        }
+      ],
+      [
+        "hidden",
+        ".claim[data-id=\"026\"]"
+      ]
+    ]
+  },
+  {
+    "id": "C3",
+    "title": "同意去向和提示时长",
+    "steps": [
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "已处理"
+        }
+      ],
+      [
+        "duration",
+        ".toast",
+        [
+          "操作成功",
+          1450,
+          2400
+        ]
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "已处理 · 1"
+        }
+      ],
+      [
+        "click",
+        ".tabs [data-go=audit]"
+      ],
+      [
+        "visible",
+        "#confirm"
+      ]
+    ]
+  },
+  {
+    "id": "C4",
+    "title": "失败重试",
+    "steps": [
+      [
+        "click",
+        "#scenes button:nth-of-type(4)"
+      ],
+      [
+        "assert",
+        "#error",
+        {
+          "contains": "提交失败，审批意见已保留，请直接重试。"
+        }
+      ],
+      [
+        "hidden",
+        ".toast"
+      ],
+      [
+        "assert",
+        "#memo",
+        {
+          "value": "费用已核对。"
+        }
+      ],
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "已处理"
+        }
+      ],
+      [
+        "duration",
+        ".toast",
+        [
+          "操作成功",
+          1450,
+          2400
+        ]
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "已处理 · 1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C5",
+    "title": "补充后回到原申请",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺票"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "fill",
+        "article textarea",
+        "行程单"
+      ],
+      [
+        "click",
+        "#send"
+      ],
+      [
+        "visible",
+        ".claim[data-id=\"026\"]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=review]"
+      ],
+      [
+        "assert",
+        ".extra",
+        {
+          "contains": "行程单"
+        }
+      ],
+      [
+        "click",
+        ".tabs [data-go=done]"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "暂无记录"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C6",
+    "title": "空值校验",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺票"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "click",
+        "#send"
+      ],
+      [
+        "assert",
+        ".toast",
+        {
+          "contains": "请填写补充说明"
+        }
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "已退回"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C7",
+    "title": "财务复核",
+    "steps": [
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "已处理"
+        }
+      ],
+      [
+        "click",
+        ".tabs [data-go=audit]"
+      ],
+      [
+        "click",
+        "#confirm"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "复核已完成"
+        }
+      ],
+      [
+        "hidden",
+        "#confirm"
+      ],
+      [
+        "click",
+        ".tabs [data-go=review]"
+      ],
+      [
+        "assert",
+        "#status",
+        {
+          "contains": "已复核"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C8",
+    "title": "未通过不能复核",
+    "steps": [
+      [
+        "click",
+        ".tabs [data-go=audit]"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "等待主管同意"
+        }
+      ],
+      [
+        "hidden",
+        "#confirm"
+      ]
+    ]
+  },
+  {
+    "id": "C9",
+    "title": "首尾去空白",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        " 缺 "
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "assert",
+        "#result",
+        {
+          "innerText": "缺"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C10",
+    "title": "199 加一",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费"
+      ],
+      [
+        "input",
+        "#memo",
+        "费"
+      ],
+      [
+        "assert",
+        "#count",
+        {
+          "contains": "200 / 200"
+        }
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "assert",
+        "#status",
+        {
+          "contains": "已退回"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C11",
+    "title": "拒绝第 201 字",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费"
+      ],
+      [
+        "input",
+        "#memo",
+        "末"
+      ],
+      [
+        "assert",
+        "#memo",
+        {
+          "value": "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C12",
+    "title": "整段插入 201 字",
+    "steps": [
+      [
+        "input",
+        "#memo",
+        "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费末"
+      ],
+      [
+        "assert",
+        "#memo",
+        {
+          "value": "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费"
+        }
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C13",
+    "title": "表情计数",
+    "steps": [
+      [
+        "input",
+        "#memo",
+        "😀"
+      ],
+      [
+        "assert",
+        "#count",
+        {
+          "contains": "2 / 200"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C15",
+    "title": "全空格补充",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺票"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "fill",
+        "article textarea",
+        "  "
+      ],
+      [
+        "click",
+        "#send"
+      ],
+      [
+        "assert",
+        ".toast",
+        {
+          "contains": "请填写补充说明"
+        }
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "已退回"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C16",
+    "title": "补充长度上限",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺票"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "input",
+        "article textarea",
+        "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费末"
+      ],
+      [
+        "assert",
+        "article textarea",
+        {
+          "value": "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费"
+        }
+      ],
+      [
+        "click",
+        "#send"
+      ],
+      [
+        "visible",
+        ".claim[data-id=\"026\"]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=review]"
+      ],
+      [
+        "assert",
+        ".extra",
+        {
+          "contains": "费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费费"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C17",
+    "title": "高铁逐票金额",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "稿"
+      ],
+      [
+        "click",
+        ".receipt"
+      ],
+      [
+        "assert",
+        "#detail",
+        {
+          "contains": "¥553.00"
+        }
+      ],
+      [
+        "assert",
+        "#detail",
+        {
+          "contains": "1,106.00"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C18",
+    "title": "凭证按行隔离",
+    "steps": [
+      [
+        "click",
+        ".receipt"
+      ],
+      [
+        "click",
+        "dialog .ok"
+      ],
+      [
+        "click",
+        "[data-item=hotel]"
+      ],
+      [
+        "assert",
+        "#detail",
+        {
+          "contains": "1,360.00"
+        }
+      ],
+      [
+        "click",
+        "dialog .ok"
+      ],
+      [
+        "click",
+        "[data-item=car]"
+      ],
+      [
+        "assert",
+        "#detail",
+        {
+          "innerText": "市内交通\n市内用车一张　¥214.00"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C19",
+    "title": "三种关闭方式",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "草稿"
+      ],
+      [
+        "click",
+        ".receipt"
+      ],
+      [
+        "click",
+        "dialog .close"
+      ],
+      [
+        "click",
+        ".receipt"
+      ],
+      [
+        "click",
+        "dialog .ok"
+      ],
+      [
+        "click",
+        ".receipt"
+      ],
+      [
+        "press",
+        "dialog",
+        "Escape"
+      ],
+      [
+        "hidden",
+        "dialog"
+      ],
+      [
+        "assert",
+        "#memo",
+        {
+          "value": "草稿"
+        }
+      ],
+      [
+        "assert",
+        "#status",
+        {
+          "contains": "待审批"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C20",
+    "title": "退回提示",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "assert",
+        "#status",
+        {
+          "contains": "已退回"
+        }
+      ],
+      [
+        "duration",
+        ".toast",
+        [
+          "已退回申请人",
+          1450,
+          2400
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C21",
+    "title": "草稿恢复",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺票"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "fill",
+        "article textarea",
+        "已补"
+      ],
+      [
+        "click",
+        ".tabs [data-go=review]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "assert",
+        "article textarea",
+        {
+          "value": "已补"
+        }
+      ],
+      [
+        "click",
+        "#send"
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "待我审批"
+        }
+      ],
+      [
+        "duration",
+        ".toast",
+        [
+          "已重新提交",
+          1450,
+          2400
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C22",
+    "title": "复核提示",
+    "steps": [
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "已处理"
+        }
+      ],
+      [
+        "click",
+        ".tabs [data-go=audit]"
+      ],
+      [
+        "click",
+        "#confirm"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "复核已完成"
+        }
+      ],
+      [
+        "duration",
+        ".toast",
+        [
+          "复核已完成",
+          1450,
+          2400
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C23",
+    "title": "申请人留在本页",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "缺票"
+      ],
+      [
+        "click",
+        "#reject"
+      ],
+      [
+        "visible",
+        ".actions [data-go=edit]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=edit]"
+      ],
+      [
+        "select",
+        "#actor",
+        "申请人"
+      ],
+      [
+        "fill",
+        "article textarea",
+        "资料"
+      ],
+      [
+        "click",
+        "#send"
+      ],
+      [
+        "assert",
+        ".toast",
+        {
+          "contains": "已重新提交"
+        }
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "补充申请"
+        }
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "待审批"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C24",
+    "title": "切页取消",
+    "steps": [
+      [
+        "fill",
+        "#memo",
+        "暂存"
+      ],
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#approve",
+        {
+          "disabled": true
+        }
+      ],
+      [
+        "click",
+        ".tabs [data-go=inbox]"
+      ],
+      [
+        "click",
+        ".tabs [data-go=review]"
+      ],
+      [
+        "wait",
+        null,
+        750
+      ],
+      [
+        "assert",
+        "#memo",
+        {
+          "value": "暂存"
+        }
+      ],
+      [
+        "assert",
+        "#status",
+        {
+          "contains": "待审批"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C25",
+    "title": "超时重试",
+    "steps": [
+      [
+        "click",
+        "#scenes button:nth-of-type(6)"
+      ],
+      [
+        "fill",
+        "#memo",
+        "重试"
+      ],
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#error",
+        {
+          "contains": "提交失败，审批意见已保留，请直接重试。"
+        }
+      ],
+      [
+        "assert",
+        "#memo",
+        {
+          "value": "重试"
+        }
+      ],
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "已处理"
+        }
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "已处理 · 1"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "C26",
+    "title": "多单据隔离",
+    "steps": [
+      [
+        "click",
+        ".tabs [data-go=inbox]"
+      ],
+      [
+        "assert",
+        ".work",
+        {
+          "contains": "待我审批 · 2"
+        }
+      ],
+      [
+        "click",
+        "[data-id=\"026\"] button"
+      ],
+      [
+        "click",
+        "#approve"
+      ],
+      [
+        "assert",
+        "#title",
+        {
+          "contains": "已处理"
+        }
+      ],
+      [
+        "click",
+        ".tabs [data-go=inbox]"
+      ],
+      [
+        "assert",
+        "[data-id=\"027\"]",
+        {
+          "contains": "2,480.00"
+        }
+      ],
+      [
+        "assert",
+        "[data-id=\"027\"]",
+        {
+          "contains": "待审批"
+        }
+      ],
+      [
+        "click",
+        "[data-id=\"027\"] button"
+      ],
+      [
+        "assert",
+        ".tags",
+        {
+          "contains": "027"
+        }
+      ],
+      [
+        "click",
+        "[data-item=hotel]"
+      ],
+      [
+        "assert",
+        "#detail",
+        {
+          "contains": "1,160.00"
+        }
+      ]
+    ]
+  }
+]

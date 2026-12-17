@@ -45,12 +45,7 @@ function menu(){
   for(const b of all('[data-star]'))b.onclick=()=>{const id=b.dataset.star;prefs.stars=prefs.stars.includes(id)?prefs.stars.filter(s=>s!==id):[...prefs.stars,id];save();menu()}
   for(const d of all('#catalog details'))d.ontoggle=()=>{if(term||!d.isConnected)return;const k=d.dataset.path;prefs.closed=prefs.closed.filter(s=>s!==k);if(!d.open)prefs.closed.push(k);save()}
 }
-function feedback(){
-  const items=prefs.feedback.filter(i=>i.page===current.id)
-  $('#reviews').innerHTML=items.map(i=>'<div class="comment"><small>'+esc(i.component||'整页')+' · '+esc(i.scene||'默认状态')+' · '+esc(i.version)+'</small><p>'+esc(i.text)+'</p><button data-review="'+prefs.feedback.indexOf(i)+'">'+(i.done?'已处理 · 重新打开':'待处理 · 标记完成')+'</button></div>').join('')
-  $('#pending').textContent=items.filter(i=>!i.done).length
-  for(const b of all('[data-review]'))b.onclick=()=>{const item=prefs.feedback[b.dataset.review];item.done=!item.done;save();feedback()}
-}
+function feedback(){review8()}
 function sync(id,scene){
   if(id!==current.id||scene)sceneName=scene||''
   if(scene===undefined)sceneName=''

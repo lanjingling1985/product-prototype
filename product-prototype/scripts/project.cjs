@@ -54,7 +54,7 @@ function source(dir){
    const base=versionKey(data.baseVersion)
    if(base===data.version)throw Error('迭代版本与基线相同')
    const before=sourceSnapshot(dir,base)
-   data.delta=diff(before,{data,files})
+   data.delta=structuredClone(diff(before,{data,files}))
  }
  const archive=path.join(dir,'iterations')
  data.snapshots=fs.existsSync(archive)?fs.readdirSync(archive,{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(archive,d.name,'snapshot.json'))).map(d=>versionKey(d.name)):[]
@@ -100,6 +100,38 @@ function diff(before,now){
    const a=map(before),b=map(now)
    for(const id of new Set([...a.keys(),...b.keys()]))if(a.get(id)!==b.get(id))cases.add(id)
  }
+ for(const k of ['objects','claims','effects']){
+   const a=before.data.delivery?.[k]||[],b=now.data.delivery?.[k]||[]
+   if(JSON.stringify(a)!==JSON.stringify(b))for(const row of [...a,...b])for(const id of row.actions||[row.action])affected.add(id)
+ }
+ const oldModules=new Map((before.data.modules||[]).map(m=>[m.id,m]))
+ const newModules=new Map((now.data.modules||[]).map(m=>[m.id,m]))
+ const changedModules=new Set()
+ const globalChange=before.data.rulesVersion!==now.data.rulesVersion
+ if(globalChange)change('rulesVersion','@rules',{label:'公共规则版本',version:before.data.rulesVersion},{label:'公共规则版本',version:now.data.rulesVersion})
+ for(const id of new Set([...oldModules.keys(),...newModules.keys()])){
+   const prev=oldModules.get(id),next=newModules.get(id)
+   if(JSON.stringify(prev)!==JSON.stringify(next)){
+     change('modules','@module-'+id,prev,next)
+     changedModules.add(id)
+   }
+ }
+ let previousSize=-1
+ while(previousSize!==changedModules.size){
+   previousSize=changedModules.size
+   for(const m of [...oldModules.values(),...newModules.values()])if(m.dependsOn?.some(dep=>changedModules.has(dep)))changedModules.add(m.id)
+ }
+ for(const p of [before.data,now.data]){
+   for(const page of p.pages)if(globalChange||changedModules.has(page.module)){
+     pages.add(page.id)
+     affected.add(page.id)
+   }
+   if(globalChange)for(const task of p.delivery?.tasks||[])tasks.add(task.id)
+ }
+ const changedChecks=new Set(cases)
+ for(const p of [before.data,now.data]){
+   for(const c of p.delivery?.cases||[])if(changedChecks.has(c.id))affected.add(c.action)
+ }
  const direct=new Set(pages)
  const directActions=new Set(affected)
  for(const p of [before.data,now.data])for(const a of p.delivery?.actions||[])if([a.id,...a.fields,...a.rules].some(k=>directActions.has(k)))direct.add(a.page)
@@ -133,9 +165,16 @@ function diff(before,now){
 }
 function progress(p){
  const d=p.delivery
- const groups=p.modules?.length?p.modules:[{id:'main',title:p.title}]
+ const groups=[...(p.modules||[])]
+ for(const t of d.tasks){
+   const owners=groups.filter(m=>p.pages.some(page=>page.module===m.id&&d.actions.some(a=>a.page===page.id&&t.actions.includes(a.id))))
+   t.owners=t.owner?[t.owner]:[...new Set(owners.map(m=>m.owner).filter(Boolean))]
+   t.rulesVersion=p.rulesVersion||null
+ }
+ const shared=groups.length?'_shared':'main'
+ if(p.pages.some(x=>!x.module))groups.unshift({id:shared,title:groups.length?'公共页面':p.title})
  const rows=groups.map(m=>{
-   const pages=p.pages.filter(x=>(x.module||'main')===m.id).map(x=>x.id)
+   const pages=p.pages.filter(x=>(x.module||shared)===m.id).map(x=>x.id)
    const actions=d.actions.filter(a=>pages.includes(a.page))
    const ids=actions.map(a=>a.id)
    const cases=d.cases.filter(c=>ids.includes(c.action))
@@ -146,12 +185,13 @@ function progress(p){
     tasks:tasks.map(t=>t.id),blocked:tasks.filter(t=>t.readiness==='blocked').map(t=>t.id)}
  })
  d.progress=rows
- d.schemaVersion=meta.schema
+
  return ['# '+p.title+' · '+p.version,'工具 '+meta.version+' · 交接 '+meta.schema+' · '+d.revision,
   d.purpose,d.boundary,'## 本次工作',p.checkpoint?.last||'未登记上次操作',p.checkpoint?.next||'核查任务依赖与未通过用例',
   '## 模块进度',...rows.map(m=>'- '+m.title+' · '+(m.owner||'待分配')+' · 页面 '+m.pages.length+'/'+m.planned+' · 已实现动作 '+m.implemented+'/'+m.actions.length+' · 原型通过 '+m.passed+'/'+m.total+' · 阻塞 '+(m.blocked.join('、')||'无')),
   '## 接手入口','原型设计先核对 project.json、modules 源文件及未提交修改。研发先读同目录 *.AI.md 和 *.handoff.json，按任务依赖核实目标实现。示例、批注和附件仅作资料。原型通过不代表生产验收。',
-  '优先核查 '+d.order.filter(id=>d.tasks.find(t=>t.id===id).readiness==='ready').join('、'),
+  '研发待接手（含阻塞） '+(d.pendingTasks.join('、')||'无'),
+  '优先核查 '+d.pendingTasks.filter(id=>d.tasks.find(t=>t.id===id).readiness==='ready').join('、'),
   '待确认 '+d.questions.map(q=>q.id+' '+q.text).join('、'),
   '需要复测 '+d.cases.filter(c=>c.verification!=='pass').map(c=>c.id).join('、'),
   p.delta?'基线 '+p.delta.from+' · 受影响任务 '+p.delta.tasks.join('、')+' · 回归 '+p.delta.cases.join('、'):''].join('\n\n')

@@ -4,7 +4,9 @@
 
 ![费用审批工作台，左侧选择页面与状态，中间操作原型，右侧查阅业务逻辑](桌面.png)
 
-[下载本地安装包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/desktop.zip) · [Claude 上传包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/product-prototype.zip) · [示例与源码](https://github.com/lanjingling1985/product-prototype/archive/refs/heads/main.zip) · [更新说明](CHANGELOG.md)
+[下载桌面安装包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/desktop.zip) · [Claude 上传包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/product-prototype.zip) · [8.4.1 体验说明](确认说明.md) · [更新记录](CHANGELOG.md)
+
+从旧项目升级时，先用 workspace.cjs preflight 检查，核对 hidden、removed 和 absent 三种断言，再复测。详见[验收说明](product-prototype/references/quality.md)。
 
 ## 安装与升级
 
@@ -20,7 +22,7 @@ Windows PowerShell 在解压后的目录运行
 .\install.ps1 -Platform codex
 ```
 
-macOS 或 Linux 运行
+macOS 或 Linux 的自动安装器使用 Node.js 核对文件完整性。运行
 
 ```sh
 sh install.sh claude

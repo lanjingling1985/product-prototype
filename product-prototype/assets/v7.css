@@ -12,3 +12,6 @@
 #timeline7 .split{display:flex;justify-content:space-between;margin-bottom:14px}
 #timeline7::backdrop{background:#101b2b66}
 .demo #history,.demo #tabs7,.demo .diff7{display:none!important}
+.stages74{display:flex;flex-wrap:wrap;gap:4px 16px}
+.stages74 span{white-space:nowrap}
+@media(max-width:540px){.stages74{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

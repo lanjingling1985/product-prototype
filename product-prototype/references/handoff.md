@@ -23,7 +23,7 @@ questions 每项含 id、text、impact、owner。blockedBy 引用问题，depend
 
 ## 接手开发
 
-V4 的交接格式版本为 2.0。每项任务在源文件写明 acceptance，只列对该任务有证明力的用例。共用动作并不意味着共用验收。缺失时列为需复核。待决策任务允许 actions 和 acceptance 为空，但须在 blockedBy 引用问题。旧版交接 JSON 可能含推导的错误映射，迁移时从原始 project.json 逐任务核对。readiness 为 blocked 时检查 openIssues 和 reviewBlocks，后续任务继承阻塞。inspection.impacts 提供追溯关系。
+交接格式以 version.json 为准。已交付旧版以其内嵌版本为准。每项任务在源文件写明 acceptance，只列对该任务有证明力的用例。共用动作并不意味着共用验收。缺失时列为需复核。待决策任务允许 actions 和 acceptance 为空，但须在 blockedBy 引用问题。旧版交接 JSON 可能含推导的错误映射，迁移时从原始 project.json 逐任务核对。readiness 为 blocked 时检查 openIssues 和 reviewBlocks，后续任务继承阻塞。inspection.impacts 提供追溯关系。
 
 开发前按任务的 acceptance 阅读原句，再按编号设计测试。given 描述具体初始值，when 描述用户动作，then 说明界面反馈、焦点、是否写入及关联视图。用例片段避免结尾标点，合并后读成完整句子。数值和文本按适用性覆盖空值、下限两侧、上限两侧、输入与粘贴差异、单位与舍入。分清浏览器限制与后端约束，未经证实的行为放入 questions。正常和例外都应能实际复测，不能用“功能正常”作为结果。
 

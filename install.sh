@@ -5,6 +5,12 @@ for item in SKILL.md version.json scripts/build.cjs assets/reviewer.html referen
   [ -f "$src/$item" ] || { echo "Missing $item. Extract the release first." >&2; exit 1; }
 done
 version() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$1"; }
+if command -v node >/dev/null; then
+  node "$src/scripts/workspace.cjs" integrity
+else
+  echo 'Node unavailable. Verify the ZIP checksum before manual installation.' >&2
+  exit 1
+fi
 choose=${1:-auto}
 if [ "$choose" = auto ]; then
   choose=

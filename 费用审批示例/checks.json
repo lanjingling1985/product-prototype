@@ -75,7 +75,7 @@
         }
       ],
       [
-        "hidden",
+        "absent",
         ".claim[data-id=\"026\"]"
       ]
     ]
@@ -306,7 +306,7 @@
         }
       ],
       [
-        "hidden",
+        "removed",
         "#confirm"
       ],
       [
@@ -338,7 +338,7 @@
         }
       ],
       [
-        "hidden",
+        "absent",
         "#confirm"
       ]
     ]

@@ -43,23 +43,11 @@ module.exports = function inspect(project) {
   for(const list of group(d.cases,c=>JSON.stringify([c.action,c.given.trim(),c.when.trim()])).values()){
     if(list.length>1)add(new Set(list.map(c=>c.then)).size>1?'高':'低',list.map(c=>c.id).join(' / '),'相同前提和操作的验收结果重复或矛盾',[list[0].action])
   }
-  if(d.initialState&&d.terminalStates?.length){
-    const walk=(start,from,to)=>{
-      const seen=new Set(start)
-      for(const state of seen)for(const a of actions)if(a[from]===state)seen.add(a[to])
-      return seen
-    }
-    const start=walk([d.initialState],'from','to'),end=walk(d.terminalStates,'to','from')
-    for(const s of d.states){
-      const ids=actions.filter(a=>a.from===s||a.to===s).map(a=>a.id)
-      if(!start.has(s))add('高',s,'从初始状态无法到达',ids)
-      else if(!end.has(s))add('高',s,'无法到达任何结束状态',ids)
-    }
-  }
+  require('./analysis.cjs')(project,add)
   for(const t of tasks){
     if(t.needsCoverage)issues.push({severity:'高',where:t.id,problem:'缺少任务专属验收依据，需明确关联用例',actions:t.actions,pages:[],tasks:[t.id]})
   }
-  for(const c of d.cases)if(!tasks.some(t=>t.acceptance.includes(c.id)))add('中',c.id,'用例尚未分配给开发任务',[c.action])
+  for(const c of d.cases)if(!tasks.some(t=>t.acceptance.includes(c.id)))add('高',c.id,'用例尚未分配给开发任务',[c.action])
   for(const item of d.findings||[]){
     if(!item.profile||profiles.has(item.profile))add(item.severity,item.where,item.problem,item.actions||[])
   }

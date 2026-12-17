@@ -1,0 +1,20 @@
+.states8,.reviewbar8{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.life8 h3{font-size:15px;margin:12px 0}
+.states8 button,.reviewbar8 button,.comment select,.result8 button{background:white;border:1px solid #dce2eb;padding:6px 12px;border-radius:5px;color:#315477;font:inherit;cursor:pointer}
+.life8 .states8 button[aria-pressed=true]{background:#106b60;border-color:#106b60;color:white;font-weight:600}
+#summary8{margin:8px 0;font-size:13px}
+#summary8>summary{cursor:pointer;font-weight:600}
+#summary8 .links{margin-bottom:8px}
+#summary8 .links button{white-space:normal}
+.stateDetail8{border-left:3px solid #43a493;padding:4px 14px;line-height:1.9;margin:14px 0;font-size:14px}
+.stateDetail8 small{color:#597087}
+.evidence8{border-block:1px solid #e1e6ef;padding:12px 0;margin:16px 0}
+.evidence8 summary{cursor:pointer;font-weight:600}
+.result8{border-top:1px solid #e1e6ef;padding:10px 0;overflow-wrap:anywhere}
+.result8 button{margin-left:10px}
+.comment textarea{display:block;width:100%;margin-top:6px}
+.diff7 .inline8 del,.diff7 .inline8 ins{display:inline;padding:1px 3px}
+.inline8{margin-bottom:10px;line-height:1.9}
+.inline8 :empty{display:none}
+#notice8{font-size:12px;color:#40556b;overflow-wrap:anywhere}
+@media(max-width:560px){.states8 button{font-size:13px;padding:6px 8px}.stateDetail8{padding:2px 8px}}

@@ -190,7 +190,7 @@ function notes(){
   })
   const relatedActions=D?related(current.id).filter(a=>a.page!==current.id):[]
   if(relatedActions.length&&!filter)box.insertAdjacentHTML('beforeend','<details class="related"><summary>影响本页的其他操作</summary><div class="links">'+relatedActions.map(actionLink).join('')+'</div></details>')
-  box.insertAdjacentHTML("afterbegin",compare7())
+  box.insertAdjacentHTML("afterbegin",compare7()+audit8())
 }
 function localRules(){
   root.classList.remove('inspecting')
@@ -232,13 +232,17 @@ function openExtra(mode){
   view('page');$('.layout').hidden=true;board.hidden=false;board.scrollTop=0;board.onpointerdown=null
   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode))
   {
-    board.innerHTML='<div class="paper"><div class="split"><h1>AI 交接</h1><div class="links"><button id="guide">交接说明</button><button id="json">需求 JSON</button></div></div><p>'+esc(D.boundary)+'</p><p>'+esc(D.basis)+'</p><p>'+esc(D.validation.target)+' · 已验证 '+D.cases.filter(c=>c.verification==='pass').length+' / '+D.cases.length+' · 未通过 '+D.cases.filter(c=>c.verification==='fail').length+'</p><h2>开发顺序</h2>'+D.order.map(id=>{
+    board.innerHTML='<div class="paper"><div class="split"><h1>AI 交接</h1><div class="links"><button id="guide">交接说明</button><button id="json">需求 JSON</button></div></div><p>'+esc(D.boundary)+'</p><p>'+esc(D.basis)+'</p><p>'+esc(D.validation.target)+' · 原型已验证 '+D.cases.filter(c=>c.verification==='pass').length+' / '+D.cases.length+' · 未通过 '+D.cases.filter(c=>c.verification==='fail').length+'</p><h2>开发顺序</h2>'+D.order.map(id=>{
       const t=D.tasks.find(t=>t.id===id)
-      return '<section class="docline"><small>'+t.id+'</small><div><b>'+esc(t.title)+'</b><p>前置 '+(t.dependsOn.join('、')||'无')+'　验收 '+(t.acceptance.join('、')||'待定义')+'</p><div class="links">'+t.actions.map(id=>actionLink(actionBy(id))).join('')+'</div>'+t.reviewBlocks.map(k=>'<p>走查未通过 · '+esc(k)+'</p>').join('')+t.openIssues.map(q=>'<p>'+q+' · '+esc(D.questions.find(v=>v.id===q).text)+'</p>').join('')+'</div><b>'+(t.failedCases.length?'测试未通过':t.reviewBlocks.length?'需复核':t.assumptions.length&&t.readiness==='ready'?'含设计假设':statusLabel[t.readiness])+'</b></section>'
+      const stage=t.deliveryStatus
+      const evidence=[stage.confirmed?'需求已确认':'需求待确认',stage.prototype?'原型已实现':'原型待核实',
+        {implemented:'研发已实现',in_progress:'研发进行中',unknown:'研发未核实'}[stage.development],
+        {pass:'目标验收通过',fail:'目标验收失败',untested:'目标未验证'}[stage.acceptance]].map(label=>'<span>'+esc(label)+'</span>').join('')
+      return '<section class="docline"><small>'+t.id+'</small><div><b>'+esc(t.title)+'</b><p class="stages74">'+evidence+'</p><p>前置 '+(t.dependsOn.join('、')||'无')+'　验收 '+(t.acceptance.join('、')||'待定义')+'</p><div class="links">'+t.actions.map(id=>actionLink(actionBy(id))).join('')+'</div>'+t.reviewBlocks.map(k=>'<p>走查未通过 · '+esc(k)+'</p>').join('')+t.openIssues.map(q=>'<p>'+q+' · '+esc(D.questions.find(v=>v.id===q).text)+'</p>').join('')+'</div><b>'+( !t.needsHandoff?'已完成':t.failedCases.length?'测试未通过':t.reviewBlocks.length?'需复核':t.assumptions.length&&t.readiness==='ready'?'含设计假设':statusLabel[t.readiness])+'</b></section>'
     }).join('')+'<h2>执行与回报</h2>'+D.instructions.map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>'
     $('#json').onclick=()=>download('index.handoff.json',JSON.stringify(project,null,2),'application/json')
     $('#guide').onclick=()=>download('index.AI.md',guide,'text/markdown')
-    panel7()
+    panel7();comparison8()
   }
 }
 

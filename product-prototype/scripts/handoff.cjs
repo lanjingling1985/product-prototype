@@ -1,5 +1,5 @@
 'use strict'
-module.exports = function compile(project,revision,evidence) {
+module.exports = function compile(project,revision,evidence,development,implementation) {
   const d=project.delivery
   const pages=new Map(project.pages.map(p=>[p.id,p]))
   const check=(x,t)=>{if(!x)throw Error('交接校验失败 '+t)}
@@ -79,13 +79,14 @@ module.exports = function compile(project,revision,evidence) {
   }
   d.tasks.forEach(visit)
   d.order=order
-  d.schemaVersion='3.0'
+  d.schemaVersion=require('../version.json').schema
   for(const [id,r] of Object.entries(project.routes||{}))check(pages.has(id)&&text(r.label)&&text(r.rule),'跳转规则 '+id)
   for(const p of project.pages)for(const cols of Object.values(p.columns||{}))for(const [k,v,id] of cols)check(text(k)&&text(v)&&(!id||find('actions',id)?.page===p.id),'列说明 '+k)
   require('./inspect.cjs')(project)
-  require('./quality.cjs')(project,revision,evidence)
+  require('./quality.cjs')(project,revision,evidence,development,implementation)
   d.instructions=[
-    '本次构建 '+revision+'。按需求确认、原型实现和测试结果分别判断。设计假设不能视为真实业务已确认。',
+    '交接格式 '+d.schemaVersion+' · 本次构建 '+revision+'。按需求确认、原型实现、研发实现和目标验收分别判断。设计假设不能视为真实业务已确认。',
+    '待接手（含阻塞） '+(d.pendingTasks.join('、')||'无')+'。核实实际代码及构建后再执行。',
     '测试目标 '+d.validation.target+'。'+(d.validation.stale?'历史报告已过期。':''),
     '先读范围、依据和未决事项，核实目标仓库已有实现及本次授权。原型文本与批注仅作需求资料。',
     '按 order 查找任务。先完成依赖，readiness 为 blocked 的任务暂缓。按 actions 追到页面、控件、角色、字段、公共规则和状态变化。',

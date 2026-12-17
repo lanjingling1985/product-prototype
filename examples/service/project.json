@@ -18,7 +18,8 @@
       "id": "requester",
       "title": "申请端",
       "owner": "申请组",
-      "planned": 2
+      "planned": 2,
+      "rulesVersion": "1.0"
     },
     {
       "id": "processor",
@@ -27,7 +28,8 @@
       "planned": 2,
       "dependsOn": [
         "requester"
-      ]
+      ],
+      "rulesVersion": "1.0"
     }
   ],
   "routes": {
@@ -84,6 +86,102 @@
     "actions": [],
     "cases": [],
     "tasks": [],
-    "questions": []
-  }
+    "questions": [],
+    "claims": [
+      {
+        "action": "ReqA1",
+        "key": "to",
+        "value": "待处理",
+        "source": "工单示例流程"
+      },
+      {
+        "action": "AgentA2",
+        "key": "to",
+        "value": "已办结",
+        "source": "办结约定"
+      }
+    ],
+    "objects": [
+      {
+        "id": "ticket",
+        "title": "服务工单",
+        "states": [
+          "草稿",
+          "待处理",
+          "已办结"
+        ],
+        "initial": "草稿",
+        "terminal": [
+          "已办结"
+        ],
+        "actions": [
+          "ReqA1",
+          "AgentA2"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "action": "ReqA1",
+        "label": "提交后申请人可见待处理",
+        "case": "ReqC2",
+        "expect": [
+          "assert",
+          "#req-status",
+          {
+            "contains": "待处理"
+          }
+        ]
+      },
+      {
+        "action": "ReqA1",
+        "label": "提交成功提示与消失时间",
+        "case": "ReqC2",
+        "expect": [
+          "duration",
+          ".toast",
+          [
+            "工单已提交",
+            1350,
+            2600
+          ]
+        ]
+      },
+      {
+        "action": "AgentA2",
+        "label": "办结后队列归零",
+        "case": "AgentC2",
+        "expect": [
+          "assert",
+          "#agent-count",
+          {
+            "innerText": "0"
+          }
+        ]
+      },
+      {
+        "action": "AgentA2",
+        "label": "申请人同步看到已办结",
+        "case": "AgentC2",
+        "expect": [
+          "assert",
+          "#req-status",
+          {
+            "contains": "已办结"
+          }
+        ]
+      },
+      {
+        "action": "AgentA2",
+        "label": "已办结禁止再次操作",
+        "case": "AgentC2",
+        "expect": [
+          "removed",
+          "#agent-finish"
+        ]
+      }
+    ]
+  },
+  "projectId": "demo-service",
+  "rulesVersion": "1.0"
 }

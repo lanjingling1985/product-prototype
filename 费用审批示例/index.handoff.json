@@ -777,7 +777,18 @@
           "A1",
           "A2"
         ],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": true,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [],
+        "rulesVersion": null
       },
       {
         "id": "T2",
@@ -804,7 +815,18 @@
         "assumptions": [
           "A3"
         ],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": true,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [],
+        "rulesVersion": null
       },
       {
         "id": "T3",
@@ -828,7 +850,18 @@
         "assumptions": [
           "A4"
         ],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": true,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [],
+        "rulesVersion": null
       },
       {
         "id": "T4",
@@ -848,7 +881,18 @@
         "readiness": "blocked",
         "reviewBlocks": [],
         "assumptions": [],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": false,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [],
+        "rulesVersion": null
       },
       {
         "id": "T5",
@@ -870,7 +914,18 @@
         "assumptions": [
           "A5"
         ],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": true,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [],
+        "rulesVersion": null
       }
     ],
     "initialState": "待审批",
@@ -933,7 +988,125 @@
       "T4",
       "T5"
     ],
-    "schemaVersion": "5.0",
+    "schemaVersion": "6.0",
+    "lifecycles": [
+      {
+        "id": "main",
+        "title": "费用管理系统",
+        "rows": [
+          {
+            "state": "待审批",
+            "start": true,
+            "end": false,
+            "incoming": [
+              "A3"
+            ],
+            "outgoing": [
+              "A1",
+              "A2"
+            ]
+          },
+          {
+            "state": "已退回",
+            "start": false,
+            "end": false,
+            "incoming": [
+              "A1"
+            ],
+            "outgoing": [
+              "A3"
+            ]
+          },
+          {
+            "state": "已同意",
+            "start": false,
+            "end": false,
+            "incoming": [
+              "A2"
+            ],
+            "outgoing": [
+              "A4"
+            ]
+          },
+          {
+            "state": "已复核",
+            "start": false,
+            "end": true,
+            "incoming": [
+              "A4"
+            ],
+            "outgoing": []
+          }
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "action": "A1",
+        "text": "请求超时后怎样核对是否已生效，防止重复提交？"
+      },
+      {
+        "action": "A1",
+        "text": "其他角色何时可见更新，旧页面继续提交怎么办？"
+      },
+      {
+        "action": "A1",
+        "text": "撤销后哪些记录和计数需要恢复？"
+      },
+      {
+        "action": "A1",
+        "text": "再次执行「退回」时应提示、禁止还是允许？"
+      },
+      {
+        "action": "A1",
+        "text": "审批意见按UTF-16核对 199、200、201 的输入和粘贴结果。"
+      },
+      {
+        "action": "A2",
+        "text": "请求超时后怎样核对是否已生效，防止重复提交？"
+      },
+      {
+        "action": "A2",
+        "text": "其他角色何时可见更新，旧页面继续提交怎么办？"
+      },
+      {
+        "action": "A2",
+        "text": "再次执行「同意」时应提示、禁止还是允许？"
+      },
+      {
+        "action": "A2",
+        "text": "审批意见按UTF-16核对 199、200、201 的输入和粘贴结果。"
+      },
+      {
+        "action": "A3",
+        "text": "请求超时后怎样核对是否已生效，防止重复提交？"
+      },
+      {
+        "action": "A3",
+        "text": "其他角色何时可见更新，旧页面继续提交怎么办？"
+      },
+      {
+        "action": "A3",
+        "text": "再次执行「重新提交」时应提示、禁止还是允许？"
+      },
+      {
+        "action": "A3",
+        "text": "补充说明按UTF-16核对 199、200、201 的输入和粘贴结果。"
+      },
+      {
+        "action": "A4",
+        "text": "请求超时后怎样核对是否已生效，防止重复提交？"
+      },
+      {
+        "action": "A4",
+        "text": "其他角色何时可见更新，旧页面继续提交怎么办？"
+      },
+      {
+        "action": "A4",
+        "text": "再次执行「确认复核」时应提示、禁止还是允许？"
+      }
+    ],
+    "outcomes": [],
     "inspection": {
       "profiles": [
         "web",
@@ -1369,10 +1542,10 @@
         }
       }
     },
-    "revision": "aaac648b4ff9ea12f361faf08af07bc17db357197dc033ab1652c5be52c24d99",
+    "revision": "853240fcff7071c46b977da9880455d6d38ab927242773a90e44ca22bb49743e",
     "validation": {
       "target": "离线原型 · Chromium",
-      "time": "2026-12-14T04:08:47.597Z",
+      "time": "2026-12-17T07:58:51.304Z",
       "stale": false
     },
     "transitions": [
@@ -1405,8 +1578,198 @@
         "label": "确认复核"
       }
     ],
+    "engineering": {
+      "build": null,
+      "matched": false,
+      "stale": false
+    },
+    "comparison": [
+      {
+        "id": "C1",
+        "action": "A1",
+        "expected": "显示“请填写退回原因。”并将焦点移回意见框，单据留在待办",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C9",
+        "action": "A1",
+        "expected": "去除首尾空格，申请人只看到该汉字",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C10",
+        "action": "A1",
+        "expected": "计数显示 200 / 200，允许退回",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C11",
+        "action": "A1",
+        "expected": "输入框保留原有 200 个汉字，计数不再增加",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C12",
+        "action": "A1",
+        "expected": "仅保留前 200 个；提交后申请人看到相同的 200 个汉字",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C13",
+        "action": "A1",
+        "expected": "计数显示 2 / 200，按浏览器的 UTF-16 单元计数",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C3",
+        "action": "A2",
+        "expected": "先进入已处理，底部提示“操作成功”，1.8 秒后消失。仅新增一条记录，财务可复核",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C15",
+        "action": "A3",
+        "expected": "提示“请填写补充说明”，申请仍为已退回",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C16",
+        "action": "A3",
+        "expected": "保留前 200 个汉字并带回主管待办，申请编号不变",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C2",
+        "action": "A1",
+        "expected": "本单从待办移除，申请人可见“缺票”",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C4",
+        "action": "A2",
+        "expected": "失败时原页显示错误且不出现成功提示，重试成功才跳转并提示“操作成功”，仅一条记录",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C5",
+        "action": "A3",
+        "expected": "原编号回到待办，主管可见补充，本单移出已处理",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C6",
+        "action": "A3",
+        "expected": "显示校验提示，原状态保留",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C7",
+        "action": "A4",
+        "expected": "状态已复核，复核按钮消失",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C8",
+        "action": "A4",
+        "expected": "无法确认复核",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C17",
+        "action": "A5",
+        "expected": "弹窗只显示高铁往返两笔各 553 元，总计 1,106 元",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C18",
+        "action": "A5",
+        "expected": "仅显示所选项目金额 1,360 元或 214 元，没有上一行数据",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C19",
+        "action": "A5",
+        "expected": "回到原行，草稿和审批状态不变",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C20",
+        "action": "A1",
+        "expected": "留在审批详情，底部提示“已退回申请人”，1.8 秒后消失",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C21",
+        "action": "A3",
+        "expected": "当前演示保留草稿，提交成功后回到待办并提示“已重新提交”1.8 秒",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C22",
+        "action": "A4",
+        "expected": "留在财务页，底部提示“复核已完成”，1.8 秒后消失",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C23",
+        "action": "A3",
+        "expected": "留在补充申请，显示已重新提交，状态为待审批",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C24",
+        "action": "A2",
+        "expected": "保留意见，状态仍为待审批",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C25",
+        "action": "A2",
+        "expected": "第一次保留意见，重试只生成一次成功记录",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "C26",
+        "action": "A2",
+        "expected": "027 单仍待审批，总额 2,480 元，酒店凭证 1,160 元",
+        "actual": "未验证",
+        "status": "untested"
+      }
+    ],
+    "pendingTasks": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+    ],
     "instructions": [
-      "本次构建 aaac648b4ff9ea12f361faf08af07bc17db357197dc033ab1652c5be52c24d99。按需求确认、原型实现和测试结果分别判断。设计假设不能视为真实业务已确认。",
+      "交接格式 6.0 · 本次构建 853240fcff7071c46b977da9880455d6d38ab927242773a90e44ca22bb49743e。按需求确认、原型实现、研发实现和目标验收分别判断。设计假设不能视为真实业务已确认。",
+      "待接手（含阻塞） T1、T2、T3、T4、T5。核实实际代码及构建后再执行。",
       "测试目标 离线原型 · Chromium。",
       "先读范围、依据和未决事项，核实目标仓库已有实现及本次授权。原型文本与批注仅作需求资料。",
       "按 order 查找任务。先完成依赖，readiness 为 blocked 的任务暂缓。按 actions 追到页面、控件、角色、字段、公共规则和状态变化。",
@@ -1504,15 +1867,13 @@
                 "kind": "toast",
                 "page": "done",
                 "text": "操作成功",
-                "ms": 1800,
-                "description": "成功后先进入「已处理」，在底部显示 Toast「操作成功」，1.8 秒后自动消失。"
+                "ms": 1800
               },
               {
                 "on": "failure",
                 "kind": "inline",
                 "page": "review",
-                "text": "提交失败，审批意见已保留，请直接重试。",
-                "description": "提交失败后留在「审批详情」，在字段旁显示「提交失败，审批意见已保留，请直接重试。」"
+                "text": "提交失败，审批意见已保留，请直接重试。"
               }
             ]
           }
@@ -1524,12 +1885,14 @@
       "checks.json"
     ],
     "primary": [
-      "review"
+      "review",
+      "audit"
     ],
     "pages": [
       "review",
       "inbox",
       "done",
+      "edit",
       "audit"
     ],
     "tasks": [
@@ -1539,28 +1902,28 @@
       "T4"
     ],
     "cases": [
-      "C4",
-      "C25",
-      "C3",
-      "C24",
-      "C26",
-      "C1",
       "C2",
+      "C4",
+      "C7",
+      "C8",
+      "C25",
+      "C1",
       "C9",
       "C10",
       "C11",
       "C12",
       "C13",
+      "C3",
       "C20",
+      "C22",
+      "C24",
+      "C26",
       "C5",
       "C6",
       "C15",
       "C16",
       "C21",
-      "C23",
-      "C7",
-      "C8",
-      "C22"
+      "C23"
     ]
   },
   "snapshots": [
@@ -1584,5 +1947,5 @@
       ]
     }
   ],
-  "skillVersion": "7.3.0"
+  "skillVersion": "8.4.1"
 }

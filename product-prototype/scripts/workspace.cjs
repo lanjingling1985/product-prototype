@@ -53,6 +53,17 @@ function snapshot(){
  console.log('已归档 '+v)
 }
 async function main(){
+ if(cmd==='integrity'){
+   const base=path.resolve(__dirname,'..')
+   const list=JSON.parse(fs.readFileSync(path.join(base,'manifest.json'),'utf8'))
+   const failed=Object.entries(list).filter(([k,v])=>{
+     const file=path.resolve(base,k)
+     return !file.startsWith(base+path.sep)||!fs.existsSync(file)||crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==v
+   })
+   if(failed.length)throw Error('文件缺失或已更改 '+failed.map(([k])=>k).join(', '))
+   console.log('已核对 '+Object.keys(list).length+' 个文件')
+   return
+ }
  if(cmd==='doctor'){
    const root=path.join(__dirname,'..')
    const has=f=>fs.existsSync(path.join(root,f))
@@ -60,8 +71,8 @@ async function main(){
     installed:['.codex','.claude','.agents'].filter(k=>fs.existsSync(path.join(require('os').homedir(),k,'skills','product-prototype','SKILL.md'))),
     writeAccess:false,browser:'未检测到本地 Playwright',agents:'由宿主确认，缺省串行'}
    try{fs.accessSync(dir,fs.constants.R_OK|fs.constants.W_OK);report.writeAccess=true}catch{}
-   const files=['SKILL.md','version.json','assets/reviewer.html','assets/vendor/versions.json',...['build','verify','inspect','quality','handoff','project','workspace'].map(s=>'scripts/'+s+'.cjs'),
-    ...['review','delivery','v6','v7'].flatMap(s=>['js','css'].map(ext=>'assets/'+s+'.'+ext)),
+   const files=['SKILL.md','version.json','assets/reviewer.html','assets/vendor/versions.json',...['build','verify','analysis','inspect','quality','handoff','project','workspace'].map(s=>'scripts/'+s+'.cjs'),
+    ...['review','delivery','v6','v7','v8'].flatMap(s=>['js','css'].map(ext=>'assets/'+s+'.'+ext)),
     ...['vue','element-plus','icons-vue','vant','vue-element-plus-x'].flatMap(s=>['js','LICENSE.txt',...(['vue','icons-vue','vue-element-plus-x'].includes(s)?[]:['css'])].map(ext=>'assets/vendor/'+s+'.'+ext)),
     ...Array.from(fs.readFileSync(path.join(root,'SKILL.md'),'utf8').matchAll(/\]\((references\/[^)]+)\)/g),m=>m[1])]
    report.missing=files.filter(f=>!has(f))
@@ -82,6 +93,14 @@ async function main(){
    return
  }
  if(!folder)throw Error('需要项目路径')
+ if(cmd==='preflight'){
+   const raw=JSON.parse(read('project.json').replace(/^\uFEFF/,''))
+   const previous=fs.existsSync(path.join(dir,'index.handoff.json'))?JSON.parse(read('index.handoff.json')).delivery?.schemaVersion:null
+   const schema=raw.delivery?.schemaVersion||previous
+   if(schema&&(!/^\d+\.\d+$/.test(schema)||schema.localeCompare(meta.schema,'en',{numeric:true})>0))throw Error('交接格式需要更新的工具 '+schema)
+   console.log({project:raw.version,prior:schema||'未标记',target:meta.schema,hasOutput:fs.existsSync(path.join(dir,'index.html')),preserve:'备份源文件、评审记录和手工改动，重新构建和验证'})
+   return run(dir,'--check')
+ }
  if(cmd==='check')return run(dir,'--check')
  if(cmd==='snapshot')return snapshot()
  if(cmd==='restore'&&arg&&out){
@@ -101,10 +120,11 @@ async function main(){
  if(cmd==='pack'&&arg){
    const target=path.resolve(arg)
    const {files}=source(dir)
+   if(target.startsWith(path.resolve(__dirname,'..')+path.sep))throw Error('导出目录不能在技能内部')
    safeNew(target)
    copy(dir,target,Object.keys(files))
    copyHistory(target)
-   for(const file of ['verification.json','验收结果.md','implementation.json','开发对照结果.md'])if(fs.existsSync(path.join(dir,file)))copy(dir,target,[file])
+   for(const file of ['verification.json','验收结果.md','development.json','implementation.json','开发对照结果.md'])if(fs.existsSync(path.join(dir,file)))copy(dir,target,[file])
    run(target,'--replace')
    fs.cpSync(path.resolve(__dirname,'..'),path.join(target,'product-prototype'),{recursive:true,filter:f=>!['node_modules','.git'].includes(path.basename(f))})
    const sums=fs.readdirSync(target,{recursive:true}).filter(f=>fs.statSync(path.join(target,f)).isFile()).map(f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(target,f))).digest('hex')+'  '+f.replaceAll('\\','/'))

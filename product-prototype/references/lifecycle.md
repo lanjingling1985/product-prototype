@@ -2,7 +2,7 @@
 
 ## 接手分流
 
-先看 AI-START.md、project.json、最近版本和未提交修改。已有项目先核对源文件与交接 revision、测试证据和用户确认范围。读取目标模块及其依赖，按需追溯完整交接资料。交接格式 5.0 新增 delivery.progress、delta、skillVersion，兼容旧版平铺源目录。新版重新构建旧项目需重新验收。遇到更高的未知格式先保留副本并检查迁移说明。
+先看 AI-START.md、project.json、最近版本和未提交修改。已有项目先核对源文件与交接 revision、测试证据和用户确认范围。读取目标模块及其依赖，按需追溯完整交接资料。当前交接格式见 version.json，包含 delivery.progress、delta、skillVersion，兼容旧版平铺源目录。新版重新构建旧项目需重新验收。遇到更高的未知格式先保留副本并检查迁移说明。
 
 - 继续设计时核查 expected 与页面集、缺失的模块、动作和用例，先完成已授权、未阻塞的部分。每批次更新 checkpoint.last、checkpoint.next，记录完成项、责任人、待决策事项与建议后续，重新构建 AI-START.md。长任务中途可先更新 project.json，不要把分配等同于完成。
 - 接手开发时按 handoff.md 核实实际仓库、依赖与测试，按实施顺序认领任务，写明真实实现位置和证据。原型通过只能说明模拟结果。切勿将演示接口当作可部署的实现。

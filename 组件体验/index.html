@@ -367,6 +367,30 @@ body[data-mark="hover"] .mark{opacity:0}body[data-mark="hover"] :hover>.mark,bod
 #timeline7 .split{display:flex;justify-content:space-between;margin-bottom:14px}
 #timeline7::backdrop{background:#101b2b66}
 .demo #history,.demo #tabs7,.demo .diff7{display:none!important}
+.stages74{display:flex;flex-wrap:wrap;gap:4px 16px}
+.stages74 span{white-space:nowrap}
+@media(max-width:540px){.stages74{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.states8,.reviewbar8{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.life8 h3{font-size:15px;margin:12px 0}
+.states8 button,.reviewbar8 button,.comment select,.result8 button{background:white;border:1px solid #dce2eb;padding:6px 12px;border-radius:5px;color:#315477;font:inherit;cursor:pointer}
+.life8 .states8 button[aria-pressed=true]{background:#106b60;border-color:#106b60;color:white;font-weight:600}
+#summary8{margin:8px 0;font-size:13px}
+#summary8>summary{cursor:pointer;font-weight:600}
+#summary8 .links{margin-bottom:8px}
+#summary8 .links button{white-space:normal}
+.stateDetail8{border-left:3px solid #43a493;padding:4px 14px;line-height:1.9;margin:14px 0;font-size:14px}
+.stateDetail8 small{color:#597087}
+.evidence8{border-block:1px solid #e1e6ef;padding:12px 0;margin:16px 0}
+.evidence8 summary{cursor:pointer;font-weight:600}
+.result8{border-top:1px solid #e1e6ef;padding:10px 0;overflow-wrap:anywhere}
+.result8 button{margin-left:10px}
+.comment textarea{display:block;width:100%;margin-top:6px}
+.diff7 .inline8 del,.diff7 .inline8 ins{display:inline;padding:1px 3px}
+.inline8{margin-bottom:10px;line-height:1.9}
+.inline8 :empty{display:none}
+#notice8{font-size:12px;color:#40556b;overflow-wrap:anywhere}
+@media(max-width:560px){.states8 button{font-size:13px;padding:6px 8px}.stateDetail8{padding:2px 8px}}
 
 article:has(iframe){overflow:visible}
 
@@ -392,7 +416,7 @@ article:has(iframe){overflow:visible}
 <div id="board" hidden></div>
 <dialog><div class="split"><h2 id="receiptTitle"></h2><button class="close" title="关闭">@X</button></div><p id="detail"></p><button class="action ok">完成</button></dialog>
 <div class="toast" role="status"></div>
-<script type="application/json" id="prototype-data">{"title":"组件体验","version":"V2.0","start":"web","scope":"本地组件交互示例，页面切换后恢复示例数据。","pages":[{"kit":"web","id":"web","title":"客户跟进","group":"Web 管理后台","role":"客户经理","summary":"蓝灰后台，强调数据对齐与批量浏览。","notes":[["交互","preview","Element Plus","按公司名称筛选，可完成或撤销回访。"]]},{"kit":"mobile","id":"mobile","title":"到店预约","group":"移动端","role":"客户","summary":"青绿色移动界面，以单个任务为中心。","notes":[["交互","preview","Vant","先选日期和时间，再确认或取消预约。"]]},{"kit":"ai","id":"ai","title":"业务助手","group":"AI 助手","role":"业务专员","summary":"低干扰阅读布局，区分用户消息、回复与参考资料。","notes":[["交互","preview","Element Plus X","使用模拟回复。可展开资料、停止生成或重试。"]]}],"flows":[{"title":"界面对比","steps":[["web","后台"],["mobile","移动端"],["ai","AI"]]}],"snapshots":[],"timeline":[],"skillVersion":"7.3.0"}</script>
+<script type="application/json" id="prototype-data">{"title":"组件体验","version":"V2.0","start":"web","scope":"本地组件交互示例，页面切换后恢复示例数据。","pages":[{"kit":"web","id":"web","title":"客户跟进","group":"Web 管理后台","role":"客户经理","summary":"蓝灰后台，强调数据对齐与批量浏览。","notes":[["交互","preview","Element Plus","按公司名称筛选，可完成或撤销回访。"]]},{"kit":"mobile","id":"mobile","title":"到店预约","group":"移动端","role":"客户","summary":"青绿色移动界面，以单个任务为中心。","notes":[["交互","preview","Vant","先选日期和时间，再确认或取消预约。"]]},{"kit":"ai","id":"ai","title":"业务助手","group":"AI 助手","role":"业务专员","summary":"低干扰阅读布局，区分用户消息、回复与参考资料。","notes":[["交互","preview","Element Plus X","使用模拟回复。可展开资料、停止生成或重试。"]]}],"flows":[{"title":"界面对比","steps":[["web","后台"],["mobile","移动端"],["ai","AI"]]}],"snapshots":[],"timeline":[],"skillVersion":"8.4.1"}</script>
 <script>
 const project=JSON.parse(document.getElementById('prototype-data').textContent)
 const {pages,flows,title,start}=project
@@ -449,12 +473,7 @@ function menu(){
   for(const b of all('[data-star]'))b.onclick=()=>{const id=b.dataset.star;prefs.stars=prefs.stars.includes(id)?prefs.stars.filter(s=>s!==id):[...prefs.stars,id];save();menu()}
   for(const d of all('#catalog details'))d.ontoggle=()=>{if(term||!d.isConnected)return;const k=d.dataset.path;prefs.closed=prefs.closed.filter(s=>s!==k);if(!d.open)prefs.closed.push(k);save()}
 }
-function feedback(){
-  const items=prefs.feedback.filter(i=>i.page===current.id)
-  $('#reviews').innerHTML=items.map(i=>'<div class="comment"><small>'+esc(i.component||'整页')+' · '+esc(i.scene||'默认状态')+' · '+esc(i.version)+'</small><p>'+esc(i.text)+'</p><button data-review="'+prefs.feedback.indexOf(i)+'">'+(i.done?'已处理 · 重新打开':'待处理 · 标记完成')+'</button></div>').join('')
-  $('#pending').textContent=items.filter(i=>!i.done).length
-  for(const b of all('[data-review]'))b.onclick=()=>{const item=prefs.feedback[b.dataset.review];item.done=!item.done;save();feedback()}
-}
+function feedback(){review8()}
 function sync(id,scene){
   if(id!==current.id||scene)sceneName=scene||''
   if(scene===undefined)sceneName=''
@@ -695,7 +714,7 @@ function notes(){
   })
   const relatedActions=D?related(current.id).filter(a=>a.page!==current.id):[]
   if(relatedActions.length&&!filter)box.insertAdjacentHTML('beforeend','<details class="related"><summary>影响本页的其他操作</summary><div class="links">'+relatedActions.map(actionLink).join('')+'</div></details>')
-  box.insertAdjacentHTML("afterbegin",compare7())
+  box.insertAdjacentHTML("afterbegin",compare7()+audit8())
 }
 function localRules(){
   root.classList.remove('inspecting')
@@ -737,13 +756,17 @@ function openExtra(mode){
   view('page');$('.layout').hidden=true;board.hidden=false;board.scrollTop=0;board.onpointerdown=null
   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode))
   {
-    board.innerHTML='<div class="paper"><div class="split"><h1>AI 交接</h1><div class="links"><button id="guide">交接说明</button><button id="json">需求 JSON</button></div></div><p>'+esc(D.boundary)+'</p><p>'+esc(D.basis)+'</p><p>'+esc(D.validation.target)+' · 已验证 '+D.cases.filter(c=>c.verification==='pass').length+' / '+D.cases.length+' · 未通过 '+D.cases.filter(c=>c.verification==='fail').length+'</p><h2>开发顺序</h2>'+D.order.map(id=>{
+    board.innerHTML='<div class="paper"><div class="split"><h1>AI 交接</h1><div class="links"><button id="guide">交接说明</button><button id="json">需求 JSON</button></div></div><p>'+esc(D.boundary)+'</p><p>'+esc(D.basis)+'</p><p>'+esc(D.validation.target)+' · 原型已验证 '+D.cases.filter(c=>c.verification==='pass').length+' / '+D.cases.length+' · 未通过 '+D.cases.filter(c=>c.verification==='fail').length+'</p><h2>开发顺序</h2>'+D.order.map(id=>{
       const t=D.tasks.find(t=>t.id===id)
-      return '<section class="docline"><small>'+t.id+'</small><div><b>'+esc(t.title)+'</b><p>前置 '+(t.dependsOn.join('、')||'无')+'　验收 '+(t.acceptance.join('、')||'待定义')+'</p><div class="links">'+t.actions.map(id=>actionLink(actionBy(id))).join('')+'</div>'+t.reviewBlocks.map(k=>'<p>走查未通过 · '+esc(k)+'</p>').join('')+t.openIssues.map(q=>'<p>'+q+' · '+esc(D.questions.find(v=>v.id===q).text)+'</p>').join('')+'</div><b>'+(t.failedCases.length?'测试未通过':t.reviewBlocks.length?'需复核':t.assumptions.length&&t.readiness==='ready'?'含设计假设':statusLabel[t.readiness])+'</b></section>'
+      const stage=t.deliveryStatus
+      const evidence=[stage.confirmed?'需求已确认':'需求待确认',stage.prototype?'原型已实现':'原型待核实',
+        {implemented:'研发已实现',in_progress:'研发进行中',unknown:'研发未核实'}[stage.development],
+        {pass:'目标验收通过',fail:'目标验收失败',untested:'目标未验证'}[stage.acceptance]].map(label=>'<span>'+esc(label)+'</span>').join('')
+      return '<section class="docline"><small>'+t.id+'</small><div><b>'+esc(t.title)+'</b><p class="stages74">'+evidence+'</p><p>前置 '+(t.dependsOn.join('、')||'无')+'　验收 '+(t.acceptance.join('、')||'待定义')+'</p><div class="links">'+t.actions.map(id=>actionLink(actionBy(id))).join('')+'</div>'+t.reviewBlocks.map(k=>'<p>走查未通过 · '+esc(k)+'</p>').join('')+t.openIssues.map(q=>'<p>'+q+' · '+esc(D.questions.find(v=>v.id===q).text)+'</p>').join('')+'</div><b>'+( !t.needsHandoff?'已完成':t.failedCases.length?'测试未通过':t.reviewBlocks.length?'需复核':t.assumptions.length&&t.readiness==='ready'?'含设计假设':statusLabel[t.readiness])+'</b></section>'
     }).join('')+'<h2>执行与回报</h2>'+D.instructions.map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>'
     $('#json').onclick=()=>download('index.handoff.json',JSON.stringify(project,null,2),'application/json')
     $('#guide').onclick=()=>download('index.AI.md',guide,'text/markdown')
-    panel7()
+    panel7();comparison8()
   }
 }
 
@@ -832,7 +855,7 @@ function flowTables(){
  const table=document.createElement('section')
  table.className='matrix'
  table.innerHTML='<h2>状态转换</h2>'+tableV6(['当前状态','角色','操作','下一状态'],D.transitions.map(x=>[x.from,x.role,x.label,x.to]))+(D.decisions||[]).map(t=>'<h2>'+esc(t.title)+' · 决策表</h2>'+tableV6([...Object.keys(t.conditions),'结果'],t.rows.map(r=>[...r.when,r.outcome]))).join('')
- board.querySelector('.paper').append(table)
+ board.querySelector('.paper').append(table);stage8()
 }
 function searchAll(){
  const term=$('#find').value.trim().toLowerCase()
@@ -855,7 +878,7 @@ function searchAll(){
  for(const p of pages)for(const n of p.notes)if(has(n))add(p.id,n[2],n[1])
  if(!D)return
  for(const a of D.actions){
-   if(has([a.id,a.label,a.control,a.result,a.feedback,a.failure,a.overlay,...D.fields.filter(f=>a.fields.includes(f.id)),...D.globals.filter(g=>a.rules.includes(g.id))]))add(a.page,a.label,null,a.id)
+   if(has([a.id,a.label,a.control,a.result,a.feedback,a.failure,a.overlay,a.sync,a.repeat,...D.scenarios.filter(x=>x.action===a.id),...D.fields.filter(f=>a.fields.includes(f.id)),...D.globals.filter(g=>a.rules.includes(g.id))]))add(a.page,a.label,null,a.id)
    for(const c of D.cases.filter(c=>c.action===a.id))if(has(c))add(a.page,c.id+' '+c.when,null,a.id)
  }
 }
@@ -910,7 +933,7 @@ function showPage7(p){
 }
 function compare7(){
  if(!delta7?.pages.includes(current.id))return ''
- const ids=new Set([current.id])
+ const ids=new Set([current.id,'@rules','@module-'+current.module])
  for(const a of D?.actions||[])if(a.page===current.id||a.affects.includes(current.id)){
    for(const id of [a.id,...a.fields,...a.rules,...D.cases.filter(c=>c.action===a.id).map(c=>c.id)])ids.add(id)
  }
@@ -925,19 +948,30 @@ function compare7(){
  }
  const labels={constraint:'限制',result:'结果',failure:'失败',text:'内容',then:'预期',given:'条件',when:'操作',feedback:'反馈',label:'名称'}
  return '<details class="related diff7"><summary>本次变更 · '+esc(delta7.from)+' → '+esc(project.version)+'</summary>'+
- (items.map(c=>'<b>'+esc(c.type+' · '+c.label)+'</b>'+c.fields.map(f=>'<p>'+esc(labels[f.key]||f.key)+'</p><del>'+value(f.before)+'</del><ins>'+value(f.after)+'</ins>').join('')).join('')||'<p>关联回归，核对前后路径与交互。</p>')+'</details>'
+ (items.map(c=>'<b>'+esc(c.type+' · '+c.label)+'</b>'+c.fields.map(f=>'<p>'+esc(labels[f.key]||f.key)+'</p>'+diff8(f,value)).join('')).join('')||'<p>关联回归，核对前后路径与交互。</p>')+'</details>'
 }
 function subset7(scope){
  const m=D.progress.find(m=>'module:'+m.id===scope)
  const delta=scope==='delta'?delta7:undefined
- const ids=new Set(m?m.tasks:delta?delta.tasks:D.tasks.filter(t=>scope==='open'?(t.readiness==='blocked'||t.actions.some(id=>actionBy(id).implementation!=='implemented')||t.acceptance.some(id=>D.cases.find(c=>c.id===id).verification!=='pass')):t.acceptance.some(id=>delta7.cases.includes(id))).map(t=>t.id))
+ const selected=scope==='regression'?D.tasks.filter(t=>t.acceptance.some(k=>delta7.cases.includes(k))).map(t=>t.id):D.pendingTasks
+ const ids=new Set(m?m.tasks:delta?delta.tasks:selected)
  const tasks=D.tasks.filter(t=>ids.has(t.id))
- const actions=D.actions.filter(a=>tasks.some(t=>t.actions.includes(a.id))||delta?.pages.includes(a.page))
- const cases=D.cases.filter(c=>actions.some(a=>a.id===c.action)||delta?.cases.includes(c.id))
+ const allIds=new Set(ids)
+ for(const id of [...D.order].reverse()){
+   if(allIds.has(id))for(const dep of D.tasks.find(t=>t.id===id).dependsOn)allIds.add(dep)
+ }
+ const dependsOn=D.order.filter(id=>allIds.has(id)&&!ids.has(id)).map(id=>D.tasks.find(t=>t.id===id))
+ const refs=new Set([...tasks,...dependsOn].flatMap(t=>t.actions))
+ const extra=scope==='regression'||delta?delta7.cases:[]
+ for(const c of D.cases)if(extra.includes(c.id))refs.add(c.action)
+ const actions=D.actions.filter(a=>refs.has(a.id)||delta?.pages.includes(a.page))
+ const cases=D.cases.filter(c=>actions.some(a=>a.id===c.action))
  return {scope,version:project.version,revision:D.revision,schemaVersion:D.schemaVersion,boundary:D.boundary,delta,
-  pages:pages.filter(p=>actions.some(a=>a.page===p.id||a.affects.includes(p.id))||m?.pages.includes(p.id)||delta?.pages.includes(p.id)),
+  pages:pages.filter(p=>actions.some(a=>a.page===p.id||a.affects.includes(p.id)||a.feedback?.some(f=>f.page===p.id))||m?.pages.includes(p.id)||delta?.pages.includes(p.id)),
   order:D.order.filter(id=>ids.has(id)),tasks,actions,cases,questions:D.questions,globals:D.globals,fields:D.fields,
-  dependsOn:D.tasks.filter(t=>!ids.has(t.id)&&tasks.some(i=>i.dependsOn.includes(t.id))),regression:scope==='regression'?delta7.cases:undefined}
+  comparison:D.comparison.filter(x=>refs.has(x.action)),outcomes:D.outcomes.filter(x=>refs.has(x.action)),scenarios:D.scenarios.filter(x=>refs.has(x.action)),claims:(D.claims||[]).filter(x=>refs.has(x.action)),rulesVersion:project.rulesVersion,modules:project.modules?.filter(x=>pages.some(p=>p.module===x.id&&actions.some(a=>a.page===p.id))),
+  validation:D.validation,engineering:D.engineering,states:D.states,decisions:D.decisions,
+  dependsOn,dependencyOrder:D.order.filter(id=>allIds.has(id)),regression:scope==='regression'?extra:undefined}
 }
 function panel7(){
  const modes=[['open','待接手任务'],...(delta7?[['delta','本次迭代'],['regression','回归用例']]:[]),...D.progress.map(m=>['module:'+m.id,m.title])]
@@ -945,7 +979,8 @@ function panel7(){
  const scope=$('#scope7')
  scope.onchange=()=>{
    const pack=subset7(scope.value)
-   $('#count7').textContent=pack.tasks.length+' 项任务 · '+pack.cases.length+' 条用例'
+   const selectedCases=pack.cases.filter(c=>pack.tasks.some(t=>t.actions.includes(c.action))||pack.regression?.includes(c.id))
+   $('#count7').textContent=pack.tasks.length+' 项任务 · '+selectedCases.length+' 条用例'+(pack.dependsOn.length?' · 另附 '+pack.dependsOn.length+' 项前置任务':'')
    $('#export7').onclick=()=>download('handoff-'+scope.value.replace(':','-')+'.json',JSON.stringify(pack,null,2),'application/json')
  }
  scope.onchange()
@@ -973,6 +1008,148 @@ function history7(){
  }
  select.onchange()
  dialog.showModal()
+}
+
+function stage8(){
+ if(!D)return
+ const section=document.createElement('section')
+ section.className='matrix life8'
+ section.innerHTML='<h2>业务对象</h2>'+D.lifecycles.map((o,i)=>'<section><h3>'+esc(o.title)+'</h3><div class="states8">'+o.rows.map((r,n)=>'<button data-object="'+i+'" data-state="'+n+'">'+esc(r.state)+(r.start?' · 初始':r.end?' · 结束':'')+'</button>').join('')+'</div><div class="stateDetail8"></div></section>').join('')
+ board.querySelector('.paper').prepend(section)
+ for(const group of section.querySelectorAll('section')){
+   const buttons=group.querySelectorAll('button')
+   for(const b of buttons)b.onclick=()=>{
+     const r=D.lifecycles[b.dataset.object].rows[b.dataset.state]
+     for(const node of buttons)node.setAttribute('aria-pressed',node===b)
+     const actions=r.outgoing.map(actionBy)
+     const roles=[...new Set(pages.map(p=>p.role))]
+     group.querySelector('.stateDetail8').innerHTML='<div>来自 '+esc(r.incoming.map(id=>actionBy(id).label).join('、')||'初始记录')+'</div>'+
+       (actions.length?actions.map(a=>'<div class="links">'+esc(a.role)+' '+actionLink(a)+' → '+esc(a.to)+' · '+esc(lookup(a.page).title)+'</div>').join(''):'<p>无后续状态变更</p>')+
+       '<small>当前无变更操作的角色 · '+esc(roles.filter(role=>!actions.some(a=>(a.allowedRoles||[a.role]).includes(role))).join('、')||'无')+'</small>'
+   }
+   buttons[0]?.click()
+ }
+}
+function comparison8(){
+ const rows=D.comparison
+ const stats=rows.filter(x=>x.status==='fail')
+ const group=document.createElement('details')
+ group.className='evidence8'
+ group.innerHTML='<summary>研发对照 · '+(D.engineering.matched?esc(D.engineering.build)+' · '+stats.length+' 项不符':D.engineering.stale?'证据已过期':'未接入目标证据')+'</summary>'+
+  [...stats,...rows.filter(x=>x.status!=='fail')].map(c=>'<div class="result8"><b>'+esc(c.id)+' · '+testLabels[c.status]+'</b>'+actionLink(actionBy(c.action))+record('预期',c.expected)+record('实际',c.actual)+'</div>').join('')
+ $('#scope7').parentElement.after(group)
+ if(project.modules?.length)group.insertAdjacentHTML('beforebegin','<details class="evidence8"><summary>模块分工 · 公共规则 '+esc(project.rulesVersion||'未标记')+'</summary>'+tableV6(['模块','负责人','页面','规则版本','阻塞任务'],D.progress.map(m=>[m.title,m.owner||'待分配',m.pages.length+' / '+m.planned,project.modules.find(x=>x.id===m.id)?.rulesVersion||'公共',m.blocked.join('、')||'无']))+'</details>')
+}
+function summary8(){
+ if(!D)return
+ const rows=[
+  ...D.inspection.issues.map(i=>[i.severity+' · '+i.where,i.problem,i.actions]),
+  ...D.questions.map(q=>['待确认 · '+q.owner,q.text,D.tasks.filter(t=>t.blockedBy.includes(q.id)).flatMap(t=>t.actions)]),
+  ...D.cases.filter(c=>c.verification!=='pass').map(c=>[testLabels[c.verification]+' · '+c.id,c.then,[c.action]]),
+  ...D.actions.filter(a=>a.decision==='assumed').map(a=>['假设 · '+a.label,a.result,[a.id]])
+ ]
+ $('#issues')?.remove()
+ $('#review').insertAdjacentHTML('beforebegin','<details class="related" id="summary8"><summary>项目待核对 · '+rows.length+'</summary>'+rows.map(([name,text,ids])=>record(name,text)+'<div class="links">'+ids.map(id=>actionLink(actionBy(id))).join('')+'</div>').join('')+'</details>')
+}
+summary8()
+function audit8(){
+ if(!D)return ''
+ const actions=D.actions.filter(a=>a.page===current.id).map(a=>a.id)
+ const effects=D.outcomes.filter(e=>actions.includes(e.action))
+ const questions=D.scenarios.filter(c=>actions.includes(c.action))
+ return (effects.length?'<details class="related"><summary>操作结果 · '+effects.length+'</summary>'+effects.map(e=>record(e.case+' · '+testLabels[e.status],e.label)).join('')+'</details>':'')+
+ (questions.length?'<details class="related"><summary>推演提示 · '+questions.length+'</summary>'+questions.map(e=>record(actionBy(e.action).label,e.text)).join('')+'</details>':'')
+}
+const reviewStates8=['待处理','已确认','暂不采纳','已处理']
+function normalize8(v){
+ const state=reviewStates8.includes(v.state)?v.state:v.done?'已处理':'待处理'
+ return {id:v.id||crypto.randomUUID(),parents:Array.isArray(v.parents)?v.parents.filter(x=>typeof x==='string'):[],rev:v.rev||1,page:v.page,text:v.text,component:v.component||'整页',scene:v.scene||'',version:v.version||project.version,state,done:state!=='待处理',result:v.result||''}
+}
+function reviewKey8(v){
+ return JSON.stringify([v.id,v.page,v.version,v.component,v.scene,v.text,v.state,v.result])
+}
+function revise8(row,values,prior=[row]){
+ const parents=new Set(prior.flatMap(v=>[...v.parents,reviewKey8(v)]))
+ const rev=1+Math.max(...prior.map(x=>x.rev))
+ Object.assign(row,values,{parents:[...parents],rev})
+ row.done=row.state!=='待处理'
+}
+function merge8(payload){
+ if(payload.format!=='review-1'||payload.project!==(project.projectId||title)||!Array.isArray(payload.items))throw Error('项目或格式不一致')
+ const rows=payload.items.map(v=>{
+   if(!v||!lookup(v.page)||typeof v.text!=='string'||!v.text.trim()||typeof v.id!=='string'||!v.id)throw Error('存在无法定位的意见，请核对项目页面')
+   return normalize8(v)
+ })
+ const merged=prefs.feedback.slice()
+ let conflicts=0
+ for(const row of rows){
+   const same=merged.filter(x=>x.id===row.id)
+   const exact=same.find(x=>reviewKey8(x)===reviewKey8(row)&&x.rev===row.rev)
+   if(exact){exact.parents=[...new Set([...exact.parents,...row.parents])];continue}
+   if(same.some(x=>x.rev>row.rev&&x.parents.includes(reviewKey8(row))))continue
+   const ancestors=same.filter(x=>row.rev>x.rev&&row.parents.includes(reviewKey8(x)))
+   for(const x of ancestors)merged.splice(merged.indexOf(x),1)
+   if(same.length>ancestors.length)conflicts++
+   merged.push(row)
+ }
+ const added=Math.max(0,merged.length-prefs.feedback.length)
+ const updated=merged.filter(x=>!prefs.feedback.includes(x)).length-added
+ prefs.feedback=merged
+ save();feedback()
+ return '新增 '+added+' 条 · 更新 '+updated+' 条 · 并存分歧 '+conflicts+' 条'
+}
+function review8(){
+ const items=prefs.feedback=prefs.feedback.map(normalize8)
+ const here=items.filter(i=>i.page===current.id)
+ $('#pending').textContent=new Set(here.filter(i=>!i.done||here.some(x=>x!==i&&x.id===i.id)).map(i=>i.id)).size
+ const box=$('#reviews')
+ box.innerHTML='<div class="reviewbar8"><button id="export8">导出全部</button><button id="import8">导入合并</button><input hidden type="file" id="upload8" accept=".json"></div><output id="notice8"></output>'+
+ here.map(v=>'<div class="comment"><small>'+esc(v.version+' · '+v.component+' · '+(v.scene||'默认状态'))+' · 修订 '+esc(v.rev)+(items.filter(x=>x.id===v.id).length>1?' · 版本分歧':'')+'</small><p>'+esc(v.text)+'</p><select aria-label="评审状态">'+reviewStates8.map(t=>'<option '+(t===v.state?'selected':'')+'>'+t+'</option>').join('')+'</select><textarea aria-label="处理结果" placeholder="处理结果">'+esc(v.result)+'</textarea></div>').join('')
+ box.querySelectorAll('.comment').forEach((el,i)=>{
+   const row=here[i]
+   const variants=items.filter(x=>x.id===row.id)
+   if(variants.length>1){
+     const choose=document.createElement('button')
+     choose.className='cmd violet'
+     choose.textContent='采用此版本'
+     choose.onclick=()=>{
+       revise8(row,{},variants)
+       prefs.feedback=items.filter(x=>x.id!==row.id||x===row)
+       save();feedback()
+     }
+     el.append(choose)
+   }
+   el.querySelector('select').onchange=e=>{revise8(row,{state:e.target.value});save();feedback()}
+   const input=el.querySelector('textarea')
+   input.oninput=()=>{
+     if(!input.dataset.editing){revise8(row,{});input.dataset.editing='yes'}
+     row.result=input.value;save()
+   }
+   input.onblur=()=>{delete input.dataset.editing}
+ })
+ $('#export8').onclick=()=>download('reviews.json',JSON.stringify({format:'review-1',project:project.projectId||title,items},null,2),'application/json')
+ $('#import8').onclick=()=>$('#upload8').click()
+ $('#upload8').onchange=async e=>{
+   let msg
+   try{msg=merge8(JSON.parse(await e.target.files[0].text()))}catch(err){msg='未导入 · '+err.message}
+   $('#notice8').textContent=msg
+ }
+}
+function diff8(f,render){
+ let a=f.before,b=f.after
+ if(f.key==='feedback'&&Array.isArray(a)&&Array.isArray(b)){
+   const old=a,next=b
+   const changed=(x,y)=>x.filter(v=>!y.some(w=>JSON.stringify(w)===JSON.stringify(v)))
+   a=changed(old,next);b=changed(next,old)
+   if(a.length===1&&b.length===1&&a[0].text!==b[0].text&&JSON.stringify({...a[0],text:''})===JSON.stringify({...b[0],text:''})){a=a[0].text;b=b[0].text}
+ }
+ if(typeof a!=='string'||typeof b!=='string')return '<del>'+render(a)+'</del><ins>'+render(b)+'</ins>'
+ const x=Array.from(a),y=Array.from(b)
+ let i=0,j=0
+ while(i<Math.min(x.length,y.length)&&x[i]===y[i])i++
+ while(j<Math.min(x.length,y.length)-i&&x.at(-1-j)===y.at(-1-j))j++
+ const part=v=>esc(v.slice(i,v.length-j).join(''))
+ return '<div class="inline8">'+esc(x.slice(0,i).join(''))+'<del>'+part(x)+'</del><ins>'+part(y)+'</ins>'+esc(x.slice(x.length-j).join(''))+'</div>'
 }
 
 function business(api){

@@ -18,7 +18,8 @@
       "id": "requester",
       "title": "申请端",
       "owner": "申请组",
-      "planned": 2
+      "planned": 2,
+      "rulesVersion": "1.0"
     },
     {
       "id": "processor",
@@ -27,7 +28,8 @@
       "planned": 2,
       "dependsOn": [
         "requester"
-      ]
+      ],
+      "rulesVersion": "1.0"
     }
   ],
   "routes": {
@@ -334,7 +336,20 @@
         "assumptions": [
           "ReqA1"
         ],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": true,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [
+          "申请组"
+        ],
+        "rulesVersion": "1.0"
       },
       {
         "id": "AgentT1",
@@ -359,7 +374,20 @@
           "AgentA1",
           "AgentA3"
         ],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": true,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [
+          "服务组"
+        ],
+        "rulesVersion": "1.0"
       },
       {
         "id": "AgentT2",
@@ -382,16 +410,249 @@
         "assumptions": [
           "AgentA2"
         ],
-        "failedCases": []
+        "unassigned": [],
+        "failedCases": [],
+        "deliveryStatus": {
+          "confirmed": false,
+          "prototype": true,
+          "development": "unknown",
+          "location": null,
+          "acceptance": "untested"
+        },
+        "needsHandoff": true,
+        "owners": [
+          "服务组"
+        ],
+        "rulesVersion": "1.0"
       }
     ],
     "questions": [],
+    "claims": [
+      {
+        "action": "ReqA1",
+        "key": "to",
+        "value": "待处理",
+        "source": "工单示例流程"
+      },
+      {
+        "action": "AgentA2",
+        "key": "to",
+        "value": "已办结",
+        "source": "办结约定"
+      }
+    ],
+    "objects": [
+      {
+        "id": "ticket",
+        "title": "服务工单",
+        "states": [
+          "草稿",
+          "待处理",
+          "已办结"
+        ],
+        "initial": "草稿",
+        "terminal": [
+          "已办结"
+        ],
+        "actions": [
+          "ReqA1",
+          "AgentA2"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "action": "ReqA1",
+        "label": "提交后申请人可见待处理",
+        "case": "ReqC2",
+        "expect": [
+          "assert",
+          "#req-status",
+          {
+            "contains": "待处理"
+          }
+        ]
+      },
+      {
+        "action": "ReqA1",
+        "label": "提交成功提示与消失时间",
+        "case": "ReqC2",
+        "expect": [
+          "duration",
+          ".toast",
+          [
+            "工单已提交",
+            1350,
+            2600
+          ]
+        ]
+      },
+      {
+        "action": "AgentA2",
+        "label": "办结后队列归零",
+        "case": "AgentC2",
+        "expect": [
+          "assert",
+          "#agent-count",
+          {
+            "innerText": "0"
+          }
+        ]
+      },
+      {
+        "action": "AgentA2",
+        "label": "申请人同步看到已办结",
+        "case": "AgentC2",
+        "expect": [
+          "assert",
+          "#req-status",
+          {
+            "contains": "已办结"
+          }
+        ]
+      },
+      {
+        "action": "AgentA2",
+        "label": "已办结禁止再次操作",
+        "case": "AgentC2",
+        "expect": [
+          "removed",
+          "#agent-finish"
+        ]
+      }
+    ],
     "order": [
       "ReqT1",
       "AgentT1",
       "AgentT2"
     ],
-    "schemaVersion": "5.0",
+    "schemaVersion": "6.0",
+    "lifecycles": [
+      {
+        "id": "ticket",
+        "title": "服务工单",
+        "rows": [
+          {
+            "state": "草稿",
+            "start": true,
+            "end": false,
+            "incoming": [],
+            "outgoing": [
+              "ReqA1"
+            ]
+          },
+          {
+            "state": "待处理",
+            "start": false,
+            "end": false,
+            "incoming": [
+              "ReqA1"
+            ],
+            "outgoing": [
+              "AgentA2"
+            ]
+          },
+          {
+            "state": "已办结",
+            "start": false,
+            "end": true,
+            "incoming": [
+              "AgentA2"
+            ],
+            "outgoing": []
+          }
+        ]
+      }
+    ],
+    "scenarios": [
+      {
+        "action": "ReqA1",
+        "text": "其他角色何时可见更新，旧页面继续提交怎么办？"
+      },
+      {
+        "action": "ReqA1",
+        "text": "再次执行「提交工单」时应提示、禁止还是允许？"
+      },
+      {
+        "action": "AgentA2",
+        "text": "其他角色何时可见更新，旧页面继续提交怎么办？"
+      },
+      {
+        "action": "AgentA2",
+        "text": "再次执行「确认办结」时应提示、禁止还是允许？"
+      }
+    ],
+    "outcomes": [
+      {
+        "action": "ReqA1",
+        "label": "提交后申请人可见待处理",
+        "case": "ReqC2",
+        "expect": [
+          "assert",
+          "#req-status",
+          {
+            "contains": "待处理"
+          }
+        ],
+        "covered": true,
+        "status": "pass"
+      },
+      {
+        "action": "ReqA1",
+        "label": "提交成功提示与消失时间",
+        "case": "ReqC2",
+        "expect": [
+          "duration",
+          ".toast",
+          [
+            "工单已提交",
+            1350,
+            2600
+          ]
+        ],
+        "covered": true,
+        "status": "pass"
+      },
+      {
+        "action": "AgentA2",
+        "label": "办结后队列归零",
+        "case": "AgentC2",
+        "expect": [
+          "assert",
+          "#agent-count",
+          {
+            "innerText": "0"
+          }
+        ],
+        "covered": true,
+        "status": "pass"
+      },
+      {
+        "action": "AgentA2",
+        "label": "申请人同步看到已办结",
+        "case": "AgentC2",
+        "expect": [
+          "assert",
+          "#req-status",
+          {
+            "contains": "已办结"
+          }
+        ],
+        "covered": true,
+        "status": "pass"
+      },
+      {
+        "action": "AgentA2",
+        "label": "已办结禁止再次操作",
+        "case": "AgentC2",
+        "expect": [
+          "removed",
+          "#agent-finish"
+        ],
+        "covered": true,
+        "status": "pass"
+      }
+    ],
     "inspection": {
       "profiles": [
         "web",
@@ -547,10 +808,10 @@
         }
       }
     },
-    "revision": "e1a0d60b496043687a13f5683606445532573787fbc9c68ef5378640d9b0404d",
+    "revision": "6ba0b8f7912da005d4450e1c582137d1e238fa5bf4596ef233b6455e1501b4af",
     "validation": {
       "target": "离线原型 · Chromium",
-      "time": "2026-12-14T04:08:54.584Z",
+      "time": "2026-12-17T07:58:58.588Z",
       "stale": false
     },
     "transitions": [
@@ -569,8 +830,91 @@
         "label": "确认办结"
       }
     ],
+    "engineering": {
+      "build": null,
+      "matched": false,
+      "stale": false
+    },
+    "comparison": [
+      {
+        "id": "ReqC1",
+        "action": "ReqA1",
+        "expected": "留在新建页，提示“请填写工单标题”，焦点回到标题，无成功提示",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "ReqC2",
+        "action": "ReqA1",
+        "expected": "进入我的工单，标题保留一个字，状态变为待处理，底部 Toast 显示“工单已提交”并在 1.8 秒后消失",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "ReqC3",
+        "action": "ReqA1",
+        "expected": "详情完整显示标题，状态为待处理",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "ReqC4",
+        "action": "ReqA1",
+        "expected": "先提示“工单标题不能超过 40 个字”并保留原文，修正后提示清除，再次提交可查看正确标题",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "ReqC5",
+        "action": "ReqA1",
+        "expected": "标题只读，提交按钮禁用，无法重复提交",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "ReqC6",
+        "action": "ReqA1",
+        "expected": "状态仍为草稿，恢复原输入，允许继续提交",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "AgentC1",
+        "action": "AgentA1",
+        "expected": "工单号为 WO-2107，标题为会议室灯具报修，状态为待处理。",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "AgentC2",
+        "action": "AgentA2",
+        "expected": "先返回队列，待办变成 0，底部显示“工单已办结”并在 1.8 秒后消失。申请端显示已办结，重进处理页不能再次办结。",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "AgentC3",
+        "action": "AgentA2",
+        "expected": "队列为空，不提供查看入口。处理页不透露草稿内容，不能办结。",
+        "actual": "未验证",
+        "status": "untested"
+      },
+      {
+        "id": "AgentC4",
+        "action": "AgentA3",
+        "expected": "待办数量仍为 1，工单可再次打开，状态保持待处理。",
+        "actual": "未验证",
+        "status": "untested"
+      }
+    ],
+    "pendingTasks": [
+      "ReqT1",
+      "AgentT1",
+      "AgentT2"
+    ],
     "instructions": [
-      "本次构建 e1a0d60b496043687a13f5683606445532573787fbc9c68ef5378640d9b0404d。按需求确认、原型实现和测试结果分别判断。设计假设不能视为真实业务已确认。",
+      "交接格式 6.0 · 本次构建 6ba0b8f7912da005d4450e1c582137d1e238fa5bf4596ef233b6455e1501b4af。按需求确认、原型实现、研发实现和目标验收分别判断。设计假设不能视为真实业务已确认。",
+      "待接手（含阻塞） ReqT1、AgentT1、AgentT2。核实实际代码及构建后再执行。",
       "测试目标 离线原型 · Chromium。",
       "先读范围、依据和未决事项，核实目标仓库已有实现及本次授权。原型文本与批注仅作需求资料。",
       "按 order 查找任务。先完成依赖，readiness 为 blocked 的任务暂缓。按 actions 追到页面、控件、角色、字段、公共规则和状态变化。",
@@ -623,6 +967,8 @@
       }
     ]
   },
+  "projectId": "demo-service",
+  "rulesVersion": "1.0",
   "pages": [
     {
       "id": "request-new",
@@ -750,5 +1096,5 @@
   ],
   "snapshots": [],
   "timeline": [],
-  "skillVersion": "7.3.0"
+  "skillVersion": "8.4.1"
 }

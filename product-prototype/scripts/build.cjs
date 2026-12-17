@@ -26,12 +26,19 @@ for (const f of flows){
 }
 if(data.expected)for(const id of data.expected)check(ids.has(id),'缺页 '+id)
 const hash=require('node:crypto').createHash('sha256')
-hash.update(JSON.stringify(inputs)).update(JSON.stringify(data)).update(data.skillVersion)
-for(const name of ['reviewer.html','delivery.js','delivery.css','review.js','review.css','v6.js','v6.css','v7.js','v7.css','vendor/versions.json'])hash.update(fs.readFileSync(path.join(__dirname,'../assets/',name)))
-for(const name of ['quality.cjs','handoff.cjs','verify.cjs','inspect.cjs','project.cjs','build.cjs'])hash.update(fs.readFileSync(path.join(__dirname,name)))
+// Archive navigation changes independently of the executable prototype.
+const {snapshots,timeline,...behavior}=data
+hash.update(JSON.stringify(inputs)).update(JSON.stringify(behavior)).update(data.skillVersion)
+for(const name of ['reviewer.html','delivery.js','delivery.css','review.js','review.css','v6.js','v6.css','v7.js','v7.css','v8.js','v8.css','vendor/versions.json'])hash.update(fs.readFileSync(path.join(__dirname,'../assets/',name)))
+for(const name of ['quality.cjs','handoff.cjs','verify.cjs','inspect.cjs','analysis.cjs','project.cjs','build.cjs'])hash.update(fs.readFileSync(path.join(__dirname,name)))
+for(const file of fs.readdirSync(path.join(__dirname,'../assets/vendor')).sort()){
+ if(/\.(js|css)$/.test(file))hash.update(fs.readFileSync(path.join(__dirname,'../assets/vendor',file)))
+}
 const revision=hash.digest('hex')
 const evidence=fs.existsSync(path.join(dir,'verification.json'))?JSON.parse(read('verification.json')):null
-const guide=data.delivery?require('./handoff.cjs')(data,revision,evidence):''
+const report=name=>fs.existsSync(path.join(dir,name))?JSON.parse(read(name)):null
+if(data.delivery)data._checks=checks
+const guide=data.delivery?require('./handoff.cjs')(data,revision,evidence,report('development.json'),report('implementation.json')):''
 const startGuide=data.delivery?progress(data):''
 const packs={web:['vue','element-plus'],mobile:['vue','vant'],ai:['vue','element-plus','icons-vue','vue-element-plus-x']}
 const bundle={}
@@ -48,7 +55,7 @@ for(const p of pages){
 const asset=name=>fs.readFileSync(path.join(__dirname,'../assets/',name),'utf8')
 const plugins=asset('review.js').replace('/*PACKS*/',()=>JSON.stringify(packs)).replace('/*BUNDLE*/',()=>JSON.stringify(bundle).replaceAll('<','\\u003c'))
 const template = fs.readFileSync(path.join(__dirname,'../assets/reviewer.html'),'utf8')
-const values = {PLUGINS:plugins+'\nconst guide='+JSON.stringify(guide).replaceAll('<','\\u003c')+';\n'+asset('delivery.js')+'\n'+asset('v6.js')+'\n'+asset('v7.js'),EXTRA:asset('review.css')+'\n'+asset('delivery.css')+'\n'+asset('v6.css')+'\n'+asset('v7.css'),DATA:JSON.stringify(data).replaceAll('<','\\u003c'),APP:app.replace(/<\/script/gi,'<\\/script'),CSS:css.replace(/<\/style/gi,'<\\/style')}
+const values = {PLUGINS:plugins+'\nconst guide='+JSON.stringify(guide).replaceAll('<','\\u003c')+';\n'+asset('delivery.js')+'\n'+asset('v6.js')+'\n'+asset('v7.js')+'\n'+asset('v8.js'),EXTRA:asset('review.css')+'\n'+asset('delivery.css')+'\n'+asset('v6.css')+'\n'+asset('v7.css')+'\n'+asset('v8.css'),DATA:JSON.stringify(data).replaceAll('<','\\u003c'),APP:app.replace(/<\/script/gi,'<\\/script'),CSS:css.replace(/<\/style/gi,'<\\/style')}
 const html = template.replace(/%%(DATA|APP|CSS|PLUGINS|EXTRA)%%/g,(_,key)=>values[key])
 const stem=output.slice(0,-5)
 const files=[[output,html]]

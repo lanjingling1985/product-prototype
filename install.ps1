@@ -9,6 +9,11 @@ foreach($item in 'SKILL.md','version.json','scripts/build.cjs','assets/reviewer.
   if(!(Test-Path -LiteralPath (Join-Path $src $item))){ throw "Missing $item. Extract the release first." }
 }
 $version=(Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $src 'version.json') | ConvertFrom-Json).version
+$manifest=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $src 'manifest.json') | ConvertFrom-Json
+foreach($entry in $manifest.PSObject.Properties){
+  $file=Join-Path $src $entry.Name
+  if(!(Test-Path -LiteralPath $file -PathType Leaf) -or ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $entry.Value)){ throw "Package incomplete or changed: $($entry.Name)" }
+}
 $platforms=@('codex','claude')
 if($Platform -eq 'auto'){
   $platforms=@($platforms | Where-Object { (Test-Path -LiteralPath (Join-Path $Base ".$_")) -or (Get-Command $_ -ErrorAction SilentlyContinue) })

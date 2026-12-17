@@ -63,7 +63,7 @@ function flowTables(){
  const table=document.createElement('section')
  table.className='matrix'
  table.innerHTML='<h2>状态转换</h2>'+tableV6(['当前状态','角色','操作','下一状态'],D.transitions.map(x=>[x.from,x.role,x.label,x.to]))+(D.decisions||[]).map(t=>'<h2>'+esc(t.title)+' · 决策表</h2>'+tableV6([...Object.keys(t.conditions),'结果'],t.rows.map(r=>[...r.when,r.outcome]))).join('')
- board.querySelector('.paper').append(table)
+ board.querySelector('.paper').append(table);stage8()
 }
 function searchAll(){
  const term=$('#find').value.trim().toLowerCase()
@@ -86,7 +86,7 @@ function searchAll(){
  for(const p of pages)for(const n of p.notes)if(has(n))add(p.id,n[2],n[1])
  if(!D)return
  for(const a of D.actions){
-   if(has([a.id,a.label,a.control,a.result,a.feedback,a.failure,a.overlay,...D.fields.filter(f=>a.fields.includes(f.id)),...D.globals.filter(g=>a.rules.includes(g.id))]))add(a.page,a.label,null,a.id)
+   if(has([a.id,a.label,a.control,a.result,a.feedback,a.failure,a.overlay,a.sync,a.repeat,...D.scenarios.filter(x=>x.action===a.id),...D.fields.filter(f=>a.fields.includes(f.id)),...D.globals.filter(g=>a.rules.includes(g.id))]))add(a.page,a.label,null,a.id)
    for(const c of D.cases.filter(c=>c.action===a.id))if(has(c))add(a.page,c.id+' '+c.when,null,a.id)
  }
 }

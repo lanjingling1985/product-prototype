@@ -1,9 +1,9 @@
 'use strict'
-module.exports=function quality(project,revision,evidence){
+module.exports=function quality(project,revision,evidence,development,implementation){
  const d=project.delivery
  const check=(v,s)=>{if(!v)throw Error('质量检查 '+s)}
  d.revision=revision
- const valid=evidence?.revision===revision
+ const valid=evidence?.revision===revision&&evidence.target==='离线原型 · Chromium'
  for(const a of d.actions){
    a.decision??='assumed'
    a.implementation??='unknown'
@@ -44,12 +44,38 @@ module.exports=function quality(project,revision,evidence){
    t.reviewBlocks=[...new Set([...t.reviewBlocks,...q.issues.filter(i=>i.severity==='高'&&i.tasks.includes(id)).map(i=>i.where),...t.dependsOn.flatMap(k=>d.tasks.find(x=>x.id===k).reviewBlocks)])]
    if(t.reviewBlocks.length)t.readiness='blocked'
    t.assumptions=t.actions.filter(id=>d.actions.find(a=>a.id===id).decision==='assumed')
-   t.failedCases=t.acceptance.filter(id=>d.cases.find(c=>c.id===id).verification==='fail')
+   t.unassigned=d.cases.filter(c=>t.actions.includes(c.action)&&!d.tasks.some(other=>other.acceptance.includes(c.id))).map(c=>c.id)
+   t.failedCases=[...t.acceptance,...t.unassigned].filter(id=>d.cases.find(c=>c.id===id).verification==='fail')
  }
  for(const [id,v] of Object.entries(q.impacts)){
    if(!v.actions)continue
    for(const k of ['cases','tasks','pages','roles'])v[k]=[...new Set(v.actions.flatMap(a=>q.impacts[a][k]))]
  }
  d.transitions=d.actions.filter(a=>a.kind!=='view').map(({id,role,from,to,label})=>({id,role,from,to,label}))
- d.schemaVersion='4.0'
+ const build=development?.revision===revision&&typeof development.build==='string'&&development.build.trim()
+ const matched=!!build&&implementation?.build===build&&implementation.revision===revision&&implementation.target==='本机测试环境 · Chromium'
+ d.engineering={build:build||null,matched,stale:!!((development&&!build)||(implementation&&!matched))}
+ d.comparison=d.cases.map(c=>{
+   const result=matched?implementation.results?.find(r=>r.id===c.id):null
+   return {id:c.id,action:c.action,expected:c.then,actual:result?.detail||'未验证',status:result?.status||'untested',step:result?.step}
+ })
+ for(const item of d.outcomes)item.status=item.covered?d.cases.find(c=>c.id===item.case).verification:'untested'
+ for(const id of d.order){
+   const t=d.tasks.find(t=>t.id===id)
+   const entry=build&&development.tasks?.[id]
+   const status=entry?.status
+   const implemented=status==='implemented'&&typeof entry.location==='string'&&entry.location.trim()
+   const state=t.actions.map(a=>d.actions.find(x=>x.id===a))
+   const values=[...t.acceptance,...t.unassigned].map(k=>matched&&implementation.results?.find(r=>r.id===k)?.status)
+   const acceptance=values.includes('fail')?'fail':values.length&&!t.unassigned.length&&!t.needsCoverage&&values.every(v=>v==='pass')?'pass':'untested'
+   t.deliveryStatus={
+     confirmed:state.length>0&&state.every(a=>a.decision==='confirmed'),
+     prototype:state.length>0&&state.every(a=>a.implementation==='implemented'),
+     development:implemented?'implemented':status==='in_progress'?'in_progress':'unknown',
+     location:implemented?entry.location:null,acceptance
+   }
+   t.needsHandoff=!(t.deliveryStatus.confirmed&&implemented&&acceptance==='pass'&&
+     t.readiness!=='blocked'&&!t.failedCases.length&&t.dependsOn.every(k=>!d.tasks.find(x=>x.id===k).needsHandoff))
+ }
+ d.pendingTasks=d.order.filter(id=>d.tasks.find(t=>t.id===id).needsHandoff)
 }

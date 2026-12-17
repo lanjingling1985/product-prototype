@@ -65,7 +65,7 @@ function panel7(){
 }
 if(D){
  $('#find').insertAdjacentHTML('afterend','<div id="tabs7"><button data-scope="all" aria-pressed="true">全部</button>'+(delta7?'<button data-scope="changed">本次变更</button>':'')+'<button data-scope="pending">待确认</button></div>')
- for(const b of all('#tabs7 button'))b.onclick=()=>{filter7=b.dataset.scope;for(const item of all('#tabs7 button'))item.setAttribute('aria-pressed',item===b);menu()}
+ for(const b of all('#tabs7 button'))b.onclick=()=>{filter7=b.dataset.scope;for(const item of all('#tabs7 button'))item.setAttribute('aria-pressed',item===b);menu();notes()}
 }
 function history7(){
  const dialog=document.createElement('dialog')

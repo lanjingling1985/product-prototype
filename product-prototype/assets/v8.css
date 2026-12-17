@@ -18,3 +18,26 @@
 .inline8 :empty{display:none}
 #notice8{font-size:12px;color:#40556b;overflow-wrap:anywhere}
 @media(max-width:560px){.states8 button{font-size:13px;padding:6px 8px}.stateDetail8{padding:2px 8px}}
+/* Annotation-first reading */
+.right #about{white-space:pre-line;line-height:1.7;color:#485568}
+.right #expandNotes,.right #tools85,.right #inspect{font-size:12px;font-weight:500;white-space:nowrap;padding:5px 6px;min-height:28px;color:#5146ab;border:0;background:transparent}
+.right #tools85[aria-expanded=true],.right #inspect[aria-pressed=true],.right #expandNotes:hover,.right #tools85:hover{background:#eeecff}
+.right .split:has(#inspect){gap:3px;margin-bottom:10px}
+.right .split:has(#inspect) h2{margin-right:auto}
+#toolsBody85{margin-bottom:12px;padding:8px 0;border-block:1px solid var(--line)}
+#toolsBody85 #filter{max-width:100%}
+#reviewTools{flex-wrap:wrap}
+.right .component>summary{cursor:pointer;min-height:49px}
+.right .component>summary svg{margin-left:auto}
+.right .component[open]>summary{font-weight:600}
+.right .component[open]>summary .num{background:var(--ink);color:white}
+.right .component-body{font-size:13px;line-height:1.8;padding:0 2px 12px 29px}
+.right .component-body .logic{color:#384459;margin:0}
+.right .logic strong{font-weight:600;color:#202c3d;display:block;margin-top:10px}
+.right .logic ol,.right .logic ul{padding-left:1.45em;margin:4px 0}
+.right .logic li{margin-bottom:4px}
+.right .logic p,.right .component-body>p{margin:2px 0 7px}
+.right .logic li::marker{color:#6556cc}
+.right .colRule>summary{padding:4px 0;cursor:pointer}
+.right #review{margin-top:20px}
+@media(max-width:540px){.right .component-body{padding-left:8px}}

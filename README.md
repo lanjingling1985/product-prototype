@@ -4,7 +4,9 @@
 
 ![费用审批工作台，左侧选择页面与状态，中间操作原型，右侧查阅业务逻辑](桌面.png)
 
-[下载桌面安装包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/desktop.zip) · [Claude 上传包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/product-prototype.zip) · [8.4.1 体验说明](确认说明.md) · [更新记录](CHANGELOG.md)
+[V8.5 体验指南](确认说明.md) · [同意操作说明](approve.png) · [凭证说明](receipt.png) · [更新记录](CHANGELOG.md)
+
+[桌面安装包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/desktop.zip) · [Claude 网页上传包](https://github.com/lanjingling1985/product-prototype/releases/latest/download/product-prototype.zip) · [V8.5.0 发行说明](https://github.com/lanjingling1985/product-prototype/releases/tag/v8.5.0)
 
 从旧项目升级时，先用 workspace.cjs preflight 检查，核对 hidden、removed 和 absent 三种断言，再复测。详见[验收说明](product-prototype/references/quality.md)。
 

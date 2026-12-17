@@ -26,6 +26,7 @@ function comparison8(){
  group.innerHTML='<summary>研发对照 · '+(D.engineering.matched?esc(D.engineering.build)+' · '+stats.length+' 项不符':D.engineering.stale?'证据已过期':'未接入目标证据')+'</summary>'+
   [...stats,...rows.filter(x=>x.status!=='fail')].map(c=>'<div class="result8"><b>'+esc(c.id)+' · '+testLabels[c.status]+'</b>'+actionLink(actionBy(c.action))+record('预期',c.expected)+record('实际',c.actual)+'</div>').join('')
  $('#scope7').parentElement.after(group)
+ if(D.outcomes.length)group.insertAdjacentHTML('beforebegin','<details class="evidence8"><summary>原型结果核对 · '+D.outcomes.length+'</summary>'+D.outcomes.map(e=>'<div class="result8">'+actionLink(actionBy(e.action))+record(e.case+' · '+testLabels[e.status],e.label)+'</div>').join('')+'</details>')
  if(project.modules?.length)group.insertAdjacentHTML('beforebegin','<details class="evidence8"><summary>模块分工 · 公共规则 '+esc(project.rulesVersion||'未标记')+'</summary>'+tableV6(['模块','负责人','页面','规则版本','阻塞任务'],D.progress.map(m=>[m.title,m.owner||'待分配',m.pages.length+' / '+m.planned,project.modules.find(x=>x.id===m.id)?.rulesVersion||'公共',m.blocked.join('、')||'无']))+'</details>')
 }
 function summary8(){
@@ -37,16 +38,14 @@ function summary8(){
   ...D.actions.filter(a=>a.decision==='assumed').map(a=>['假设 · '+a.label,a.result,[a.id]])
  ]
  $('#issues')?.remove()
- $('#review').insertAdjacentHTML('beforebegin','<details class="related" id="summary8"><summary>项目待核对 · '+rows.length+'</summary>'+rows.map(([name,text,ids])=>record(name,text)+'<div class="links">'+ids.map(id=>actionLink(actionBy(id))).join('')+'</div>').join('')+'</details>')
+ $('#toolsBody85').insertAdjacentHTML('beforeend','<details class="related" id="summary8"><summary>项目待核对 · '+rows.length+'</summary>'+rows.map(([name,text,ids])=>record(name,text)+'<div class="links">'+ids.map(id=>actionLink(actionBy(id))).join('')+'</div>').join('')+'</details>')
 }
 summary8()
 function audit8(){
  if(!D)return ''
  const actions=D.actions.filter(a=>a.page===current.id).map(a=>a.id)
- const effects=D.outcomes.filter(e=>actions.includes(e.action))
  const questions=D.scenarios.filter(c=>actions.includes(c.action))
- return (effects.length?'<details class="related"><summary>操作结果 · '+effects.length+'</summary>'+effects.map(e=>record(e.case+' · '+testLabels[e.status],e.label)).join('')+'</details>':'')+
- (questions.length?'<details class="related"><summary>推演提示 · '+questions.length+'</summary>'+questions.map(e=>record(actionBy(e.action).label,e.text)).join('')+'</details>':'')
+ return  (questions.length?'<details class="related"><summary>推演提示 · '+questions.length+'</summary>'+questions.map(e=>record(actionBy(e.action).label,e.text)).join('')+'</details>':'')
 }
 const reviewStates8=['待处理','已确认','暂不采纳','已处理']
 function normalize8(v){

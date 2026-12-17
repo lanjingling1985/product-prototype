@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{
   if($('#filter').value){$('#filter').value='';notes()}
   for(const n of all('.component'))n.open=false
   highlight(ref.i,false)
-  $('#n'+ref.i+' .popupSpec')?.setAttribute('open','')
+
 },true)
 api.feedback=(id,on='success')=>{
   const a=actionBy(id),f=a.feedback?.find(f=>f.on===on)
@@ -101,23 +101,32 @@ new MutationObserver(()=>{
 
 function logic(id,inline=false){
   const a=actionBy(id),cases=D.cases.filter(c=>c.action===id)
-  const impact=D.inspection.impacts[id]
-  const casesHTML=cases.map(c=>'<p class="scenario"><small>'+esc(c.id+' · '+testLabels[c.verification])+'</small>'+esc(c.given)+'，'+esc(c.when)+'，'+esc(c.then)+'</p>').join('')
   const target=inline&&(root.querySelector('#'+CSS.escape(a.control))||root.querySelector('[data-action-id="'+a.id+'"]'))
+  const inactive=inline&&(!target||!target.getClientRects().length||target.disabled)
+  const feedback=a.feedback||[]
+  const success=feedback.filter(f=>f.on==='success').map(f=>f.description)
+  const exceptions=feedback.filter(f=>f.on!=='success').map(f=>f.description)
+  const roles=(a.allowedRoles||[a.role]).join('、')
+  const line=(heading,items)=>{
+    const values=[...new Set(items.filter(Boolean))]
+    if(!values.length)return ''
+    const text=values.length===1?'<p>'+esc(values[0])+'</p>':'<ol>'+values.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>'
+    return (heading?'<strong>'+esc(heading)+'</strong>':'')+text
+  }
+  const extra=D.fields.filter(f=>a.fields.includes(f.id)&&!Object.values(current.fieldRefs||{}).includes(f.id))
+  const rules=D.globals.filter(g=>a.rules.includes(g.id))
+  const details=cases.map(c=>'<li>'+esc([c.given,c.when,c.then].join('，'))+'</li>').join('')
+  const affects=a.affects.map(pageButton).join('')
+  const condition=a.condition||(a.kind==='view'?'':roles+'在「'+a.from+'」状态下可操作。')
   return '<div class="logic">'+
-    (inline&&(!target||!target.getClientRects().length||target.disabled)?'<small>当前状态不可操作</small>':'')+
-    '<div class="testline">'+decisions[a.decision]+' · '+built[a.implementation]+'</div>'+
-    (a.pending?record('处理中',a.pending)+record('中断',a.interruption||'待确认'):'')+
-    record(a.kind==='view'?'只读查看':a.role+' · '+a.from+' → '+a.to,a.result)+
-    (a.feedback||[]).map(f=>record(f.kind==='toast'?'轻提示 · Toast':'行内提示',f.description)).join('')+
-    (a.overlay?'<details class="popupSpec"><summary>'+esc(a.overlay.type+' · '+a.overlay.title)+'</summary>'+record('展示内容',a.overlay.content)+record('关闭与返回',a.overlay.close)+'</details>':'')+
-    record('异常处理',a.failure)+
-    (a.fields.length?'<details><summary>字段与校验</summary>'+D.fields.filter(f=>a.fields.includes(f.id)).map(f=>record(f.label,f.constraint)).join('')+'</details>':'')+
-    '<details><summary>验收示例 · '+cases.length+'</summary>'+casesHTML+'</details>'+
-    (a.rules.length?'<details><summary>公共规则</summary>'+D.globals.filter(g=>a.rules.includes(g.id)).map(g=>record(g.id+' '+g.source,g.text)).join('')+'</details>':'')+
-    '<details><summary>关联影响</summary>'+record('角色',impact.roles.join('、'))+
-    record('后续动作',impact.next.map(i=>actionBy(i).label).join('、')||'无后续动作')+
-    '<div class="links">'+a.affects.map(pageButton).join('')+'</div></details></div>'
+    (inactive?'<small>当前状态不可操作</small>':'')+
+    (['conflict','pending'].includes(a.decision)?'<small>'+decisions[a.decision]+'</small>':'')+
+    line('操作条件',[condition])+
+    line(a.kind==='view'?'':'点击后',[a.pending,a.kind==='view'?a.result:'状态变为「'+a.to+'」。'+a.result,...success])+
+    (a.overlay?line(a.overlay.type+' · '+a.overlay.title,[a.overlay.content,a.overlay.close]):'')+
+    line('异常处理',[a.failure,...exceptions,a.interruption])+
+    (cases.length===1?line('验收预期',[cases[0].given+'，'+cases[0].when+'，'+cases[0].then]):cases.length?'<details class="examples85"><summary>验收示例 · '+cases.length+'</summary><ul>'+details+'</ul></details>':'')+
+    (rules.length||extra.length||affects?'<details><summary>相关规则与页面</summary>'+rules.map(g=>'<p>'+esc(g.text)+'</p>').join('')+extra.map(f=>record(f.label,f.constraint)).join('')+'<div class="links">'+affects+'</div></details>':'')+'</div>'
 }
 function componentRows(){
   const rows=new Map()
@@ -153,6 +162,23 @@ function highlight(i,fromNote){
   if(visible)el.scrollIntoView({block:'nearest'})
   if(innerWidth>1080||!fromNote||!visible)note.querySelector('summary').scrollIntoView({block:'nearest'})
 }
+function expandLabel85(){
+ const list=all('#notes .component')
+ $('#expandNotes').hidden=!list.length
+ $('#expandNotes').textContent=list.every(n=>n.open)?'全部收起':'全部展开'
+}
+$('#expandNotes').onclick=()=>{
+ const list=all('#notes .component')
+ const open=!list.every(n=>n.open)
+ highlight(-1)
+ for(const n of list)n.open=open
+ expandLabel85()
+}
+$('#tools85').onclick=()=>{
+ const box=$('#toolsBody85')
+ box.hidden=!box.hidden
+ $('#tools85').setAttribute('aria-expanded',String(!box.hidden))
+}
 function notes(){
   highlight(-1)
   root.querySelectorAll('.mark').forEach(b=>b.remove())
@@ -171,7 +197,7 @@ function notes(){
       }else target.prepend(mark)
     }
     const note=document.createElement('details')
-    note.id='n'+i;note.className='component'
+    note.id='n'+i;note.className='component';note.ontoggle=expandLabel85
     if(action)note.dataset.action=action.id
     const desc=parts.map(n=>parts.length>1?record(n.label,n.text):'<p>'+esc(n.text)+'</p>').join('')
     const cols=current.columns?.[components[i].key]||[]
@@ -179,8 +205,8 @@ function notes(){
       const a=id&&actionBy(id)
       return '<details class="colRule" '+(id?'data-child="'+id+'"':'')+'><summary>'+esc((i+1)+'.'+(index+1)+' '+name)+'</summary>'+record('显示规则',desc)+(a?logic(a.id,true):'')+'</details>'
     }).join('')
-    const refs=field?D.actions.filter(a=>a.fields.includes(field.id)).map(actionLink).join(''):''
-    note.innerHTML='<summary><span class="num">'+(i+1)+'</span><b>'+esc(label)+'</b><small>'+(action?'操作':parts[0].type)+'</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="component-body">'+desc+children+(refs?'<div class="links">'+refs+'</div>':'')+(action?logic(action.id,true):'')+'</div>'
+    const refs=field?D.actions.filter(a=>a.fields.includes(field.id)).map(a=>'<button data-locate="'+a.id+'">'+esc(a.label)+'</button>').join(''):''
+    note.innerHTML='<summary><span class="num">'+(i+1)+'</span><b>'+esc(label)+'</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="component-body">'+desc+children+(refs?'<div class="links">'+refs+'</div>':'')+(action?logic(action.id,true):'')+'</div>'
     note.querySelector('summary').onclick=e=>{
       e.preventDefault()
       if(note.open){note.open=false;highlight(-1);return}
@@ -188,9 +214,12 @@ function notes(){
     }
     box.append(note)
   })
+  $('#audit85').innerHTML=audit8()
   const relatedActions=D?related(current.id).filter(a=>a.page!==current.id):[]
-  if(relatedActions.length&&!filter)box.insertAdjacentHTML('beforeend','<details class="related"><summary>影响本页的其他操作</summary><div class="links">'+relatedActions.map(actionLink).join('')+'</div></details>')
-  box.insertAdjacentHTML("afterbegin",compare7()+audit8())
+  if(relatedActions.length&&!filter)$('#audit85').insertAdjacentHTML('beforeend','<details class="related"><summary>影响本页的其他操作</summary><div class="links">'+relatedActions.map(actionLink).join('')+'</div></details>')
+  if(filter7==='changed')box.insertAdjacentHTML("afterbegin",compare7())
+  else $('#audit85').insertAdjacentHTML('afterbegin',compare7())
+  expandLabel85()
 }
 function localRules(){
   root.classList.remove('inspecting')
@@ -206,9 +235,8 @@ function localRules(){
   const kinds=new Set(components.flatMap(c=>[...c.parts.map(n=>n.type),...(c.action?['操作']:[])]))
   $('#filter').innerHTML='<option value="">全部 '+components.length+'</option>'+[...kinds].map(k=>'<option>'+k+'</option>').join('')
   notes()
-  const first=components.findIndex(c=>c.action&&c.target?.getClientRects().length)
-  const opened=$('#n'+(first<0?0:first))
-  if(opened)opened.open=true
+  $('#toolsBody85').hidden=true
+  $('#tools85').setAttribute('aria-expanded','false')
   $('.right').scrollTop=0
 }
 function showRule(id){
@@ -218,7 +246,7 @@ function showRule(id){
   for(const n of all('#notes .component'))n.open=false
   highlight(i,false)
   const child=$('[data-child="'+id+'"]')
-  if(child){child.open=true;const popup=child.querySelector('.popupSpec');if(popup)popup.open=true;child.scrollIntoView({block:'nearest'})}
+  if(child){child.open=true;child.scrollIntoView({block:'nearest'})}
 }
 function actionLink(a){
   return '<button class="jump" data-locate="'+a.id+'">'+esc(a.id+' '+a.label)+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'

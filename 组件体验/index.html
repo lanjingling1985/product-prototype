@@ -391,6 +391,29 @@ body[data-mark="hover"] .mark{opacity:0}body[data-mark="hover"] :hover>.mark,bod
 .inline8 :empty{display:none}
 #notice8{font-size:12px;color:#40556b;overflow-wrap:anywhere}
 @media(max-width:560px){.states8 button{font-size:13px;padding:6px 8px}.stateDetail8{padding:2px 8px}}
+/* Annotation-first reading */
+.right #about{white-space:pre-line;line-height:1.7;color:#485568}
+.right #expandNotes,.right #tools85,.right #inspect{font-size:12px;font-weight:500;white-space:nowrap;padding:5px 6px;min-height:28px;color:#5146ab;border:0;background:transparent}
+.right #tools85[aria-expanded=true],.right #inspect[aria-pressed=true],.right #expandNotes:hover,.right #tools85:hover{background:#eeecff}
+.right .split:has(#inspect){gap:3px;margin-bottom:10px}
+.right .split:has(#inspect) h2{margin-right:auto}
+#toolsBody85{margin-bottom:12px;padding:8px 0;border-block:1px solid var(--line)}
+#toolsBody85 #filter{max-width:100%}
+#reviewTools{flex-wrap:wrap}
+.right .component>summary{cursor:pointer;min-height:49px}
+.right .component>summary svg{margin-left:auto}
+.right .component[open]>summary{font-weight:600}
+.right .component[open]>summary .num{background:var(--ink);color:white}
+.right .component-body{font-size:13px;line-height:1.8;padding:0 2px 12px 29px}
+.right .component-body .logic{color:#384459;margin:0}
+.right .logic strong{font-weight:600;color:#202c3d;display:block;margin-top:10px}
+.right .logic ol,.right .logic ul{padding-left:1.45em;margin:4px 0}
+.right .logic li{margin-bottom:4px}
+.right .logic p,.right .component-body>p{margin:2px 0 7px}
+.right .logic li::marker{color:#6556cc}
+.right .colRule>summary{padding:4px 0;cursor:pointer}
+.right #review{margin-top:20px}
+@media(max-width:540px){.right .component-body{padding-left:8px}}
 
 article:has(iframe){overflow:visible}
 
@@ -410,13 +433,13 @@ article:has(iframe){overflow:visible}
 <div class="row"><button title="复制本机页面链接" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button title="折叠或展开说明" id="fold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button><button id="toggle" aria-pressed="true"><span class="switch"></span>显示标注</button><button class="drawer" title="查看页面说明" id="openRight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg></button></div></div>
     <div class="scroll">
       <article></article></div></main>
-<aside class="right"><div class="split"><h2>页面说明</h2><small id="role"></small></div><p class="about" id="about"></p><hr>
-<div class="split"><h2>业务逻辑</h2><button id="inspect" title="查看控件规则" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg> 查逻辑</button><select id="filter" aria-label="按类型筛选"></select></div><div id="reviewTools"><button title="放大说明" id="magnify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button><select id="markMode" aria-label="标注显示"><option value="all">全部标注</option><option value="actions">仅交互</option><option value="hover">悬停</option><option value="off">隐藏</option></select><button id="gaps" title="检查遗漏" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg> <span id="gapLabel">查漏</span></button><button id="relations" title="查看关联页面、任务和用例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg> 关联</button></div><div id="gapBody" hidden></div><div id="routeBody" hidden></div><div id="notes"></div><details id="review"><summary>评审意见 · <span id="pending"></span> 待处理</summary><textarea id="noteInput" placeholder="本机评审意见" maxlength="1000"></textarea><button id="sendReview" class="cmd violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg> 添加意见</button><div id="reviews"></div></details></aside>
+<aside class="right"><div class="split"><h2>页面概述</h2><small id="role"></small></div><p class="about" id="about"></p><hr>
+<div class="split"><h2>业务逻辑</h2><button id="inspect" title="查看控件规则" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></svg> 查逻辑</button><button id="expandNotes" type="button">全部展开</button><button id="tools85" title="筛选、查漏与关联" aria-expanded="false" aria-controls="toolsBody85">工具</button></div><div id="toolsBody85" hidden><select id="filter" aria-label="按类型筛选"></select><div id="reviewTools"><button title="放大说明" id="magnify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button><select id="markMode" aria-label="标注显示"><option value="all">全部标注</option><option value="actions">仅交互</option><option value="hover">悬停</option><option value="off">隐藏</option></select><button id="gaps" title="检查遗漏" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg> <span id="gapLabel">查漏</span></button><button id="relations" title="查看关联页面、任务和用例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg> 关联</button></div><div id="gapBody" hidden></div><div id="audit85"></div></div><div id="routeBody" hidden></div><div id="notes"></div><details id="review"><summary>评审意见 · <span id="pending"></span> 待处理</summary><textarea id="noteInput" placeholder="本机评审意见" maxlength="1000"></textarea><button id="sendReview" class="cmd violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg> 添加意见</button><div id="reviews"></div></details></aside>
 <button class="veil" aria-label="关闭侧栏"></button></div>
 <div id="board" hidden></div>
 <dialog><div class="split"><h2 id="receiptTitle"></h2><button class="close" title="关闭">@X</button></div><p id="detail"></p><button class="action ok">完成</button></dialog>
 <div class="toast" role="status"></div>
-<script type="application/json" id="prototype-data">{"title":"组件体验","version":"V2.0","start":"web","scope":"本地组件交互示例，页面切换后恢复示例数据。","pages":[{"kit":"web","id":"web","title":"客户跟进","group":"Web 管理后台","role":"客户经理","summary":"蓝灰后台，强调数据对齐与批量浏览。","notes":[["交互","preview","Element Plus","按公司名称筛选，可完成或撤销回访。"]]},{"kit":"mobile","id":"mobile","title":"到店预约","group":"移动端","role":"客户","summary":"青绿色移动界面，以单个任务为中心。","notes":[["交互","preview","Vant","先选日期和时间，再确认或取消预约。"]]},{"kit":"ai","id":"ai","title":"业务助手","group":"AI 助手","role":"业务专员","summary":"低干扰阅读布局，区分用户消息、回复与参考资料。","notes":[["交互","preview","Element Plus X","使用模拟回复。可展开资料、停止生成或重试。"]]}],"flows":[{"title":"界面对比","steps":[["web","后台"],["mobile","移动端"],["ai","AI"]]}],"snapshots":[],"timeline":[],"skillVersion":"8.4.1"}</script>
+<script type="application/json" id="prototype-data">{"title":"组件体验","version":"V2.0","start":"web","scope":"本地组件交互示例，页面切换后恢复示例数据。","pages":[{"kit":"web","id":"web","title":"客户跟进","group":"Web 管理后台","role":"客户经理","summary":"蓝灰后台，强调数据对齐与批量浏览。","notes":[["交互","preview","Element Plus","按公司名称筛选，可完成或撤销回访。"]]},{"kit":"mobile","id":"mobile","title":"到店预约","group":"移动端","role":"客户","summary":"青绿色移动界面，以单个任务为中心。","notes":[["交互","preview","Vant","先选日期和时间，再确认或取消预约。"]]},{"kit":"ai","id":"ai","title":"业务助手","group":"AI 助手","role":"业务专员","summary":"低干扰阅读布局，区分用户消息、回复与参考资料。","notes":[["交互","preview","Element Plus X","使用模拟回复。可展开资料、停止生成或重试。"]]}],"flows":[{"title":"界面对比","steps":[["web","后台"],["mobile","移动端"],["ai","AI"]]}],"snapshots":[],"timeline":[],"skillVersion":"8.5.0"}</script>
 <script>
 const project=JSON.parse(document.getElementById('prototype-data').textContent)
 const {pages,flows,title,start}=project
@@ -587,7 +610,7 @@ document.addEventListener('click',e=>{
   if($('#filter').value){$('#filter').value='';notes()}
   for(const n of all('.component'))n.open=false
   highlight(ref.i,false)
-  $('#n'+ref.i+' .popupSpec')?.setAttribute('open','')
+
 },true)
 api.feedback=(id,on='success')=>{
   const a=actionBy(id),f=a.feedback?.find(f=>f.on===on)
@@ -625,23 +648,32 @@ new MutationObserver(()=>{
 
 function logic(id,inline=false){
   const a=actionBy(id),cases=D.cases.filter(c=>c.action===id)
-  const impact=D.inspection.impacts[id]
-  const casesHTML=cases.map(c=>'<p class="scenario"><small>'+esc(c.id+' · '+testLabels[c.verification])+'</small>'+esc(c.given)+'，'+esc(c.when)+'，'+esc(c.then)+'</p>').join('')
   const target=inline&&(root.querySelector('#'+CSS.escape(a.control))||root.querySelector('[data-action-id="'+a.id+'"]'))
+  const inactive=inline&&(!target||!target.getClientRects().length||target.disabled)
+  const feedback=a.feedback||[]
+  const success=feedback.filter(f=>f.on==='success').map(f=>f.description)
+  const exceptions=feedback.filter(f=>f.on!=='success').map(f=>f.description)
+  const roles=(a.allowedRoles||[a.role]).join('、')
+  const line=(heading,items)=>{
+    const values=[...new Set(items.filter(Boolean))]
+    if(!values.length)return ''
+    const text=values.length===1?'<p>'+esc(values[0])+'</p>':'<ol>'+values.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>'
+    return (heading?'<strong>'+esc(heading)+'</strong>':'')+text
+  }
+  const extra=D.fields.filter(f=>a.fields.includes(f.id)&&!Object.values(current.fieldRefs||{}).includes(f.id))
+  const rules=D.globals.filter(g=>a.rules.includes(g.id))
+  const details=cases.map(c=>'<li>'+esc([c.given,c.when,c.then].join('，'))+'</li>').join('')
+  const affects=a.affects.map(pageButton).join('')
+  const condition=a.condition||(a.kind==='view'?'':roles+'在「'+a.from+'」状态下可操作。')
   return '<div class="logic">'+
-    (inline&&(!target||!target.getClientRects().length||target.disabled)?'<small>当前状态不可操作</small>':'')+
-    '<div class="testline">'+decisions[a.decision]+' · '+built[a.implementation]+'</div>'+
-    (a.pending?record('处理中',a.pending)+record('中断',a.interruption||'待确认'):'')+
-    record(a.kind==='view'?'只读查看':a.role+' · '+a.from+' → '+a.to,a.result)+
-    (a.feedback||[]).map(f=>record(f.kind==='toast'?'轻提示 · Toast':'行内提示',f.description)).join('')+
-    (a.overlay?'<details class="popupSpec"><summary>'+esc(a.overlay.type+' · '+a.overlay.title)+'</summary>'+record('展示内容',a.overlay.content)+record('关闭与返回',a.overlay.close)+'</details>':'')+
-    record('异常处理',a.failure)+
-    (a.fields.length?'<details><summary>字段与校验</summary>'+D.fields.filter(f=>a.fields.includes(f.id)).map(f=>record(f.label,f.constraint)).join('')+'</details>':'')+
-    '<details><summary>验收示例 · '+cases.length+'</summary>'+casesHTML+'</details>'+
-    (a.rules.length?'<details><summary>公共规则</summary>'+D.globals.filter(g=>a.rules.includes(g.id)).map(g=>record(g.id+' '+g.source,g.text)).join('')+'</details>':'')+
-    '<details><summary>关联影响</summary>'+record('角色',impact.roles.join('、'))+
-    record('后续动作',impact.next.map(i=>actionBy(i).label).join('、')||'无后续动作')+
-    '<div class="links">'+a.affects.map(pageButton).join('')+'</div></details></div>'
+    (inactive?'<small>当前状态不可操作</small>':'')+
+    (['conflict','pending'].includes(a.decision)?'<small>'+decisions[a.decision]+'</small>':'')+
+    line('操作条件',[condition])+
+    line(a.kind==='view'?'':'点击后',[a.pending,a.kind==='view'?a.result:'状态变为「'+a.to+'」。'+a.result,...success])+
+    (a.overlay?line(a.overlay.type+' · '+a.overlay.title,[a.overlay.content,a.overlay.close]):'')+
+    line('异常处理',[a.failure,...exceptions,a.interruption])+
+    (cases.length===1?line('验收预期',[cases[0].given+'，'+cases[0].when+'，'+cases[0].then]):cases.length?'<details class="examples85"><summary>验收示例 · '+cases.length+'</summary><ul>'+details+'</ul></details>':'')+
+    (rules.length||extra.length||affects?'<details><summary>相关规则与页面</summary>'+rules.map(g=>'<p>'+esc(g.text)+'</p>').join('')+extra.map(f=>record(f.label,f.constraint)).join('')+'<div class="links">'+affects+'</div></details>':'')+'</div>'
 }
 function componentRows(){
   const rows=new Map()
@@ -677,6 +709,23 @@ function highlight(i,fromNote){
   if(visible)el.scrollIntoView({block:'nearest'})
   if(innerWidth>1080||!fromNote||!visible)note.querySelector('summary').scrollIntoView({block:'nearest'})
 }
+function expandLabel85(){
+ const list=all('#notes .component')
+ $('#expandNotes').hidden=!list.length
+ $('#expandNotes').textContent=list.every(n=>n.open)?'全部收起':'全部展开'
+}
+$('#expandNotes').onclick=()=>{
+ const list=all('#notes .component')
+ const open=!list.every(n=>n.open)
+ highlight(-1)
+ for(const n of list)n.open=open
+ expandLabel85()
+}
+$('#tools85').onclick=()=>{
+ const box=$('#toolsBody85')
+ box.hidden=!box.hidden
+ $('#tools85').setAttribute('aria-expanded',String(!box.hidden))
+}
 function notes(){
   highlight(-1)
   root.querySelectorAll('.mark').forEach(b=>b.remove())
@@ -695,7 +744,7 @@ function notes(){
       }else target.prepend(mark)
     }
     const note=document.createElement('details')
-    note.id='n'+i;note.className='component'
+    note.id='n'+i;note.className='component';note.ontoggle=expandLabel85
     if(action)note.dataset.action=action.id
     const desc=parts.map(n=>parts.length>1?record(n.label,n.text):'<p>'+esc(n.text)+'</p>').join('')
     const cols=current.columns?.[components[i].key]||[]
@@ -703,8 +752,8 @@ function notes(){
       const a=id&&actionBy(id)
       return '<details class="colRule" '+(id?'data-child="'+id+'"':'')+'><summary>'+esc((i+1)+'.'+(index+1)+' '+name)+'</summary>'+record('显示规则',desc)+(a?logic(a.id,true):'')+'</details>'
     }).join('')
-    const refs=field?D.actions.filter(a=>a.fields.includes(field.id)).map(actionLink).join(''):''
-    note.innerHTML='<summary><span class="num">'+(i+1)+'</span><b>'+esc(label)+'</b><small>'+(action?'操作':parts[0].type)+'</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="component-body">'+desc+children+(refs?'<div class="links">'+refs+'</div>':'')+(action?logic(action.id,true):'')+'</div>'
+    const refs=field?D.actions.filter(a=>a.fields.includes(field.id)).map(a=>'<button data-locate="'+a.id+'">'+esc(a.label)+'</button>').join(''):''
+    note.innerHTML='<summary><span class="num">'+(i+1)+'</span><b>'+esc(label)+'</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="component-body">'+desc+children+(refs?'<div class="links">'+refs+'</div>':'')+(action?logic(action.id,true):'')+'</div>'
     note.querySelector('summary').onclick=e=>{
       e.preventDefault()
       if(note.open){note.open=false;highlight(-1);return}
@@ -712,9 +761,12 @@ function notes(){
     }
     box.append(note)
   })
+  $('#audit85').innerHTML=audit8()
   const relatedActions=D?related(current.id).filter(a=>a.page!==current.id):[]
-  if(relatedActions.length&&!filter)box.insertAdjacentHTML('beforeend','<details class="related"><summary>影响本页的其他操作</summary><div class="links">'+relatedActions.map(actionLink).join('')+'</div></details>')
-  box.insertAdjacentHTML("afterbegin",compare7()+audit8())
+  if(relatedActions.length&&!filter)$('#audit85').insertAdjacentHTML('beforeend','<details class="related"><summary>影响本页的其他操作</summary><div class="links">'+relatedActions.map(actionLink).join('')+'</div></details>')
+  if(filter7==='changed')box.insertAdjacentHTML("afterbegin",compare7())
+  else $('#audit85').insertAdjacentHTML('afterbegin',compare7())
+  expandLabel85()
 }
 function localRules(){
   root.classList.remove('inspecting')
@@ -730,9 +782,8 @@ function localRules(){
   const kinds=new Set(components.flatMap(c=>[...c.parts.map(n=>n.type),...(c.action?['操作']:[])]))
   $('#filter').innerHTML='<option value="">全部 '+components.length+'</option>'+[...kinds].map(k=>'<option>'+k+'</option>').join('')
   notes()
-  const first=components.findIndex(c=>c.action&&c.target?.getClientRects().length)
-  const opened=$('#n'+(first<0?0:first))
-  if(opened)opened.open=true
+  $('#toolsBody85').hidden=true
+  $('#tools85').setAttribute('aria-expanded','false')
   $('.right').scrollTop=0
 }
 function showRule(id){
@@ -742,7 +793,7 @@ function showRule(id){
   for(const n of all('#notes .component'))n.open=false
   highlight(i,false)
   const child=$('[data-child="'+id+'"]')
-  if(child){child.open=true;const popup=child.querySelector('.popupSpec');if(popup)popup.open=true;child.scrollIntoView({block:'nearest'})}
+  if(child){child.open=true;child.scrollIntoView({block:'nearest'})}
 }
 function actionLink(a){
   return '<button class="jump" data-locate="'+a.id+'">'+esc(a.id+' '+a.label)+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
@@ -987,7 +1038,7 @@ function panel7(){
 }
 if(D){
  $('#find').insertAdjacentHTML('afterend','<div id="tabs7"><button data-scope="all" aria-pressed="true">全部</button>'+(delta7?'<button data-scope="changed">本次变更</button>':'')+'<button data-scope="pending">待确认</button></div>')
- for(const b of all('#tabs7 button'))b.onclick=()=>{filter7=b.dataset.scope;for(const item of all('#tabs7 button'))item.setAttribute('aria-pressed',item===b);menu()}
+ for(const b of all('#tabs7 button'))b.onclick=()=>{filter7=b.dataset.scope;for(const item of all('#tabs7 button'))item.setAttribute('aria-pressed',item===b);menu();notes()}
 }
 function history7(){
  const dialog=document.createElement('dialog')
@@ -1038,6 +1089,7 @@ function comparison8(){
  group.innerHTML='<summary>研发对照 · '+(D.engineering.matched?esc(D.engineering.build)+' · '+stats.length+' 项不符':D.engineering.stale?'证据已过期':'未接入目标证据')+'</summary>'+
   [...stats,...rows.filter(x=>x.status!=='fail')].map(c=>'<div class="result8"><b>'+esc(c.id)+' · '+testLabels[c.status]+'</b>'+actionLink(actionBy(c.action))+record('预期',c.expected)+record('实际',c.actual)+'</div>').join('')
  $('#scope7').parentElement.after(group)
+ if(D.outcomes.length)group.insertAdjacentHTML('beforebegin','<details class="evidence8"><summary>原型结果核对 · '+D.outcomes.length+'</summary>'+D.outcomes.map(e=>'<div class="result8">'+actionLink(actionBy(e.action))+record(e.case+' · '+testLabels[e.status],e.label)+'</div>').join('')+'</details>')
  if(project.modules?.length)group.insertAdjacentHTML('beforebegin','<details class="evidence8"><summary>模块分工 · 公共规则 '+esc(project.rulesVersion||'未标记')+'</summary>'+tableV6(['模块','负责人','页面','规则版本','阻塞任务'],D.progress.map(m=>[m.title,m.owner||'待分配',m.pages.length+' / '+m.planned,project.modules.find(x=>x.id===m.id)?.rulesVersion||'公共',m.blocked.join('、')||'无']))+'</details>')
 }
 function summary8(){
@@ -1049,16 +1101,14 @@ function summary8(){
   ...D.actions.filter(a=>a.decision==='assumed').map(a=>['假设 · '+a.label,a.result,[a.id]])
  ]
  $('#issues')?.remove()
- $('#review').insertAdjacentHTML('beforebegin','<details class="related" id="summary8"><summary>项目待核对 · '+rows.length+'</summary>'+rows.map(([name,text,ids])=>record(name,text)+'<div class="links">'+ids.map(id=>actionLink(actionBy(id))).join('')+'</div>').join('')+'</details>')
+ $('#toolsBody85').insertAdjacentHTML('beforeend','<details class="related" id="summary8"><summary>项目待核对 · '+rows.length+'</summary>'+rows.map(([name,text,ids])=>record(name,text)+'<div class="links">'+ids.map(id=>actionLink(actionBy(id))).join('')+'</div>').join('')+'</details>')
 }
 summary8()
 function audit8(){
  if(!D)return ''
  const actions=D.actions.filter(a=>a.page===current.id).map(a=>a.id)
- const effects=D.outcomes.filter(e=>actions.includes(e.action))
  const questions=D.scenarios.filter(c=>actions.includes(c.action))
- return (effects.length?'<details class="related"><summary>操作结果 · '+effects.length+'</summary>'+effects.map(e=>record(e.case+' · '+testLabels[e.status],e.label)).join('')+'</details>':'')+
- (questions.length?'<details class="related"><summary>推演提示 · '+questions.length+'</summary>'+questions.map(e=>record(actionBy(e.action).label,e.text)).join('')+'</details>':'')
+ return  (questions.length?'<details class="related"><summary>推演提示 · '+questions.length+'</summary>'+questions.map(e=>record(actionBy(e.action).label,e.text)).join('')+'</details>':'')
 }
 const reviewStates8=['待处理','已确认','暂不采纳','已处理']
 function normalize8(v){
@@ -1219,7 +1269,7 @@ function render(id,scene){
   current=p
   root.className='';root.innerHTML=''
   business({...api,page:p,scene,toast:(msg,ms)=>{finding('未登记 Toast · '+msg,id);toast(msg,ms,'_custom')},modal:(title,text)=>{finding('未登记弹窗 · '+title,id);modal(title,text,'_custom')}})
-  $('#role').textContent=p.role;$('#title').textContent=p.title;$('#about').textContent=p.summary
+  $('#role').textContent=p.role;$('#title').textContent=p.title;$('#about').textContent=[p.summary,p.entryCondition,...(p.pageRules||[])].filter(Boolean).join('\n')
   const states=p.states||[]
   $('#scenes').innerHTML=states.length?'<hr><h2 class="asidehead">预览状态</h2>'+states.map(s=>'<button class="navbtn">'+esc(s)+'</button>').join(''):''
   all('#scenes button').forEach((btn,i)=>btn.onclick=()=>{drawer();choosePreview(id,states[i])})
